@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Loop-JEPA · Radar World Models · 雷达世界模型</title>
+<meta name="description" content="Explore Loop-JEPA radar world models with interactive forecasting, language and cross-sensor results.">
+<meta property="og:title" content="Loop-JEPA · Radar World Models">
+<meta property="og:description" content="What happens after the last radar observation? Compare direct and recurrent predictions and explore real validation results.">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#112c35;--mut:#4c636a;--green:#006956;--line:#cfdbd8;--lite:#f4f7f4;--deep:#08232e;--mint:#62f2c0;--mono:Consolas,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:15px}body{font:16px/1.6 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);margin:0;background:var(--lite);font-variant-numeric:tabular-nums}
+button,a{color:inherit;font:inherit}button{cursor:pointer;letter-spacing:inherit;border:0;background:transparent;padding:7px 13px;font-size:14px;color:var(--mut);font-weight:600;border-radius:5px;min-height:36px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #df8244;outline-offset:4px}
+a{text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:active{opacity:.78}
+main,nav,.end{max-width:1240px;width:90%;margin:auto}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.028em;line-height:1.13}p{color:var(--mut);line-height:1.64}
+nav,.flex,nav>a,.legend,.readout,.catlinks,.end{display:flex;align-items:center;gap:16px}nav{height:78px;justify-content:space-between}nav>a{text-decoration:none;gap:9px;font-size:21px;letter-spacing:-1px;font-weight:730}nav .btns{margin-left:12px}.catlinks{gap:28px}nav .catlinks a{font-size:14px;font-weight:580;text-decoration:none}.catlinks a:hover{color:var(--green);text-decoration:underline}
+.btns{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:8px;gap:1px}button[aria-pressed=true]{background:var(--green);color:white}button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.hero{display:grid;grid-template-columns:.84fr 1.16fr;align-items:center;gap:4%;padding:46px 0 56px;border-top:1px solid var(--line)}
+.kick{font:600 12px/1.5 var(--mono);letter-spacing:1.16px;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(55px,6.65vw,94px);letter-spacing:-.066em;margin:12px 0 17px;line-height:1}
+h2{font-size:clamp(27px,3.08vw,42px);font-weight:655;margin:7px 0 15px}.intro h2{font-size:clamp(23px,2.05vw,31px);line-height:1.26;font-weight:550;max-width:480px}
+.intro p{max-width:460px;font-size:16px}.intro .by{font-size:13.5px;margin:0 0 26px;letter-spacing:0;color:#38555e}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:23px 0 14px}.actions a:first-child{border-radius:6px;background:var(--green);color:#fff;text-decoration:none;padding:10px 16px;font-weight:600}.actions a:first-child:hover{background:#11463e}.actions a+ a{font-size:14px;color:var(--green);font-weight:600}
+.intro .release{font-size:13px;color:var(--mut);margin-top:12px}.release a{color:var(--green)}
+.board{background:var(--deep);color:white;padding:25px 27px 23px;border-radius:14px;box-shadow:0 15px 30px #032a3510}
+.board .kick,.board strong{color:var(--mint)}.board .flex,.readout{justify-content:space-between;flex-wrap:wrap;gap:10px}.board h3{margin:7px 0 0;font-size:22px;font-weight:580}
+.board .btns{border-color:#37535c}.board button{color:#e0efef;font-size:13px;padding:5px 10px;min-height:30px}.board button[aria-pressed=true]{color:#081e24;background:var(--mint)}
+.board p{color:#b1cbd0;font-size:13px}.board .sub{margin:12px 0 5px}
+.plot{width:100%;height:auto;display:block;overflow:visible}.plot text{font:13px var(--mono);fill:#c7d9dd}.legend{justify-content:space-between;gap:5px}.legend div{font-size:13px;display:flex;flex-direction:column;gap:2px;color:#c8d9dd}.legend b{font:600 clamp(16px,1.66vw,23px)/1.25 var(--mono);letter-spacing:-.05em}
+.readout{padding:5px 0 3px;border-top:1px solid #31505a;margin-top:13px}.readout strong{font-size:16px;font-family:var(--mono)}input{accent-color:var(--mint);flex:1;min-width:120px;margin:8px;cursor:pointer}.board .lower{color:#afc7cc}
+.block{border-top:1px solid var(--line);padding:48px 0 51px}.block>p{max-width:880px}.block h3{margin:0 0 13px;font-size:21px;font-weight:625}.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 16px}.ss{color:var(--mut);font:13px/1.45 var(--mono)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5%}.split h3{margin:24px 0 10px}.split .sm,.sm{font-size:14px;line-height:1.59;color:var(--mut);margin-top:13px}.note{font-size:14px;border-left:3px solid var(--green);padding:1px 0 1px 15px;margin:20px 0 6px}
+table{width:100%;border-collapse:collapse;text-align:right;background:transparent;font:15px/1.4 var(--mono)}th,td{padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:middle}th{font:600 13px/1.38 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:#39535a;background:#e7eeea}
+td:first-child,th:first-child{text-align:left;font:600 14px/1.38 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}td:first-child small{display:block;font-weight:400;font-size:12px;color:#53666f}td.win{color:#00604f;font-weight:700}td.win:before{content:"◆ ";font:10px "Segoe UI",sans-serif}
+td.ours,th.ours{background:#dff2e9;color:#005146}tfoot td{font-weight:700;border-top:2px solid #729792}
+svg.g{display:block;width:100%;min-width:110px;max-width:335px;height:21px}.dataline{display:flex;align-items:center;gap:16px;margin:22px 0 10px}.dataline b{font-size:32px;font-weight:650;line-height:1.1;letter-spacing:-1px}
+.dataline b:last-child,.green{color:var(--green)}.row{padding:0 0 21px}.row+.row{border-top:1px solid var(--line);padding-top:23px}
+#paper a{color:var(--green);font-weight:600;overflow-wrap:anywhere}#paper h3{margin-top:4px}.end{padding:25px 0 44px;justify-content:space-between;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+@media(max-width:1020px){.hero{grid-template-columns:1fr;gap:30px}.intro p,.intro h2{max-width:none}.board{padding:22px 26px}.plot{max-height:330px}.split{grid-template-columns:1fr;gap:26px}.catlinks>a:nth-child(2){display:none}.block{padding:36px 0}.intro .by{margin-bottom:17px}}
+@media(max-width:700px){body{font-size:15px}main,nav,.end{width:92%}nav{height:68px}.catlinks{gap:4px}.catlinks>a{display:none}.btns{margin-left:0!important}button{font-size:13px;padding:6px 11px}h1{font-size:59px}.hero{padding:28px 0 34px;gap:21px}.intro p{font-size:15px}.intro .by{font-size:12.5px}.intro h2{font-size:21px}.actions{margin:18px 0 8px;gap:14px}.board{padding:17px 13px}.board .flex{align-items:center}.board h3{font-size:18px}.board .kick,.kick{font-size:11px}.board p{font-size:12px}.legend div{font-size:12px}.legend b{font-size:15px}.plot text{font-size:16px}.dataline b{font-size:27px}td,th,td:first-child,th:first-child{font-size:12px;padding:9px 4px}td:first-child small{font-size:11px}.marks{display:none}td.win:before{font-size:7px}.topbar{margin:16px 0 10px}.sm,.split .sm,.note{font-size:13px}.ss{font-size:12px}.block h3{font-size:19px}.split{gap:19px}.board .sub{max-width:none}.readout{gap:6px}.end{font-size:12px;align-items:start}}
+@media(max-width:370px){h1{font-size:49px}td,th,td:first-child,th:first-child{font-size:11.2px;padding:8px 3px}button{padding:6px 8px}.legend b{font-size:13px}.actions{gap:10px}.catlinks{gap:0}.actions a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#rehabShow{--ra:var(--green);--rm:var(--mut);--rt:var(--ink);--rs:#dff2e9;margin:29px 0 32px;padding:30px 0 25px;display:grid;grid-template-columns:minmax(0,0.88fr) minmax(0,1.5fr);align-items:center;gap:5%;border-block:1px solid var(--line);color:var(--rt);text-align:left}
+#rehabShow,#rehabShow *{box-sizing:border-box}#rehabShow #rcIntro{color:var(--ra);font:600 12px/1.4 var(--mono);letter-spacing:.9px}
+#rehabShow h3{font-size:clamp(21px,2vw,26px);margin:13px 0 9px;line-height:1.25;font-weight:640;letter-spacing:-.025em}#rehabShow #rcAccuracy{font:650 clamp(39px,4.2vw,63px)/1.13 "Segoe UI",system-ui,sans-serif;color:var(--ra);letter-spacing:-.04em}
+#rehabShow #rcRatio{font:600 15px/1.5 var(--mono);color:var(--rt);margin:3px 0 12px}
+#rehabShow p{color:var(--rm);font-size:14px;line-height:1.58;max-width:70ch;margin:11px 0 0}
+#rehabShow #rcButtons{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 13px}
+#rehabShow #rcButtons button{font:600 13px/1.3 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--rm);padding:7px 12px;border:1px solid var(--line);background:none;border-radius:6px;min-height:34px;cursor:pointer}
+#rehabShow #rcButtons button[aria-pressed=true]{color:white;background:var(--ra);border-color:var(--ra)}
+#rehabShow table{width:100%;color:var(--rt);background:none;font:14px/1.32 var(--mono);border-collapse:collapse;text-align:right;border:none;margin:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+#rehabShow :is(th,td){padding:9px 6px;border:none;border-bottom:1px solid var(--line);white-space:normal;vertical-align:middle;text-align:right;background:none}
+#rehabShow th{color:var(--rm);font:600 13px/1.28 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}#rehabShow :is(td,th):first-child{width:36%;text-align:left;font:600 14px/1.28 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+#rehabShow .rcWin{font-weight:750;color:var(--ra);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}#rehabShow .rcOurs td{background:var(--rs)}#rehabShow .rcOurs td:first-child{color:var(--ra)}
+@media(max-width:980px){#rehabShow{grid-template-columns:1fr;gap:22px}#rehabShow p{max-width:none}}
+@media(max-width:600px){#rehabShow{margin:22px 0;padding:22px 0;gap:18px}#rehabShow #rcButtons{gap:4px;display:grid;grid-template-columns:repeat(4,1fr)}#rehabShow #rcButtons button{font-size:12px;padding:6px 2px}#rehabShow :is(th,td),#rehabShow :is(th,td):first-child{font-size:12px;padding:9px 3px}#rehabShow p{font-size:13px}#rehabShow th{overflow-wrap:normal}#rehabShow :is(th,td):first-child{width:34%}}
+@media(max-width:390px){#rehabShow :is(th,td),#rehabShow :is(th,td):first-child{font-size:11px;padding:8px 2px}#rehabShow #rcButtons button{font-size:11px}}
+</style></head>
+<body><nav id="top"><a href="#top"><svg width="40" height="27" viewBox="0 0 42 28" aria-hidden="true"><path d="M20 14C7-7-3 16 5 21S17 18 22 12 33 1 38 9 35 29 20 14" fill="none" stroke="#006956" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="7" r="3.8" fill="#ee8751"/></svg>Loop-JEPA</a><div class="catlinks"><a href="#results" data-l="Results|主结果"></a><a href="#transfer" data-l="Transfer|跨硬件"></a><a href="#paper" data-l="Paper &amp; data|论文与数据"></a><div class="btns"><button id="en" lang="en" aria-pressed="true">EN</button><button id="zh" lang="zh-CN" aria-pressed="false">中文</button></div></div></nav>
+<main><div class="hero"><div class="intro">
+<div class="kick" data-l="Millimeter-wave radar  /  Research demo|毫米波雷达  /  研究成果展示"></div><h1>Loop-JEPA</h1>
+<h2 data-l="Training language models as radar world models|如何将语言模型训练成雷达世界模型"></h2>
+<p class="by">Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang</p>
+<p data-l="Three seconds of radar echoes give the model its initial state. The same language model then advances that state three seconds at a time, without receiving another measurement.|模型从三秒雷达回波中估计当前状态。观测停止后，同一个语言模型读回自己的预测，每次向前推演三秒。"></p>
+<div class="actions"><a href="#results" data-l="Explore results ↓|查看实验结果 ↓"></a><a href="https://arxiv.org/abs/2611.32113v1" target="_blank" rel="noopener" data-l="Read v1 on arXiv ↗|阅读 arXiv v1 ↗"></a></div>
+<p class="release"><span data-l="v2 expected in late December 2026.|v2 预计 2026 年 12 月下旬发布。"></span> <a href="#paper" data-l="Data &amp; code|数据与代码"></a></p>
+</div>
+<div class="board"><div class="flex"><div><div class="kick" data-l="Validation  /  0.8B|验证集  /  0.8B"></div><h3 data-l="Forecast error over time|不同预测时长的终点误差"></h3></div><div class="btns" id="kind"></div></div>
+<p class="sub" id="scope"></p><svg class="plot" id="lines" viewBox="0 0 540 228" role="img" aria-labelledby="scope"></svg><div class="legend" id="legend" aria-live="polite"></div>
+<div class="readout"><label for="horizon" data-l="Horizon|预测时长"></label><input type="range" id="horizon" min="3" max="18" step="3" value="18"><strong id="time">18 s</strong></div>
+<p class="lower" data-l="Drag to compare training horizons. Each supervised step adds 3 s. Training budgets vary. Lower error is better.|拖动比较训练时监督的步数。每步对应 3 秒，训练预算有差异。误差越低越好。"></p></div></div>
+<section class="block" id="results"><div class="kick" data-l="01  /  Matched test|01  /  同底座测试"></div>
+<h2 data-l="What changes when the model rolls forward?|让模型递推，误差有多大变化？"></h2>
+<p data-l="The recurrent forecast has lower mean error than the external method in 20 of 21 comparisons. Each row uses identical test windows and one backbone. Direct and recurrent forecasts share the same Loop-JEPA checkpoint.|21 项比较中，递推在 20 项上比外部方法的平均误差更低。每行使用相同底座和测试窗口。直接预测与递推使用同一份 Loop-JEPA 权重。"></p>
+<div class="topbar"><div id="tasks" class="btns"></div><span class="ss" id="unit"></span></div>
+<div id="scores"></div><p class="sm" id="gain"></p>
+<p class="note" data-l="Of the 1,463 test windows, 621 also appeared in v1, including all 570 posture windows and 51 pedestrian windows. After excluding the original recordings, recurrent prediction still reduces mean 6 s error relative to the same checkpoint’s direct head by 12.69 cm for pedestrians and 21.64 cm for drones. This subset analysis was retrospective.|1,463 个测试窗口中有 621 个也用于 v1，包括全部 570 个姿态窗口和 51 个行人窗口。剔除 v1 的整段录制后，递推相对同一检查点的直接预测仍将 6 秒平均误差降低 12.69 厘米（行人）和 21.64 厘米（无人机）。这项复核属于事后分析。"></p>
+</section>
+<section class="block"><div class="split"><div><div class="kick" data-l="02  /  Language|02  /  语言表达"></div>
+<h2 data-l="What do the answers say?|模型怎样用语言回答？"></h2>
+<p data-l="We compared answers to 1,099 template questions on the seven backbone pairs. Macro token F1 measures word overlap, giving each of the six topics equal weight.|七组底座回答同样的 1,099 个模板问题。词元 F1 衡量回答与参考文本的重合程度，六类问题等权平均。"></p>
+<div class="dataline"><b>0.415</b> → <b>0.492</b></div><p class="sm" data-l="External methods → Loop-JEPA. Reported values are aggregate text scores. A higher score alone cannot establish that a physical claim is correct.|外部方法 → Loop-JEPA。这里报告文本相似度的汇总分数。单凭该分数还无法判断回答中的物理量是否正确。"></p></div><div id="language"></div></div></section>
+<section class="block" id="transfer"><div class="kick" data-l="03  /  Supervised transfer|03  /  有监督迁移"></div>
+<h2 data-l="How does Loop-JEPA perform on new radar hardware?|换一台雷达，Loop-JEPA 表现如何？"></h2>
+<p data-l="All three studies use labeled data from the new sensor. The two lower panels compare radar initialization with Qwen3-1.7B.|三组实验都使用新设备的标注数据。下方两组单独对比 Qwen3-1.7B 是否加载雷达预训练权重。"></p>
+<div id="rehabShow" role="region" aria-labelledby="rcTitle">
+<div><div id="rcIntro">HARVARD　/　Radar3DforRehab</div><h3 id="rcTitle"></h3>
+<div aria-live="polite" aria-atomic="true"><div id="rcAccuracy"></div><div id="rcRatio"></div></div><p id="rcDesc"></p></div>
+<div><div id="rcButtons" role="group"></div><div id="rcTable"></div><p id="rcNote"></p></div></div>
+<div class="split"><div><h3>CRUW · 77 GHz</h3><div id="street"></div><p class="sm" data-l="AP × 100, higher is better. We hold out four sequences on an internal split. Missing-frame scores cover hidden frames only. T-RODNet leads in all three conditions.|指标为 AP × 100，越高越好。内部划分留出 4 条测试序列。缺帧时只评价被遮挡帧。T-RODNet 在三项中均最高。"></p></div>
+<div><div class="topbar"><h3 style="margin:0" data-l="Harvard · 1–8 participants|Harvard · 1–8 人适配"></h3><div id="people" class="btns"></div></div><div id="body"></div><p class="sm" data-l="Select the number of training participants. Four other participants provide 511 validation windows, including 192 with three-second futures. Arrows indicate the preferred direction.|按钮选择训练人数。其余 4 人提供 511 个验证窗口，其中 192 个有完整的 3 秒未来标注。箭头表示指标优劣方向。"></p></div></div></section>
+<section class="block" id="paper"><div class="kick" data-l="04  /  Paper and access|04  /  论文与资源"></div><h2 data-l="From PhysRF-WorldJEPA to Loop-JEPA|从 PhysRF-WorldJEPA 到 Loop-JEPA"></h2>
+<div class="split"><div><div class="row"><h3><a href="https://arxiv.org/abs/2611.32113v1" target="_blank" rel="noopener">v1 · PhysRF-WorldJEPA ↗</a></h3><p data-l="24 November 2026. The original model recovered the current state and predicted one future window. Fitting a retrieval head on frozen representations lifted top-ten recall from 5.95% to 15.01% on 706 test windows.|2026 年 11 月 24 日。初版先恢复当前状态，再预测下一个窗口。在冻结表征上拟合检索头后，706 个测试窗口的前十召回率从 5.95% 提升到 15.01%。"></p></div>
+<div class="row"><h3>v2 · Loop-JEPA</h3><p data-l="We extend the same study with repeated state updates, longer forecast supervision and handoffs between backbones. The update is expected in late December 2026, subject to arXiv processing.|同一项研究新增多步状态递推、更长时域的预测监督和跨架构状态接力。预计 2026 年 12 月下旬更新，具体日期以 arXiv 公告为准。"></p>
+<a href="https://arxiv.org/abs/2611.32113" target="_blank" rel="noopener" data-l="Version history at arXiv:2611.32113 ↗|查看 arXiv:2611.32113 版本记录 ↗"></a></div></div>
+<div><div class="row"><h3 data-l="Request data by email|邮件申请数据"></h3><a href="mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request">scutlab407@163.com ↗</a><p data-l="Please include your affiliation, intended research use and the data you need. We will reply with availability and applicable conditions.|请注明单位、研究用途和所需数据范围。我们会邮件回复可提供的内容及使用条件。"></p></div>
+<div class="row"><h3 data-l="Code and model checkpoints|代码与模型检查点（ckpt）"></h3><p data-l="We plan to release training and evaluation code and model checkpoints after journal submission. We will post the links here.|计划在完成期刊投稿后公开训练代码、评测代码和模型检查点，届时在此更新下载链接。"></p></div></div></div></section>
+</main><div class="end"><span>Loop-JEPA　/　2026</span><a href="#top" data-l="Back to top ↑|回到顶部 ↑"></a></div>
+<script>
+const D={"p":[{"rows":[["Gemma-2-9B","GaLore",1.64638,1.569771,1.485185],["OLMo-3-7B","GaLore",1.49236,1.424553,1.232558],["Qwen3-4B","Full-FT",1.648017,1.569829,1.448176],["Qwen3-1.7B","GaLore",1.612336,1.511823,1.441588],["OLMo-2-1B","Full-FT",1.460614,1.519222,1.317686],["Llama-3.2-1B","Full-FT",1.693144,1.429675,1.280229],["Qwen3-0.6B","Full-FT",1.610183,1.550267,1.473364]],"n":507,"r":40,"interval":[21.203551,16.414709,26.125719]},{"rows":[["Gemma-2-9B","GaLore",5.28416,4.43391,2.803899],["OLMo-3-7B","GaLore",4.701137,6.012355,2.832258],["Qwen3-4B","Full-FT",3.891633,3.846363,2.224311],["Qwen3-1.7B","GaLore",4.952013,4.541684,2.97508],["OLMo-2-1B","Full-FT",4.550238,4.808413,3.0748],["Llama-3.2-1B","Full-FT",5.184165,4.834636,2.814918],["Qwen3-0.6B","Full-FT",3.942928,4.109817,3.562124]],"n":570,"r":30,"interval":[1.745555,1.107194,2.335193]},{"rows":[["Gemma-2-9B","GaLore",3.0964,3.103357,2.873867],["OLMo-3-7B","GaLore",3.910121,2.805407,2.652518],["Qwen3-4B","Full-FT",2.89385,2.831616,2.694412],["Qwen3-1.7B","GaLore",3.637195,2.821391,2.610298],["OLMo-2-1B","Full-FT",3.105673,3.047921,2.703776],["Llama-3.2-1B","Full-FT",2.8646,3.010655,2.630913],["Qwen3-0.6B","Full-FT",2.806936,2.876687,2.816611]],"n":156,"r":12,"interval":[47.605415,32.23759,63.647621]}],"s":[{"n":109,"k":22,"y":[[0.730412,1.05987,1.770881,2.437815,2.923181,3.272668],[0.745007,0.987067,1.251751,1.504752,1.927903,2.472886],[0.7509,0.961243,1.178048,1.365086,1.741836,2.265954],[0.765605,1.041826,1.255312,1.371849,1.611541,2.044662]]},{"n":60,"k":12,"y":[[3.788185,6.957094,8.506214,8.721756,8.576003,8.18664],[3.625907,6.79155,8.431789,8.803816,8.740334,8.599104],[3.862528,7.049094,8.559639,8.727979,8.547769,8.236649],[3.690243,6.998212,8.624161,9.039898,8.969521,8.957918]]}],"q":[[185,0.429386,0.514215],[178,0.380509,0.480408],[189,0.482962,0.554979],[179,0.38725,0.429986],[185,0.446424,0.5534],[183,0.364911,0.420854]],"c":[[4392,58.86,57.1,63.61],[2184,53.29,53.4,64.54],[1638,47.24,46.34,63.17]],"h":[[[0.0056,0.0056],[0.0056,0.0056],[169.27,169.58],[9.774,9.565]],[[0.1661,0.063],[0.1451,0.0488],[170.49,168.43],[9.734,9.143]],[[0.1529,0.0074],[0.1218,0.0074],[165.03,166.25],[10.158,9.804]],[[0.1693,0.0542],[0.1403,0.0305],[162.0,164.3],[9.105,9.558]]]};
+let cn=new URLSearchParams(location.search).get('lang')==='zh',k=0,t=0,n=3;
+const $=s=>document.getElementById(s),l=(en,zh)=>cn?zh:en;
+const cols=['#c1d2de','#76b5fc','#ffb678','#62f2c0'];
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function tabs(id,names,sel,set){
+ const root=$(id);
+ if(root.childElementCount!==names.length) root.replaceChildren(...names.map((a,i)=>{let b=document.createElement('button');b.onclick=()=>{set(i);render()};return b}));
+ [...root.children].forEach((b,i)=>{b.textContent=names[i];b.setAttribute('aria-pressed',i===sel)})
+}
+function lines(){
+ const a=D.s[k],i=Number($('horizon').value)/3-1,cap=k?10:3.5,pts=k?[0,2,4,6,8,10]:[0,1,2,3];
+ const x=m=>44+m*93,y=v=>192-172*v/cap;
+ $('scope').textContent='Qwen3.5-0.8B B17  ·  '+a.n+l(' windows  /  ',' 窗口  /  ')+a.k+(k?l(' flights',' 航迹'):l(' tracks',' 轨迹'))+'  ·  FDE (m)';
+ let z=pts.map(v=>'<line x1="44" y1="'+y(v)+'" x2="509" y2="'+y(v)+'" stroke="#32525c"/><text x="30" text-anchor="end" y="'+(y(v)+4)+'">'+v+'</text>').join('');
+ z+='<path d="M'+x(i)+' 10V195" stroke="#cbece4" stroke-width="1" stroke-dasharray="3 3"/>';
+ z+=Array.from({length:6},(_,j)=>'<text text-anchor="middle" x="'+x(j)+'" y="216">'+(j+1)*3+'s</text>').join('');
+ const vals=a.y.map(y=>y[i]);
+ a.y.forEach((row,j)=>{
+  const color=cols[j];
+  z+='<polyline fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+(j===3?3:2.1)+'" stroke-dasharray="'+['8 5','2 4','9 3 2 3','none'][j]+'" points="'+row.map((v,m)=>x(m)+','+y(v)).join(' ')+'"/>';
+  z+=row.map((v,m)=>'<circle cx="'+x(m)+'" cy="'+y(v)+'" r="'+(i===m?5.25:3)+'" stroke="'+color+'" stroke-width="2" fill="'+(m===i?color:'#08232e')+'"/>').join('')
+ });
+ $('lines').innerHTML=z;
+ $('time').textContent=(i+1)*3+' s';$('horizon').setAttribute('aria-valuetext',$('time').textContent);
+ $('legend').innerHTML=vals.map((v,j)=>'<div><span style="color:'+cols[j]+'">'+(j+1)*2+l(' steps',' 步')+(v===Math.min(...vals)?' ◆':'')+'</span><b style="color:'+cols[j]+'">'+v.toFixed(3)+' m</b></div>').join('')
+}
+function rtable(id,head,rows,own,foot,extra=false){
+ const style=(i,extra='')=>' class="'+(i===own?'ours ':'')+extra+'"';
+ const tr=([name,vals,higher,dec,marks])=>{
+   const best=(higher?Math.max:Math.min)(...vals);
+   return '<tr><td>'+name+'</td>'+vals.map((v,j)=>'<td'+style(j+1,v===best?'win':'')+'>'+v.toFixed(dec)+'</td>').join('')+(extra?'<td class="marks">'+(marks||'')+'</td>':'')+'</tr>'
+ };
+ $(id).innerHTML='<table><thead><tr>'+head.map((s,j)=>'<th scope="col"'+style(j,extra&&j===head.length-1?'marks':'')+'>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(tr).join('')+'</tbody>'+(foot?'<tfoot>'+tr(foot)+'</tfoot>':'')+'</table>'
+}
+function results(){
+ const a=D.p[t],unit=t===1?'°':'m',dec=t===1?2:3;
+ $('unit').textContent=(t===1?'MAE (°)':'FDE (m)')+' ↓  ·  '+a.n+l(' windows  /  ',' 窗口  /  ')+a.r+l(' recordings',' 条录制');
+ const all=a.rows.map(x=>x.slice(2)),mx=Math.max(...all.flat()),mn=Math.min(...all.flat());
+ const marks=vs=>{
+ const xs=vs.map(v=>6+210*(v-mn)/(mx-mn));
+ return '<svg class="g" viewBox="0 0 222 20" preserveAspectRatio="none" aria-hidden="true"><line x1="'+Math.min(...xs)+'" x2="'+Math.max(...xs)+'" y1="10" y2="10" stroke="#8ba09d" stroke-width="2"/><rect x="'+(xs[0]-3.3)+'" y="6.7" width="6.6" height="6.6" fill="#96511e"/><path d="M'+xs[1]+' 4l5 6 -5 6 -5 -6Z" fill="white" stroke="#2877a3" stroke-width="1.65"/><circle cx="'+xs[2]+'" cy="10" r="4.35" fill="#007257" stroke="#f4f7f4" stroke-width=".7"/></svg>'
+ };
+ const hdr=[l('Backbone','基座'),l('External','外部'),l('Direct','直出'),l('Recurrent','递推'),l('Lower error ←','误差更低 ←')];
+ rtable('scores',hdr,a.rows.map((q,i)=>[q[0]+'<small>'+q[1]+'</small>',all[i],false,dec,marks(all[i])]),3,[l('Mean','均值'),[0,1,2].map(j=>mean(all.map(v=>v[j]))),false,dec],true);
+ const [g,lo,hi]=a.interval.map(v=>v.toFixed(2)),u=unit==='°'?'°':l(' cm',' 厘米');
+ $('gain').textContent=l('◆ Lowest error in each row. Recurrent forecasts reduce mean error relative to external methods by ','◆ 为每行最优。递推相对外部方法的平均误差降低 ')+g+u+l(' (95% interval ','（95% 区间 ')+lo+'–'+hi+u+l('). Intervals resample complete recordings.','）。区间按整条录制重采样。');
+}
+
+let currentRehabMask=0;
+function renderRehab(inChinese){
+ const l=(a,b)=>inChinese?b:a, el=id=>document.getElementById(id);
+ const rows=[[[82.191780822,0.811599535,121.906242371],[85.322896282,0.834705226,122.100204468],[85.127201566,0.83177841,117.310935974],[76.516634051,0.747741248,130.944244385],[75.146771037,0.736543829,134.36416626],[87.866927593,0.861979567,120.432098389]],[[73.776908023,0.726870526,137.723770142],[73.581213307,0.711006247,139.848983765],[74.363992172,0.722435009,135.491592407],[64.383561644,0.620917212,145.23576355],[65.166340509,0.641207672,150.64781189],[73.385518591,0.718829103,136.010269165]],[[75.929549902,0.749174325,133.769119263],[73.189823875,0.710917066,136.501800537],[75.342465753,0.740264459,131.441162109],[66.731898239,0.648354734,142.2212677],[66.731898239,0.650575494,150.581298828],[79.060665362,0.769681815,131.759307861]],[[77.886497065,0.762946061,131.575805664],[76.908023483,0.739388626,133.301528931],[80.626223092,0.776386489,128.608779907],[72.994129159,0.713294475,139.406677246],[72.015655577,0.706605534,145.088439941],[78.473581213,0.753286486,130.608581543]]][currentRehabMask],names=["DGCNN", "PointNet++", "Point Transformer", "Point GRU", "Point WorldJEPA", "Loop-JEPA"];
+ const labels=inChinese?['完整','中间缺帧','末尾缺帧','随机缺帧']:['Full','Middle','Tail','Random'];
+ const chosen=rows[5],total=511,correct=Math.round(chosen[0]*total/100);
+ el('rcTitle').textContent=l('Recognizing 21 rehabilitation actions','识别 21 类康复动作');
+ el('rcAccuracy').textContent=chosen[0].toFixed(2)+'%';
+ el('rcRatio').textContent='Loop-JEPA  ·  '+correct+' / '+total+'  ·  '+labels[currentRehabMask];
+ el('rcDesc').textContent=l('We trained on 16 people and validated on four others. The highest scoring Loop-JEPA configuration adapts Llama-3.2-1B-Instruct with LoRA and trainable normalization. It starts without radar pretraining.','16 人训练，另 4 人验证。展示综合验证分最高的 Loop-JEPA 配置。它从 Llama-3.2-1B-Instruct 起步，用 LoRA 在康复点云上训练并更新归一化层，未加载旧雷达权重。');
+ const tabs=el('rcButtons');tabs.setAttribute('aria-label',l('Input condition','输入条件'));
+ if(!tabs.children.length)labels.forEach((s,i)=>{let b=document.createElement('button');b.type='button';b.setAttribute('aria-controls','rcTable');b.onclick=()=>{currentRehabMask=i;renderRehab(document.documentElement.lang.startsWith('zh'))};tabs.appendChild(b)});
+ [...tabs.children].forEach((b,i)=>{b.textContent=labels[i];b.setAttribute('aria-pressed',i===currentRehabMask)});
+ const best=[0,1,2].map(j=>(j===2?Math.min:Math.max)(...rows.map(r=>r[j])));
+ const head=inChinese?['方法','准确率 ↑','宏 F1 ↑','关节误差<br>(mm) ↓']:['Method','Acc. ↑','Macro F1 ↑','MPJPE<br>(mm) ↓'];
+ const table='<table aria-label="'+l('Rehabilitation validation','康复动作验证')+'"><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+[5,1,2,0,3,4].map(i=>'<tr class="'+(i===5?'rcOurs':'')+'"><td>'+names[i]+'</td>'+rows[i].map((v,j)=>'<td class="'+(v===best[j]?'rcWin':'')+'">'+v.toFixed([2,3,1][j])+(j===0?'%':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ el('rcTable').innerHTML=table;
+ el('rcNote').textContent=l('Underlining marks the best value in each column. Each row uses one checkpoint throughout. Masks remove 15 of 30 frames. Relative joint error covers all frames.','下划线标出每列最优值。每个模型在四种条件下都用同一检查点。缺帧时遮去 30 帧中的 15 帧，相对关节误差按全部帧计算。');
+}
+
+function render(){
+ renderRehab(cn);
+ document.documentElement.lang=cn?'zh-CN':'en';
+ document.querySelectorAll('[data-l]').forEach(e=>e.textContent=e.dataset.l.split('|')[+cn]);
+ $('en').setAttribute('aria-pressed',!cn);$('zh').setAttribute('aria-pressed',cn);
+ tabs('kind',[l('Walk','行人'),l('Flight','无人机')],k,j=>k=j);lines();
+ tabs('tasks',[l('Walk · 6s','行人 6s'),l('Tilt · 3s','倾角 3s'),l('Flight · 6s','无人机 6s')],t,j=>t=j);results();
+ const qnames=cn?['传播信道','未来意图','运动学','身体姿态','安全决策','空间定位']:['Propagation','Intent','Kinematics','Posture','Safety','Location'];
+ rtable('language',[l('Topic','主题'),l('External','外部'),'Loop-JEPA'],D.q.map(([count,e,r],i)=>[qnames[i]+' · '+count,[e,r],true,3]),2);
+ const sn=cn?['完整','中间缺 8 帧','末尾缺 6 帧']:['Complete','Middle 8 lost','Last 6 lost'];
+ rtable('street',[l('Input','输入'),l('Pretrained','预训练'),l('Base','无预训练'),'T-RODNet'],D.c.map(([count,...a],i)=>[sn[i]+'<small>'+count+l(' frames',' 帧')+'</small>',a,true,2]),1);
+ tabs('people',[1,2,4,8].map(x=>x+(cn?' 人':'')),n,j=>n=j);
+ const hn=cn?['动作 F1 ↑','后半缺帧 F1 ↑','3 秒关节误差 (mm) ↓','3 秒倾角 (°) ↓']:['Action F1 ↑','Tail masked F1 ↑','3 s joint error (mm) ↓','3 s tilt error (°) ↓'];
+ rtable('body',[l('Metric','指标'),l('Pretrained','预训练'),l('Base','无预训练')],D.h[n].map((vs,j)=>[hn[j],vs,j<2,[4,4,2,3][j]]),1);
+}
+$('en').onclick=()=>{cn=false;render()};$('zh').onclick=()=>{cn=true;render()};$('horizon').oninput=lines;render();
+</script></body></html>
