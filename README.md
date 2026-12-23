@@ -7,16 +7,16 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 ## Paper and availability
 
-**Loop-JEPA is the planned v2 of [arXiv:2611.32113](https://arxiv.org/abs/2611.32113), expected in late December 2026.** The announcement date depends on arXiv processing.
+**[Loop-JEPA v2](https://arxiv.org/abs/2611.32113v2) is now available on arXiv.** The official release, including the training and evaluation code, will follow in **early January 2027**.
 
 | Version | What changed |
 |:--|:--|
 | [v1 · PhysRF-WorldJEPA](https://arxiv.org/abs/2611.32113v1) · 24 Nov 2026 | The model recovered the present from degraded radar, predicted the next 3 seconds and retrieved descriptions from a frozen representation. |
-| v2 · Loop-JEPA · in preparation | The same language backbone now advances its own predicted state every 3 seconds without new observations. We compare direct and recurrent forecasts from one checkpoint, extend supervision to longer horizons and test whether another backbone can continue the forecast. |
+| [v2 · Loop-JEPA](https://arxiv.org/abs/2611.32113v2) · 22 Dec 2026 | The same language backbone now advances its own predicted state every 3 seconds without new observations. We compare direct and recurrent forecasts from one checkpoint, extend supervision to longer horizons and test whether another backbone can continue the forecast. |
 
 **Data requests.** Email [scutlab407@163.com](mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request) with your affiliation, research use and requested data. We will confirm which materials can be shared and under what terms.
 
-**Code and checkpoints.** We plan to release the training and evaluation code and model checkpoints after we submit the manuscript to the journal. We will post the links here.
+**Model checkpoints.** We plan to release the model checkpoints after we submit the manuscript to the journal. We will post the download links here.
 
 ## Seven prespecified backbone pairs
 
