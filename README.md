@@ -10,6 +10,31 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 What can a language model predict after the last radar echo? Loop-JEPA estimates the current scene from three seconds of radar. Every three seconds, the same backbone takes its previous prediction as input. Physical measurements supervise each training step. A moving-average teacher supplies latent targets for the current state and first forecast.
 
+## Results at a glance
+
+Recurrence reduced all three mean forecast errors on every one of the 18 backbones. Against three external training methods, Loop-JEPA achieved lower errors on all three tasks in **44 of 54** matched comparisons. Recurrence requires additional backbone calls.
+
+| Test · 18-backbone mean ↓ | Direct | **Loop-JEPA · recurrent** | Error reduction |
+|:--|--:|--:|--:|
+| [Pedestrian · 6 s FDE](https://heute2004.github.io/loop-jepa-site/#results) | 1.5313 m | **1.4078 m** | 8.1% |
+| [Torso tilt · 3 s MAE](https://heute2004.github.io/loop-jepa-site/#results) | 4.9071° | **2.7563°** | 43.8% |
+| [Drone · 6 s FDE](https://heute2004.github.io/loop-jepa-site/#results) | 3.0339 m | **2.8006 m** | 7.7% |
+
+| Metric | Loop-JEPA | Reference | Evaluation |
+|:--|--:|:--|:--|
+| [Coarse action · macro F1](https://heute2004.github.io/loop-jepa-site/#recognition) ↑ | 0.6267 | **0.7044** · LoFT | Test · 18 backbones |
+| [Virtual RIS · label agreement](https://heute2004.github.io/loop-jepa-site/#recognition) ↑ | **69.61%** | 19.71% · LoFT | Test · 7 tracks · 476 pairs |
+| [Drone · 12 s FDE](https://heute2004.github.io/loop-jepa-site/#drone12) ↓ | **3.7866 m** | 3.8742 m · Independent queries | Test · 4-step training · 108 windows |
+| [Radar QA · macro token F1](https://heute2004.github.io/loop-jepa-site/#qa) ↑ | **0.4923** | 0.4152 · v2 baselines | v2 · 7 pairs · 1,099 prompts |
+| [Handoff at 3 s · extra error at 6 s](https://heute2004.github.io/loop-jepa-site/#handoff) ↓ | **1.86 cm** | 24.48 cm · Align current states | Validation · 306 ordered pairs |
+| [ETH/UCY · 3 s FDE](https://heute2004.github.io/loop-jepa-site/#coordinates) ↓ | 0.790 m | **0.619 m** · Kalman filter | Clean coordinates · 5 scenes |
+| [Harvard · action accuracy](https://heute2004.github.io/loop-jepa-site/#rehabShow) ↑ | **87.87%** | 85.32% · PointNet++ | Validation · 16 train, 4 held out |
+| [CRUW · joint AP](https://heute2004.github.io/loop-jepa-site/#roadTest) ↑ | 55.02 | **63.73** · T-RODNet | Internal test · 4 held-out sequences |
+
+Bold marks the better value per row. The handoff penalty measures the extra error after switching models. Harvard and CRUW use Llama-3.2-1B.
+
+[**All 20 metrics and comparison methods →**](https://heute2004.github.io/loop-jepa-site/#metrics) · [Explore individual backbones](https://heute2004.github.io/loop-jepa-site/#paired)
+
 [![Loop-JEPA · flight, pose, tracking and model replies](media/preview.gif)](https://heute2004.github.io/loop-jepa-site/replay.html)
 
 **[Open the interactive demo](https://heute2004.github.io/loop-jepa-site/replay.html)** · [Watch the 2 min 38 s film](https://heute2004.github.io/loop-jepa-site/#demo) · [Compare 18 backbones](https://heute2004.github.io/loop-jepa-site/#results)

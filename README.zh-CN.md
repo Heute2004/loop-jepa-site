@@ -10,6 +10,31 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 最后一帧雷达回波消失后，语言模型还能预测多远？Loop-JEPA 先从三秒回波中估计当前状态，再把预测状态送回同一个语言模型，每次向前推演三秒。训练时，每步都与实测物理量比较，指数移动平均教师还为当前状态和第一步预测提供潜态目标。
 
+## 指标总览
+
+在 18 个底座上，闭环递推相对同权重直出都降低了三项平均误差。每个底座分别与三种外部训练方法对比，**54 组中有 44 组三项误差同时更低**。递推需要额外调用主干。
+
+| 正式测试 · 18 个底座均值 ↓ | 同权重直出 | **Loop-JEPA · 递推** | 误差降幅 |
+|:--|--:|--:|--:|
+| [行人 · 6 秒终点误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#results) | 1.5313 m | **1.4078 m** | 8.1% |
+| [躯干 · 3 秒倾角平均绝对误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#results) | 4.9071° | **2.7563°** | 43.8% |
+| [无人机 · 6 秒终点误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#results) | 3.0339 m | **2.8006 m** | 7.7% |
+
+| 指标 | Loop-JEPA | 参考值 | 评测范围 |
+|:--|--:|:--|:--|
+| [粗类动作 · 宏 F1](https://heute2004.github.io/loop-jepa-site/?lang=zh#recognition) ↑ | 0.6267 | **0.7044** · LoFT | 正式测试 · 18 底座 |
+| [虚拟 RIS · 动作判断一致率](https://heute2004.github.io/loop-jepa-site/?lang=zh#recognition) ↑ | **69.61%** | 19.71% · LoFT | 正式测试 · 7 轨 · 476 对观测 |
+| [无人机 · 12 秒终点误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#drone12) ↓ | **3.7866 m** | 3.8742 m · 独立查询 | 正式测试 · 四步训练 · 108 窗 |
+| [雷达问答 · 词元宏 F1](https://heute2004.github.io/loop-jepa-site/?lang=zh#qa) ↑ | **0.4923** | 0.4152 · v2 外部对照 | v2 · 7 对 · 1,099 题 |
+| [3 秒换手 · 6 秒额外误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#handoff) ↓ | **1.86 cm** | 24.48 cm · 当前态对齐 | 验证集 · 306 个有向组合 |
+| [ETH/UCY · 3 秒终点误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#coordinates) ↓ | 0.790 m | **0.619 m** · 卡尔曼滤波 | 外域 · 完整坐标 · 5 个场景 |
+| [Harvard · 动作准确率](https://heute2004.github.io/loop-jepa-site/?lang=zh#rehabShow) ↑ | **87.87%** | 85.32% · PointNet++ | 验证集 · 16 人训练 · 留出 4 人 |
+| [CRUW · 联合 AP](https://heute2004.github.io/loop-jepa-site/?lang=zh#roadTest) ↑ | 55.02 | **63.73** · T-RODNet | 内部测试 · 留出 4 段序列 |
+
+粗体标出每行较优值。换手代价指更换底座后增加的误差。此表的 Harvard 与 CRUW 结果来自 Llama-3.2-1B。
+
+[**完整 20 项指标和对照方法 →**](https://heute2004.github.io/loop-jepa-site/?lang=zh#metrics) · [逐底座查看](https://heute2004.github.io/loop-jepa-site/?lang=zh#paired)
+
 [![Loop-JEPA · 飞行、骨架、墙后追踪与语言问答](media/preview.gif)](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh)
 
 **[进入完整互动演示](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh)** · [播放 2 分 38 秒中文短片](https://heute2004.github.io/loop-jepa-site/?lang=zh#demo) · [查看 18 底座正式测试](https://heute2004.github.io/loop-jepa-site/?lang=zh#results)
