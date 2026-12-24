@@ -7,10 +7,10 @@
 <meta property="og:image:height" content="1456">
 <meta property="og:image:alt" content="Two selected drone flights with Loop-JEPA and three other models predicting their endpoints.">
 <meta name="twitter:card" content="summary">
-<title>Loop-JEPA · Radar World Models · 雷达世界模型</title>
-<meta name="description" content="Compare direct and recurrent radar forecasts across 18 language backbones, inspect paired intervals and explore state transfer.">
-<meta property="og:title" content="Loop-JEPA · Radar World Models">
-<meta property="og:description" content="Test results for 18 backbones, three forecasting tasks and three matched training methods.">
+<title>Loop-JEPA: Training Large Language Models as Predictive Radar World Models</title>
+<meta name="description" content="Loop-JEPA v3 has been submitted to arXiv. Explore 18-backbone forecasts, radar replays and language answers, or read the public v2 paper.">
+<meta property="og:title" content="Loop-JEPA: Training Large Language Models as Predictive Radar World Models">
+<meta property="og:description" content="v3 submitted to arXiv. Compare 18 backbones across three prediction tasks and replay 13 radar examples.">
 <meta property="og:type" content="website">
 <style>
 :root{--ink:#112c35;--mut:#4c636a;--green:#006956;--line:#cfdbd8;--lite:#f4f7f4;--deep:#08232e;--mint:#62f2c0;--mono:Consolas,Menlo,monospace}
@@ -25,7 +25,7 @@ nav,.flex,nav>a,.legend,.readout,.catlinks,.end{display:flex;align-items:center;
 h2{font-size:clamp(27px,3.08vw,42px);font-weight:655;margin:7px 0 15px}.intro h2{font-size:clamp(23px,2.05vw,31px);line-height:1.26;font-weight:550;max-width:480px}
 .intro p{max-width:460px;font-size:16px}.intro .by{font-size:13.5px;margin:0 0 26px;letter-spacing:0;color:#38555e}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:23px 0 14px}.actions a:first-child{border-radius:6px;background:var(--green);color:#fff;text-decoration:none;padding:10px 16px;font-weight:600}.actions a:first-child:hover{background:#11463e}.actions a+ a{font-size:14px;color:var(--green);font-weight:600}
-.intro .release{font-size:13px;color:var(--mut);margin-top:12px}.release a{color:var(--green)}
+.intro .release{font-size:13px;color:var(--mut);margin-top:12px}.release a{white-space:nowrap;color:var(--green)}
 .board{background:var(--deep);color:white;padding:25px 27px 23px;border-radius:14px;box-shadow:0 15px 30px #032a3510}
 .board .kick,.board strong{color:var(--mint)}.board .flex,.readout{justify-content:space-between;flex-wrap:wrap;gap:10px}.board h3{margin:7px 0 0;font-size:22px;font-weight:580}
 .board .btns{border-color:#37535c}.board button{color:#e0efef;font-size:13px;padding:5px 10px;min-height:30px}.board button[aria-pressed=true]{color:#081e24;background:var(--mint)}
@@ -232,11 +232,11 @@ details h3{padding-top:7px}
 <nav id="top"><a href="#top"><svg width="40" height="27" viewBox="0 0 42 28" aria-hidden="true"><path d="M20 14C7-7-3 16 5 21S17 18 22 12 33 1 38 9 35 29 20 14" fill="none" stroke="#006956" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="7" r="3.8" fill="#ee8751"/></svg>Loop-JEPA</a><div class="catlinks"><a href="#demo" data-l="Demo|演示"></a><a href="#results" data-l="Results|主结果"></a><a href="#method" data-l="Training|训练"></a><a href="#horizons" data-l="Rollouts|长时预测"></a><a href="#qa" data-l="QA|问答"></a><a href="#handoff" data-l="Handoff|接力"></a><a href="#transfer" data-l="Transfer|跨硬件"></a><a href="#paper" data-l="Paper &amp; data|论文与数据"></a><div class="btns"><button id="en" lang="en" aria-pressed="true">EN</button><button id="zh" lang="zh-CN" aria-pressed="false">中文</button></div></div></nav>
 <main><div class="hero"><div class="intro">
 <div class="kick" data-l="Millimeter-wave radar  /  Research demo|毫米波雷达  /  研究成果展示"></div><h1>Loop-JEPA</h1>
-<h2 data-l="Training language models as radar world models|如何将语言模型训练成雷达世界模型"></h2>
+<h2 data-l="Training Large Language Models as Predictive Radar World Models|将大语言模型训练成预测型雷达世界模型"></h2>
 <p class="by">Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang</p>
 <p data-l="After the last radar echo, how far can a language model predict motion? Loop-JEPA learns to feed its own predicted state back into the same backbone every three seconds.|最后一帧雷达回波消失后，语言模型还能预测多远？Loop-JEPA 让同一个语言模型读回自己的预测，每次向前推演三秒。"></p>
-<div class="actions"><a href="replay.html" data-case="climb" data-l="Open full demo ↗|进入完整演示 ↗"></a><a href="#results" data-l="18 backbones ↓|18 底座测试 ↓"></a><a href="https://arxiv.org/abs/2611.32113v2" target="_blank" rel="noopener" data-l="arXiv v2 ↗|arXiv v2 ↗"></a></div>
-<p class="release"><span data-l="24 Dec 2026 · Results preview for v3. |2026 年 12 月 24 日 · v3 结果预览。"></span><a href="#paper" data-l="Versions, data &amp; code|论文版本、数据与代码"></a></p>
+<div class="actions"><a href="replay.html" data-case="climb" data-l="Open demo ↗|进入完整演示 ↗"></a><a href="#results" data-l="18 backbones ↓|18 底座测试 ↓"></a><a href="https://arxiv.org/abs/2611.32113v2" target="_blank" rel="noopener" data-l="arXiv v2 ↗|阅读 arXiv v2 ↗"></a></div>
+<p class="release"><strong data-l="v3 submitted|v3 已提交"></strong><span data-l=" · Awaiting arXiv announcement|，待 arXiv 公告"></span>　<a href="#paper" data-l="History ↓|论文与资源 ↓"></a></p>
 </div>
 <div class="board paired" id="paired">
 <div class="flex"><div class="kick" data-l="Test   /   18 checkpoints|正式测试   /   18 份权重"></div><div id="measure" class="btns" role="group" aria-label="Metric / 指标"></div></div>
@@ -369,7 +369,7 @@ details h3{padding-top:7px}
 <section class="block" id="paper"><div class="kick" data-l="07  /  Paper and access|07  /  论文与资源"></div><h2 data-l="From PhysRF-WorldJEPA to Loop-JEPA|从 PhysRF-WorldJEPA 到 Loop-JEPA"></h2>
 <div class="split"><div><div class="row"><h3><a href="https://arxiv.org/abs/2611.32113v1" target="_blank" rel="noopener">v1 · PhysRF-WorldJEPA ↗</a></h3><p data-l="24 November 2026. The original model recovered the current state and predicted one future window. Fitting a retrieval head on frozen representations lifted top-ten recall from 5.95% to 15.01% on 706 test windows.|2026 年 11 月 24 日。初版先恢复当前状态，再预测下一个窗口。在冻结表征上拟合检索头后，706 个测试窗口的前十召回率从 5.95% 提升到 15.01%。"></p></div>
 <div class="row"><h3><a href="https://arxiv.org/abs/2611.32113v2" target="_blank" rel="noopener">v2 · Loop-JEPA ↗</a></h3><p data-l="22 December 2026. The paper introduces recurrent training, longer prediction horizons and cross-backbone handoffs. The original test comparison pairs seven backbones with external predictors.|2026 年 12 月 22 日。论文引入闭环递推训练、更长时域监督和跨底座接力。原文在七个底座上与外部方法配对测试。"></p></div>
-<div class="row"><h3 data-l="v3 results preview|v3 结果预览"></h3><p data-l="24 December 2026. The expanded comparison covers three external training methods on each of 18 backbones. These results preview the revision in preparation.|2026 年 12 月 24 日。新增 18 个底座各自与三种外部训法的配对测试。本页提前展示修订稿中的实验结果。"></p>
+<div class="row"><h3 data-l="v3 · Submitted to arXiv|v3 · 已提交，待 arXiv 公告"></h3><p lang="en" style="text-wrap:balance"><strong>Loop-JEPA: Training Large Language Models as Predictive Radar World Models</strong></p><p data-l="We submitted the revision under the same arXiv identifier. While it awaits announcement, v2 remains the latest public paper. The expanded tests compare three external training methods on each of 18 backbones.|我们沿用原 arXiv 编号提交了修订稿。目前公开可读的最新版本为 v2。扩展测试在 18 个底座上各对比三种外部训练方法。"></p>
 <a href="https://arxiv.org/abs/2611.32113" target="_blank" rel="noopener" data-l="Version history at arXiv:2611.32113 ↗|查看 arXiv:2611.32113 版本记录 ↗"></a></div></div>
 <div><div class="row"><h3 data-l="Request data by email|邮件申请数据"></h3><a href="mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request">scutlab407@163.com ↗</a><p data-l="Please include your affiliation, intended research use and the data you need. We will reply with availability and applicable conditions.|请注明单位、研究用途和所需数据范围。我们会邮件回复可提供的内容及使用条件。"></p></div>
 <div class="row"><h3 data-l="Code and checkpoints|代码与模型权重"></h3><p data-l="We plan to release the training and evaluation code with the official version in early January 2027. Model checkpoints will follow journal submission.|计划于 2027 年 1 月上旬随正式版发布训练与评测代码，模型权重在期刊投稿后公开。"></p></div></div></div></section>

@@ -1,12 +1,12 @@
 # Loop-JEPA · 雷达世界模型
 
-**Training Language Models as Radar World Models with Loop-JEPA**
+**Loop-JEPA: Training Large Language Models as Predictive Radar World Models**
 
 Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 [**打开中文互动演示 ↗**](https://heute2004.github.io/loop-jepa-site/?lang=zh) · [English demo](https://heute2004.github.io/loop-jepa-site/) · [English README](README.md) · [离线回放页](replay.html?raw=1)
 
-**2026 年 12 月 24 日 · v3 结果预览**　[阅读已发布的 arXiv v2](https://arxiv.org/abs/2611.32113v2) · [查看版本记录](https://arxiv.org/abs/2611.32113)
+**v3 已提交，待 arXiv 公告**　[阅读已公开的 v2](https://arxiv.org/abs/2611.32113v2) · [查看版本记录](https://arxiv.org/abs/2611.32113)
 
 最后一帧雷达回波消失后，语言模型还能预测多远？Loop-JEPA 先从三秒回波中估计当前状态，再把预测状态送回同一个语言模型，每次向前推演三秒。训练时，每步都与实测物理量比较，指数移动平均教师还为当前状态和第一步预测提供潜态目标。
 
@@ -103,12 +103,13 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 ## 论文版本与资源获取
 
-**[Loop-JEPA v2](https://arxiv.org/abs/2611.32113v2) 已在 arXiv 发布。** 我们将于 **2027 年 1 月上旬** 发布 Loop-JEPA 正式版，并同步公开训练和评测代码。
+我们已在原编号 [arXiv:2611.32113](https://arxiv.org/abs/2611.32113) 下提交 v3 修订稿，目前公开可读的最新版本为 [v2](https://arxiv.org/abs/2611.32113v2)。正式版及训练、评测代码计划于 **2027 年 1 月上旬** 发布。
 
 | 版本 | 研究进展 |
 |:--|:--|
 | [v1 · PhysRF-WorldJEPA](https://arxiv.org/abs/2611.32113v1) · 2026 年 11 月 24 日 | 从受损雷达回波中恢复当前状态，预测 3 秒后的状态，并在冻结表征上检索对应的语言描述。 |
 | [v2 · Loop-JEPA](https://arxiv.org/abs/2611.32113v2) · 2026 年 12 月 22 日 | 让同一个语言模型反复读取自己预测的状态，在没有新观测时每次向前推演 3 秒。新稿用同一检查点比较直接预测与递推，延长训练监督时域，并检验另一个模型能否接续推演。 |
+| **v3 · 已提交** | [扩展测试](https://heute2004.github.io/loop-jepa-site/?lang=zh#results)在 18 个底座上分别对比三种外部训练方法。采用递推后，三项预测误差同时更低的对照组从 14 组增至 **44 组**，共 54 组。 |
 
 **数据申请**　请发邮件至 [scutlab407@163.com](mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request)，注明单位、研究用途和所需数据范围。我们会回复可提供的内容及使用条件。
 

@@ -1,12 +1,12 @@
 # Loop-JEPA · 雷达世界模型
 
-**Training Language Models as Radar World Models with Loop-JEPA**
+**Loop-JEPA: Training Large Language Models as Predictive Radar World Models**
 
 Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 [**Explore the live demo ↗**](https://heute2004.github.io/loop-jepa-site/) · [中文演示](https://heute2004.github.io/loop-jepa-site/?lang=zh) · [中文说明](README.zh-CN.md) · [Offline replays](replay.html?raw=1)
 
-**24 December 2026 · Results preview for v3**　[Read the published v2 preprint](https://arxiv.org/abs/2611.32113v2) · [Check the version history](https://arxiv.org/abs/2611.32113)
+**v3 submitted to arXiv · Awaiting announcement**  ·  [Read v2](https://arxiv.org/abs/2611.32113v2)  ·  [Version history](https://arxiv.org/abs/2611.32113)
 
 What can a language model predict after the last radar echo? Loop-JEPA estimates the current scene from three seconds of radar. Every three seconds, the same backbone takes its previous prediction as input. Physical measurements supervise each training step. A moving-average teacher supplies latent targets for the current state and first forecast.
 
@@ -57,7 +57,7 @@ The two displacement columns measure final position error. Tilt uses mean absolu
 <details>
 <summary>Which results are new, and which recordings overlap v1?</summary>
 
-The 18-backbone comparisons preview work beyond v2. We resample entire tracks in 20,000 paired bootstrap draws, holding the backbones fixed. The v1 pilot used 621 of the 1,463 windows on 33 of 83 recordings. Removing those recordings leaves 468 eligible pedestrian windows and 156 drone windows at 6 s. The mean reductions against the same checkpoint’s direct head are 12.34 cm and 23.33 cm. Every posture recording appeared in the pilot.
+The expanded test covers 18 backbones. The original v2 comparison covered seven. We resample entire tracks in 20,000 paired bootstrap draws, holding the backbones fixed. The v1 pilot used 621 of the 1,463 windows on 33 of 83 recordings. Removing those recordings leaves 468 eligible pedestrian windows and 156 drone windows at 6 s. The mean reductions against the same checkpoint’s direct head are 12.34 cm and 23.33 cm. Every posture recording appeared in the pilot.
 
 The three-task counts against LLM-JEPA, LoFT and MoLF are 1, 7 and 6 for direct prediction and 16, 15 and 13 for recurrence, each out of 18. LoFT has the highest coarse and fine action F1. Forecasting and recognition use separate metrics.
 
@@ -103,12 +103,13 @@ Of the 1,463 test windows, 621 also appeared in v1, including all 570 posture wi
 
 ## Paper and availability
 
-**[Loop-JEPA v2](https://arxiv.org/abs/2611.32113v2) is now available on arXiv.** The official release, including the training and evaluation code, will follow in **early January 2027**.
+We submitted v3 as a revision of [arXiv:2611.32113](https://arxiv.org/abs/2611.32113). [Version 2](https://arxiv.org/abs/2611.32113v2) remains the latest public manuscript. We plan to publish the official version and the training and evaluation code in **early January 2027**.
 
 | Version | What changed |
 |:--|:--|
 | [v1 · PhysRF-WorldJEPA](https://arxiv.org/abs/2611.32113v1) · 24 Nov 2026 | The model recovered the present from degraded radar, predicted the next 3 seconds and retrieved descriptions from a frozen representation. |
 | [v2 · Loop-JEPA](https://arxiv.org/abs/2611.32113v2) · 22 Dec 2026 | The same language backbone now advances its own predicted state every 3 seconds without new observations. We compare direct and recurrent forecasts from one checkpoint, extend supervision to longer horizons and test whether another backbone can continue the forecast. |
+| **v3 · Submitted** | The [expanded evaluation](https://heute2004.github.io/loop-jepa-site/#results) compares Loop-JEPA with three other training methods on 18 backbones. Loop-JEPA leads on all three tasks in **44 of 54** comparisons with recurrence and 14 with direct prediction. |
 
 **Data requests.** Email [scutlab407@163.com](mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request) with your affiliation, research use and requested data. We will confirm which materials can be shared and under what terms.
 
