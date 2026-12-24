@@ -1,9 +1,105 @@
 # Loop-JEPA · 雷达世界模型
 
-**Training Language Models as Radar World Models with Loop-JEPA**  
+**Training Language Models as Radar World Models with Loop-JEPA**
+
 Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
-[**Explore the live demo ↗**](https://heute2004.github.io/loop-jepa-site/) · [中文演示](https://heute2004.github.io/loop-jepa-site/?lang=zh) · [中文说明](README.zh-CN.md) · [Offline HTML](index.html?raw=1)
+[**Explore the live demo ↗**](https://heute2004.github.io/loop-jepa-site/) · [中文演示](https://heute2004.github.io/loop-jepa-site/?lang=zh) · [中文说明](README.zh-CN.md) · [Offline replays](replay.html?raw=1)
+
+**24 December 2026 · Results preview for v3**　[Read the published v2 preprint](https://arxiv.org/abs/2611.32113v2) · [Check the version history](https://arxiv.org/abs/2611.32113)
+
+What can a language model predict after the last radar echo? Loop-JEPA estimates the current scene from three seconds of radar. Every three seconds, the same backbone takes its previous prediction as input. Physical measurements supervise each training step. A moving-average teacher supplies latent targets for the current state and first forecast.
+
+[![Loop-JEPA · flight, pose, tracking and model replies](media/preview.gif)](https://heute2004.github.io/loop-jepa-site/replay.html)
+
+**[Open the interactive demo](https://heute2004.github.io/loop-jepa-site/replay.html)** · [Watch the 2 min 38 s film](https://heute2004.github.io/loop-jepa-site/#demo) · [Compare 18 backbones](https://heute2004.github.io/loop-jepa-site/#results)
+
+## 13 synchronized replays and 31 questions
+
+The model sees radar alone. Anonymized video lets you compare predictions with the recorded motion. Press Space to pause, use the arrow keys to step through frames, or drag the 3D view to rotate it. The replays show selected validation cases. The tables below report full test means.
+
+| Open a scene | What to look for |
+|:--|:--|
+| [Drone in 3D](https://heute2004.github.io/loop-jepa-site/replay.html?case=climb#screen) | A 5.37 m flight with a 3 s endpoint error of **0.52 m** for Loop-JEPA and 4.25–5.23 m for three alternatives. [Two examples](media/flight.png) |
+| [14-joint pose](https://heute2004.github.io/loop-jepa-site/replay.html?case=side#screen) | Compare Loop-JEPA, GaLore and DoRA + rsLoRA on each frame. [Three synchronized poses](media/joints.gif) |
+| [Through-wall tracking](https://heute2004.github.io/loop-jepa-site/replay.html?case=gap#screen) | Switch between full and missing observations and inspect the time series. [Motion plots](media/motion.png) |
+| [31 questions × 21 models](https://heute2004.github.io/loop-jepa-site/replay.html#answers) | Compare replies to the same prompt, then check [a tilt forecast](https://heute2004.github.io/loop-jepa-site/replay.html?qa=tilt#guide) or [an unobservable detail](https://heute2004.github.io/loop-jepa-site/replay.html?qa=shoes#guide). [Answer excerpts](media/answers.png) |
+
+<details>
+<summary>See three synchronized skeleton comparisons</summary>
+
+[![Anonymized video, radar and 14-joint skeletons](media/joints.gif)](https://heute2004.github.io/loop-jepa-site/replay.html?case=side#screen)
+
+</details>
+
+## Test results across 18 backbones
+
+**On all 18 backbones, recurrence reduced all three mean errors relative to the direct head of the same checkpoint.** Against three external training methods on the same backbones, the number of comparisons won on all three endpoints rose from **14/54** with direct prediction to **44/54** with recurrence. Recurrence uses additional backbone calls.
+
+| Predictor | Pedestrian · 6 s ↓ | Torso tilt · 3 s ↓ | Drone · 6 s ↓ |
+|:--|--:|--:|--:|
+| **Loop-JEPA · recurrent** | **1.4078 m** | **2.7563°** | **2.8006 m** |
+| Loop-JEPA · direct | 1.5313 m | 4.9071° | 3.0339 m |
+| LLM-JEPA | 1.5943 m | 5.8690° | 3.0083 m |
+| LoFT | 1.6101 m | 5.8745° | 3.1604 m |
+| MoLF | 1.6855 m | 6.4095° | 2.9269 m |
+
+The two displacement columns measure final position error. Tilt uses mean absolute error. Each checkpoint averages eligible windows, then each backbone receives equal weight. The external methods predict directly. The same recordings are reused across comparisons.
+
+| Change from direct to recurrent | Mean reduction | Paired 95% interval | Tracks / windows |
+|:--|--:|--:|--:|
+| Pedestrian · 6 s | **12.35 cm** | 8.66–16.27 cm | 40 / 507 |
+| Torso tilt · 3 s | **2.15°** | 1.66–2.60° | 30 / 570 |
+| Drone · 6 s | **23.33 cm** | 14.15–33.15 cm | 12 / 156 |
+
+[**Inspect each backbone and the paired intervals**](https://heute2004.github.io/loop-jepa-site/#results) · [Training controls](https://heute2004.github.io/loop-jepa-site/#method) · [3–18 s curves](https://heute2004.github.io/loop-jepa-site/#horizons)
+
+<details>
+<summary>Which results are new, and which recordings overlap v1?</summary>
+
+The 18-backbone comparisons preview work beyond v2. We resample entire tracks in 20,000 paired bootstrap draws, holding the backbones fixed. The v1 pilot used 621 of the 1,463 windows on 33 of 83 recordings. Removing those recordings leaves 468 eligible pedestrian windows and 156 drone windows at 6 s. The mean reductions against the same checkpoint’s direct head are 12.34 cm and 23.33 cm. Every posture recording appeared in the pilot.
+
+The three-task counts against LLM-JEPA, LoFT and MoLF are 1, 7 and 6 for direct prediction and 16, 15 and 13 for recurrence, each out of 18. LoFT has the highest coarse and fine action F1. Forecasting and recognition use separate metrics.
+
+</details>
+
+## Explore the experiments
+
+| Experiment | Main observation |
+|:--|:--|
+| [Change the propagation environment](https://heute2004.github.io/loop-jepa-site/#channel) | Across 14 validation inputs, Loop-JEPA had the lowest mean 6 s pedestrian error. Under strong corridor replay it scored **1.357 m** against 1.671–1.707 m for the external methods. |
+| [Switch backbones at 3 s](https://heute2004.github.io/loop-jepa-site/#handoff) | On 306 ordered validation pairs, aligning predicted states reduced the extra 6 s error of a recurrent handoff from **24.48 cm to 1.86 cm**, using the original reference. |
+| [Answer radar questions](https://heute2004.github.io/loop-jepa-site/#qa) | On 1,099 template questions, macro token F1 rose from 0.4152 to **0.4923**. This is the original seven-pair v2 comparison. Expanded D5 results await full verification. |
+| [Adapt to another sensor](https://heute2004.github.io/loop-jepa-site/#transfer) | On validation data, radar pretraining added **4.73 percentage points** with two Harvard participants and **1.13 joint AP points** with 16 CRUW sequences. The largest subsets favored training without that initialization. |
+
+### CRUW · 77 GHz
+
+In the internal four-sequence test, the Llama-3.2-1B model scored **55.02 joint AP** with radar pretraining and 54.35 without it. T-RODNet trained with missing frames led the 24 entries at **63.73**. The interactive page separates clean, middle-masked and tail-masked inputs.
+
+### Radar3DforRehab · 21 rehabilitation actions
+
+**Loop-JEPA recognized 449 of 511 complete validation windows (87.87%).** PointNet++ recognized 436 on the same windows.
+
+| Method | Action accuracy ↑ | Macro F1 ↑ | Relative MPJPE ↓ |
+|:---|---:|---:|---:|
+| **Loop-JEPA** · Llama-3.2-1B | **87.87%** | **0.862** | 120.4 mm |
+| PointNet++ | 85.32% | 0.835 | 122.1 mm |
+| Point Transformer | 85.13% | 0.832 | **117.3 mm** |
+| DGCNN | 82.19% | 0.812 | 121.9 mm |
+
+We trained on 16 participants and validated on four others. We show the Loop-JEPA configuration with the highest validation score. It adapts Llama-3.2-1B-Instruct to point clouds with LoRA and trainable normalization, starting without a radar checkpoint. With the last 15 frames missing, the same checkpoint achieved **79.06%** accuracy. A separate study in the interactive page measures the benefit of radar initialization with fewer participants.
+
+## arXiv v2 · The original seven pairs
+
+Each backbone receives equal weight. External models predict directly. The last two columns use the same Loop-JEPA checkpoint. Lower error is better.
+
+| Test error | External model | Direct | Recurrent |
+|:--|--:|--:|--:|
+| Pedestrian at 6 s | 1.595 m | 1.511 m | **1.383 m** |
+| Trunk tilt at 3 s | 4.64° | 4.66° | **2.90°** |
+| Drone at 6 s | 3.188 m | 2.928 m | **2.712 m** |
+
+Of the 1,463 test windows, 621 also appeared in v1, including all 570 posture windows and 51 pedestrian windows. After excluding the original recordings, recurrent prediction still reduces mean 6 s error relative to the same checkpoint’s direct head by 12.69 cm for pedestrians and 21.64 cm for drones. This subset analysis was retrospective.
 
 ## Paper and availability
 
@@ -17,30 +113,3 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 **Data requests.** Email [scutlab407@163.com](mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request) with your affiliation, research use and requested data. We will confirm which materials can be shared and under what terms.
 
 **Model checkpoints.** We plan to release the model checkpoints after we submit the manuscript to the journal. We will post the download links here.
-
-## Seven prespecified backbone pairs
-
-Each backbone receives equal weight. External models predict directly. The last two columns use the same Loop-JEPA checkpoint. Lower error is better.
-
-| Test error | External model | Direct | Recurrent |
-|:--|--:|--:|--:|
-| Pedestrian at 6 s | 1.595 m | 1.511 m | **1.383 m** |
-| Trunk tilt at 3 s | 4.64° | 4.66° | **2.90°** |
-| Drone at 6 s | 3.188 m | 2.928 m | **2.712 m** |
-
-Of the 1,463 test windows, 621 also appeared in v1, including all 570 posture windows and 51 pedestrian windows. After excluding the original recordings, recurrent prediction still reduces mean 6 s error relative to the same checkpoint’s direct head by 12.69 cm for pedestrians and 21.64 cm for drones. This subset analysis was retrospective.
-
-The interactive page also reports forecast curves, aggregate answer scores and supervised transfer to CRUW and Harvard.
-
-### Radar3DforRehab · 21 rehabilitation actions
-
-**Loop-JEPA recognized 449 of 511 complete validation windows (87.87%).** PointNet++ recognized 436 on the same windows.
-
-| Method | Action accuracy ↑ | Macro F1 ↑ | Relative MPJPE ↓ |
-|:---|---:|---:|---:|
-| 🟢 **Loop-JEPA** · Llama-3.2-1B | **⭐ 87.87%** | **⭐ 0.862** | 120.4 mm |
-| PointNet++ | 85.32% | 0.835 | 122.1 mm |
-| Point Transformer | 85.13% | 0.832 | **⭐ 117.3 mm** |
-| DGCNN | 82.19% | 0.812 | 121.9 mm |
-
-We trained on 16 participants and validated on four others. We show the Loop-JEPA configuration with the highest validation score. It adapts Llama-3.2-1B-Instruct to point clouds with LoRA and trainable normalization, starting without a radar checkpoint. With the last 15 frames missing, the same checkpoint achieved **79.06%** accuracy. A separate study in the interactive page measures the benefit of radar initialization with fewer participants.

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Loop-JEPA · Radar World Models · 雷达世界模型</title>
-<meta name="description" content="Explore Loop-JEPA radar world models with interactive forecasting, language and cross-sensor results.">
+<meta name="description" content="Compare direct and recurrent radar forecasts across 18 language backbones, inspect paired intervals and explore state transfer.">
 <meta property="og:title" content="Loop-JEPA · Radar World Models">
-<meta property="og:description" content="What happens after the last radar observation? Compare direct and recurrent predictions and explore real validation results.">
+<meta property="og:description" content="Test results for 18 backbones, three forecasting tasks and three matched training methods.">
 <meta property="og:type" content="website">
 <style>
 :root{--ink:#112c35;--mut:#4c636a;--green:#006956;--line:#cfdbd8;--lite:#f4f7f4;--deep:#08232e;--mint:#62f2c0;--mono:Consolas,Menlo,monospace}
@@ -53,46 +53,320 @@ svg.g{display:block;width:100%;min-width:110px;max-width:335px;height:21px}.data
 @media(max-width:980px){#rehabShow{grid-template-columns:1fr;gap:22px}#rehabShow p{max-width:none}}
 @media(max-width:600px){#rehabShow{margin:22px 0;padding:22px 0;gap:18px}#rehabShow #rcButtons{gap:4px;display:grid;grid-template-columns:repeat(4,1fr)}#rehabShow #rcButtons button{font-size:12px;padding:6px 2px}#rehabShow :is(th,td),#rehabShow :is(th,td):first-child{font-size:12px;padding:9px 3px}#rehabShow p{font-size:13px}#rehabShow th{overflow-wrap:normal}#rehabShow :is(th,td):first-child{width:34%}}
 @media(max-width:390px){#rehabShow :is(th,td),#rehabShow :is(th,td):first-child{font-size:11px;padding:8px 2px}#rehabShow #rcButtons button{font-size:11px}}
+
+/* Test explorer */
+html{scroll-padding-top:18px}
+h2,h3{text-wrap:balance}
+:lang(zh-CN) h2,:lang(zh-CN) h3{letter-spacing:0}
+.hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);padding:38px 0 43px}
+.hero h1{font-weight:730}
+.intro h2{max-width:455px}
+nav a[href="#paper"]{white-space:nowrap}
+.catlinks{gap:22px}
+.block{padding:43px 0}
+.block>p{max-width:960px}
+.block h2{line-height:1.18}
+.paired{padding:24px 28px 20px}
+.paired h3{margin:14px 0 13px;font-weight:580;line-height:1.3}
+.paired .btns button{padding:5px 10px;white-space:nowrap}
+.readbig,.selector,.picklabel{display:flex;align-items:center;gap:15px}
+.readbig{align-items:flex-end;gap:22px}
+.readbig>span{display:flex;flex-direction:column;gap:4px}
+.readbig small{font-size:13px;font-weight:550;letter-spacing:.01em}
+.readbig b{font:620 clamp(25px,2.5vw,35px)/1.08 var(--mono);letter-spacing:-.052em}
+.readbig span:first-child small,.selector output{color:#ffbd80}
+.readbig span:nth-child(3),.selector label{color:var(--mint)}
+.readbig .arr{font-size:26px;color:#b6c9cb;line-height:1.4}
+#meanDrop{margin-left:auto;font:700 19px/1.45 var(--mono);letter-spacing:-.06em;background:#143f43;color:var(--mint);padding:0 7px;border-radius:5px}
+#pairgraph{width:100%;display:block;margin:15px 0 11px;overflow:visible;cursor:crosshair}
+#pairgraph text{font:12px var(--mono);fill:#b4cdd1}
+.selector{font:600 14px/1.45 var(--mono);flex-wrap:wrap;justify-content:space-between;gap:3px 8px}
+.selector output{color:#f3f9fa}
+#pick{display:block;width:calc(100% - 38px);padding:0;margin:7px 0 7px 38px;height:18px}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%;margin:34px 0 28px}
+.twin>div+div{border-left:1px solid var(--line);padding-left:8%}
+.twin .sm{margin-top:13px}
+.twin h3{margin:0 0 15px}
+.btns{max-width:100%;flex-wrap:wrap}
+.picklabel{gap:11px;color:var(--mut);font-weight:600;font-size:14px}
+select{font:600 14px/1.35 var(--mono);background:#fff;color:var(--ink);border:1px solid #bdcbca;border-radius:6px;padding:9px;cursor:pointer;min-height:40px}
+select:focus-visible,summary:focus-visible{outline:3px solid #df8244;outline-offset:3px}
+.numbers{table-layout:fixed}
+.numbers th:not(:first-child){font-family:inherit}
+.numbers th:first-child{width:31%}
+.numbers tbody th{background:none;color:var(--ink);overflow-wrap:anywhere}
+.numbers tbody th small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.numbers .ourrow>*,.ourrow th:first-child{color:#064f43;background:#dff2e9;font-weight:700}
+.numbers td.best{font-weight:700;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:1.7px;text-underline-offset:4px}
+#fulltable .numbers td{font-size:17px}
+#fulltable thead th{font-size:14px}
+#fulltable .numbers th:first-child{width:34%;font:600 15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+.tile,.cirow{display:grid;align-items:center;grid-template-columns:87px minmax(0,1fr) 77px;gap:14px;color:var(--ink);font:14px/1.55 var(--mono);min-height:40px}
+.tile>div{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+.tile i{border-radius:2px;height:20px;background:#e0e6e3}
+.tile .both{background:#006956}.tile .roll{background:#71d9b4}
+.tile strong{text-align:right;font-size:15px;white-space:nowrap}
+.tile.total{border-top:1px solid #a0bdb3;color:var(--green);margin-top:8px;padding:4px 0}
+.total span{font:13px/1.4 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;text-align:right;color:var(--mut)}
+.cirow{grid-template-columns:78px minmax(0,1fr) auto;gap:11px;min-height:33px}
+.cirow>span{font-weight:600;font-size:14px;text-align:right}.cirow small{color:var(--mut);font-size:13px;font-weight:400}
+.ciTrack{height:1px;background:var(--line);position:relative}.ciTrack span,.ciTrack i{position:absolute;display:block;inset-block-start:-1px;height:3px;background:#298371}.ciTrack i{inset-block-start:-5px;width:11px;height:11px;transform:translateX(-50%);border-radius:50%;background:#00594a;box-shadow:0 0 0 2px var(--lite)}
+#cmTabs{margin:0 0 6px}
+details{border-top:1px solid var(--line);margin-top:22px}
+details+details{margin-top:0}
+summary{cursor:pointer;color:var(--green);font-size:15px;font-weight:600;line-height:1.44;padding:16px 0}
+details[open]{padding-bottom:12px}
+details>p{font-size:14px;max-width:960px;margin:10px 0 12px}
+details h3{padding-top:7px}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:23px 0 7px}
+.route>div{position:relative;padding:17px;border:1px solid #bfd1cb;background:#e9f0ec;border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.route>div:nth-last-child(-n+2){background:#0c313a;border-color:#0c313a;color:white}
+.route>div:after{content:'→';position:absolute;left:calc(100% + 1px);color:#446c62;width:26px;text-align:center;top:50%;transform:translateY(-50%)}
+.route>div:last-child:after{content:none}
+.route small{color:var(--green);font:600 12px/1.4 var(--mono)}
+.route>div:nth-last-child(-n+2) small{color:var(--mint)}
+#abl .numbers th:first-child{width:25%}#abl .numbers th:nth-child(3){width:33%}
+.longspan{grid-template-columns:1.12fr .88fr;align-items:center}
+.longspan>div+div{border:0;padding:0}.longspan h3{font-size:24px}
+.longspan .plot{margin:13px 0 4px}.longspan .legend div{font-size:14px}
+#longTable{font-size:16px;margin:12px 0;letter-spacing:-.01em;color:#365a60}
+#longTable strong{font:600 clamp(25px,2.4vw,32px)/1.1 var(--mono);letter-spacing:-.04em;color:var(--ink)}
+.smallPlot{max-width:740px;margin:5px auto 22px}.smallPlot h3{color:white;margin-bottom:0;padding-top:4px}
+#language{margin-top:3px}
+#handoff .numbers th:first-child{width:50%}
+#coordinates .numbers th:first-child{width:44%}
+#cruwTable{margin:17px 0 20px}
+#crSizes .numbers th:first-child,#hvSizes .numbers th:first-child{width:22%}
+#crSizes td,#hvSizes td{padding-inline:8px}
+@media(min-width:1021px) and (max-width:1150px){
+ nav .catlinks{gap:15px}.paired .kick{width:100%}.paired{padding:20px}
+ .paired h3{font-size:19px}.cirow{grid-template-columns:73px 1fr auto;gap:9px}
+}
+@media(max-width:1020px){
+ .hero,.twin{grid-template-columns:minmax(0,1fr)}.intro h2{max-width:none}
+ .hero{gap:23px}.paired{max-width:760px;margin:0;width:100%}
+ .catlinks a:nth-child(n+2):not(:last-of-type){display:none}
+ .twin{gap:24px;margin-block:25px}.twin>div+div{border-left:0;padding-left:0}
+ .longspan{grid-template-columns:minmax(0,1fr)}.route>div{padding:13px}
+ .route b{font-size:14px}.block h2{font-size:29px}
+ .numbers th:first-child{width:30%}
+}
+@media(max-width:700px){
+ .hero{padding:24px 0 30px}.paired{padding:18px 15px}#pairgraph text{font-size:17px}
+ .block{padding:32px 0}.block h2{font-size:25px}.block h3{font-size:19px}
+ .catlinks{gap:0}nav .catlinks>a{display:none}.paired .flex{gap:8px}.paired h3{margin:12px 0 10px}
+ .readbig{gap:11px}.readbig .arr{font-size:19px}.readbig b{font-size:clamp(18px,5.5vw,27px)}
+ .readbig small{font-size:12px}#meanDrop{font-size:15px}.selector{font-size:12px}
+ #pick{width:calc(100% - 17px);margin-left:17px}
+ .route{grid-template-columns:1fr;gap:18px}.route>div{display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:11px 15px;gap:8px}
+ .route>div:after{content:'↓';top:100%;left:calc(50% - 13px);transform:none;line-height:18px}
+ .route small{font-size:11px}.route b{font-size:13px;text-align:right}
+ #fulltable .numbers td,#fulltable .numbers th:first-child,#fulltable thead th,summary{font-size:13px}
+ .numbers th:first-child{width:35%}
+ .numbers td,.numbers th,#crSizes td,#hvSizes td{padding:10px 4px}
+ .numbers thead th{overflow-wrap:anywhere}
+ .twin h3{margin-bottom:11px}.tile,.cirow{font-size:12px;gap:8px;min-height:32px}
+ .tile{grid-template-columns:66px minmax(0,1fr) 65px}.tile>div{gap:2px}.tile strong{font-size:13px}.tile i{height:15px}
+ .cirow{grid-template-columns:65px 1fr auto}.cirow>span,.cirow small{font-size:12px}.ciTrack i{height:9px;width:9px;top:-4px}
+ .numbers tbody th small{font-size:10.5px}
+ #generaltable th:first-child{width:27%}#generaltable th:nth-child(4){width:21%}
+ #generaltable th,#cruwTable th:not(:first-child){font-size:11px}
+ #abl .numbers th:nth-child(3){width:39%}
+ #abl .numbers th:first-child{width:26%}#abl .numbers th:last-child{width:14%}
+ .longspan .legend div{font-size:12px}.deepchart{padding:17px 14px}.deepchart .readout{font-size:13px}
+ .picklabel{width:100%;justify-content:space-between}
+ .topbar{align-items:center}
+}
+@media(max-width:425px){
+ #fulltable .numbers th:first-child{width:36%}
+ .numbers th,.numbers td,#fulltable .numbers td,#fulltable thead th,#fulltable .numbers th:first-child{font-size:11.7px}
+ #generaltable th,#generaltable td,#cruwTable th,#cruwTable td{padding-inline:2px}
+ #generaltable th{font-size:10px}
+ #cruwTable th:first-child{width:31%}
+ .route>div{padding:10px 11px}.readbig{gap:8px}.readbig b{font-size:5.1vw}#meanDrop{font-size:13px}
+ .paired .btns button{font-size:12px;padding-inline:7px}.selector{font-size:11px}
+ .cirow{gap:5px}.cirow>span,.cirow small,#abl td{font-size:11px}
+ #pairgraph text{font-size:19px}
+}
+@media(max-width:355px){
+ .numbers td,.numbers th,#fulltable .numbers td,#fulltable .numbers th:first-child,#fulltable thead th,#crSizes td,#hvSizes td{font-size:10.8px;padding-inline:2px}
+ .paired{padding-inline:11px}.paired .btns button{padding-inline:5px}.selector{font-size:10.6px}
+ .readbig b{font-size:16px}#meanDrop{padding-inline:4px}
+ .route small{font-size:10px}.route b{font-size:12px}
+}
+#channel{border-top:1px solid var(--line);margin-top:0;padding:29px 0 0}#channel h3{margin:6px 0 10px;font-size:24px}
+#channel>p{max-width:960px}
+.rfLayout{margin:21px 0 10px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.55fr);align-items:center;gap:5%}
+.rfLayout .numbers th:first-child{width:24%}.rfLayout .numbers th:last-child{width:23%}
+.binline{display:flex;gap:13px;align-items:center}.binline b{font-weight:inherit}.binline b.marked{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.6px}
+.barr{flex:1;position:relative;height:11px;background:#dce6e2;border-radius:2px}
+.barr span{display:block;height:100%;background:#7f9aa4;border-radius:2px}
+.ourrow .barr span{background:var(--green)}.ourrow .barr{background:#c2dfd4}
+.barr i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);box-shadow:0 0 0 1px #ffffff9e}
+.rfLayout select{min-width:0;max-width:100%}
+@media(max-width:1020px){.rfLayout{grid-template-columns:minmax(0,1fr);gap:17px}.rfLayout .picklabel{justify-content:flex-start}}
+@media(max-width:700px){.rfLayout .numbers th:first-child{width:25%}.rfLayout .numbers th:last-child{width:23%}.binline{gap:7px}#channel h3{font-size:20px}}
+
+
+.showcase{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:4%;padding:36px 0 38px;border-top:1px solid var(--line)}
+.showcase h2{font-size:clamp(27px,2.7vw,37px);margin:10px 0}
+.showcase p{font-size:15px;max-width:470px}
+#film{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#071720;border-radius:10px}
+.cliplinks{margin-top:20px;max-width:450px}.cliplinks a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;color:var(--green);padding:10px 0;gap:8px}
+.cliplinks a:after{content:"↗";font:17px system-ui}.cliplinks a:hover{color:var(--ink);text-decoration:underline}
+.filmfoot{font-size:13px;color:var(--mut);display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px;flex-wrap:wrap}.filmfoot a{color:var(--green)}
+.actions a+ a{white-space:nowrap}.actions{gap:12px 19px}
+@media(max-width:1120px){.catlinks{gap:13px}.showcase p,.cliplinks a{font-size:14px}}
+@media(max-width:1020px){.showcase{grid-template-columns:1fr;gap:16px}.showcase p,.cliplinks{max-width:none}.cliplinks{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}}
+@media(max-width:600px){.showcase{padding:26px 0}.cliplinks{grid-template-columns:1fr;margin-top:14px}.cliplinks a{padding:8px 0}.filmfoot{font-size:12px}.actions{gap:11px 14px}.actions a:first-child{padding-inline:13px}.actions a+ a{font-size:13px}}
+
 </style></head>
-<body><nav id="top"><a href="#top"><svg width="40" height="27" viewBox="0 0 42 28" aria-hidden="true"><path d="M20 14C7-7-3 16 5 21S17 18 22 12 33 1 38 9 35 29 20 14" fill="none" stroke="#006956" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="7" r="3.8" fill="#ee8751"/></svg>Loop-JEPA</a><div class="catlinks"><a href="#results" data-l="Results|主结果"></a><a href="#transfer" data-l="Transfer|跨硬件"></a><a href="#paper" data-l="Paper &amp; data|论文与数据"></a><div class="btns"><button id="en" lang="en" aria-pressed="true">EN</button><button id="zh" lang="zh-CN" aria-pressed="false">中文</button></div></div></nav>
+<body>
+<noscript>Enable JavaScript to explore the results. 请启用 JavaScript 查看互动结果。 <a href="https://arxiv.org/abs/2611.32113v2">Loop-JEPA v2</a></noscript>
+<nav id="top"><a href="#top"><svg width="40" height="27" viewBox="0 0 42 28" aria-hidden="true"><path d="M20 14C7-7-3 16 5 21S17 18 22 12 33 1 38 9 35 29 20 14" fill="none" stroke="#006956" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="7" r="3.8" fill="#ee8751"/></svg>Loop-JEPA</a><div class="catlinks"><a href="#demo" data-l="Demo|演示"></a><a href="#results" data-l="Results|主结果"></a><a href="#method" data-l="Training|训练"></a><a href="#horizons" data-l="Rollouts|长时预测"></a><a href="#qa" data-l="QA|问答"></a><a href="#handoff" data-l="Handoff|接力"></a><a href="#transfer" data-l="Transfer|跨硬件"></a><a href="#paper" data-l="Paper &amp; data|论文与数据"></a><div class="btns"><button id="en" lang="en" aria-pressed="true">EN</button><button id="zh" lang="zh-CN" aria-pressed="false">中文</button></div></div></nav>
 <main><div class="hero"><div class="intro">
 <div class="kick" data-l="Millimeter-wave radar  /  Research demo|毫米波雷达  /  研究成果展示"></div><h1>Loop-JEPA</h1>
 <h2 data-l="Training language models as radar world models|如何将语言模型训练成雷达世界模型"></h2>
 <p class="by">Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang</p>
-<p data-l="Three seconds of radar echoes give the model its initial state. The same language model then advances that state three seconds at a time, without receiving another measurement.|模型从三秒雷达回波中估计当前状态。观测停止后，同一个语言模型读回自己的预测，每次向前推演三秒。"></p>
-<div class="actions"><a href="#results" data-l="Explore results ↓|查看实验结果 ↓"></a><a href="https://arxiv.org/abs/2611.32113v1" target="_blank" rel="noopener" data-l="Read v1 on arXiv ↗|阅读 arXiv v1 ↗"></a></div>
-<p class="release"><span data-l="v2 expected in late December 2026.|v2 预计 2026 年 12 月下旬发布。"></span> <a href="#paper" data-l="Data &amp; code|数据与代码"></a></p>
+<p data-l="After the last radar echo, how far can a language model predict motion? Loop-JEPA learns to feed its own predicted state back into the same backbone every three seconds.|最后一帧雷达回波消失后，语言模型还能预测多远？Loop-JEPA 让同一个语言模型读回自己的预测，每次向前推演三秒。"></p>
+<div class="actions"><a href="replay.html" data-case="climb" data-l="Open full demo ↗|进入完整演示 ↗"></a><a href="#results" data-l="18 backbones ↓|18 底座测试 ↓"></a><a href="https://arxiv.org/abs/2611.32113v2" target="_blank" rel="noopener" data-l="arXiv v2 ↗|arXiv v2 ↗"></a></div>
+<p class="release"><span data-l="24 Dec 2026 · Results preview for v3. |2026 年 12 月 24 日 · v3 结果预览。"></span><a href="#paper" data-l="Versions, data &amp; code|论文版本、数据与代码"></a></p>
 </div>
-<div class="board"><div class="flex"><div><div class="kick" data-l="Validation  /  0.8B|验证集  /  0.8B"></div><h3 data-l="Forecast error over time|不同预测时长的终点误差"></h3></div><div class="btns" id="kind"></div></div>
-<p class="sub" id="scope"></p><svg class="plot" id="lines" viewBox="0 0 540 228" role="img" aria-labelledby="scope"></svg><div class="legend" id="legend" aria-live="polite"></div>
-<div class="readout"><label for="horizon" data-l="Horizon|预测时长"></label><input type="range" id="horizon" min="3" max="18" step="3" value="18"><strong id="time">18 s</strong></div>
-<p class="lower" data-l="Drag to compare training horizons. Each supervised step adds 3 s. Training budgets vary. Lower error is better.|拖动比较训练时监督的步数。每步对应 3 秒，训练预算有差异。误差越低越好。"></p></div></div>
-<section class="block" id="results"><div class="kick" data-l="01  /  Matched test|01  /  同底座测试"></div>
-<h2 data-l="What changes when the model rolls forward?|让模型递推，误差有多大变化？"></h2>
-<p data-l="The recurrent forecast has lower mean error than the external method in 20 of 21 comparisons. Each row uses identical test windows and one backbone. Direct and recurrent forecasts share the same Loop-JEPA checkpoint.|21 项比较中，递推在 20 项上比外部方法的平均误差更低。每行使用相同底座和测试窗口。直接预测与递推使用同一份 Loop-JEPA 权重。"></p>
+<div class="board paired" id="paired">
+<div class="flex"><div class="kick" data-l="Test   /   18 checkpoints|正式测试   /   18 份权重"></div><div id="measure" class="btns" role="group" aria-label="Metric / 指标"></div></div>
+<h3 data-l="Same weights, two ways to forecast|同一份权重，两种预测方式"></h3>
+<div class="readbig"><span><small data-l="○  Direct|○  直接预测"></small><b id="directAvg"></b></span><span class="arr" aria-hidden="true">→</span><span><small data-l="●  Recurrent|●  闭环递推"></small><b id="recAvg"></b></span><span id="meanDrop"></span></div>
+<svg id="pairgraph" viewBox="0 0 562 181" role="img" aria-label="Paired test errors / 配对测试误差"></svg>
+<div class="selector"><label for="pick" id="pairlabel"></label><output for="pick" id="pairdetail"></output></div>
+<input id="pick" type="range" min="0" max="17" step="1" value="1" aria-label="Select a backbone / 选择底座">
+<p id="pairinfo"></p>
+</div></div>
+<section class="showcase" id="demo">
+<div>
+<div class="kick" data-l="Interactive demo   /   13 replays|互动演示   /   13 个同步回放"></div>
+<h2 data-l="See what the radar sees|跟着雷达看一遍"></h2>
+<p data-l="The camera shows what happened. The models receive only radar. Scrub the recording to compare their predictions with measured motion, frame by frame.|模型只接收雷达。脱敏实拍供观众核对。拖动时间轴，逐帧比较实测运动和各模型的预测。"></p>
+<div class="cliplinks">
+<a href="replay.html?case=climb#screen" data-case="climb" data-l="01   Drone flight in 3D|01   无人机三维航迹"></a>
+<a href="replay.html?case=side#screen" data-case="side" data-l="02   Skeletons from 14 joints|02   人体 14 关节骨架"></a>
+<a href="replay.html?case=gap#screen" data-case="gap" data-l="03   Tracking with missing frames|03   墙后行人缺帧追踪"></a>
+<a href="replay.html#answers" data-qa="all" data-l="04   31 prompts × 21 models|04   31 题 × 21 个模型"></a>
+</div>
+</div>
+<div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" aria-label="Loop-JEPA demonstration / 演示短片"></video>
+<div class="filmfoot"><span data-l="Selected cases  ·  2:38  ·  No audio|精选案例  ·  2 分 38 秒  ·  无声"></span><a id="downloadFilm" href="media/film-en.mp4" data-l="Open the video ↗|单独播放 ↗"></a></div></div>
+</section>
+<section class="block" id="results"><div class="kick" data-l="01  /  Physical forecasts    ·    Test|01  /  物理预测    ·    正式测试"></div>
+<h2 data-l="Lower error on all three tasks in 44 of 54 comparisons|54 组同底座对照中，44 组三项误差同时更低"></h2>
+<p data-l="We compare three external training methods on the same 18 backbones. All three predict directly. Loop-JEPA’s direct head wins all three tasks in 14 comparisons. Feeding the predicted state back into the same backbone raises that count to 44 and costs extra inference calls.|每个底座分别对比三种直接预测方法。Loop-JEPA 用直接头时有 14 组三项同时领先。把预测状态送回同一主干继续推演后，增至 44 组，代价是额外的主干调用。"></p>
+<div class="topbar"><div class="btns" id="sample" role="group" aria-label="Subset / 数据范围"></div><label class="picklabel"><span data-l="Backbone|底座"></span><select id="which"></select></label></div>
+<div id="fulltable" aria-live="polite"></div><p class="sm" id="population"></p>
+<div class="twin">
+<div><h3 data-l="How often do the gains coincide?|各项误差同时降低了多少次？"></h3>
+<div id="tiles"></div><p class="sm" id="tileNote"></p></div>
+<div><h3 data-l="How much error does recurrence remove?|递推平均降低了多少误差？"></h3><div id="cmTabs" class="btns" role="group" aria-label="Endpoint / 预测目标"></div>
+<div id="pairedCI"></div><p id="ciNote" class="sm"></p></div>
+</div>
+<details id="protocol"><summary data-l="Test coverage, uncertainty and overlap with v1|测试范围、置信区间与 v1 重叠情况"></summary>
+<p data-l="The set contains 1,463 windows from 83 recordings. The v1 pilot used 621 of these windows on 33 recordings, including all 570 posture windows and 51 pedestrian windows. The retrospective subset excludes all 33 recordings. It has 842 windows from 50 recordings, including every drone track. Only windows with a measured endpoint enter each error.|测试集含 83 条记录、1,463 个窗口。v1 使用过其中 33 条记录的 621 个窗口，含全部 570 个姿态窗口和 51 个行人窗口。事后复核剔除这 33 条完整记录，余下 50 条记录、842 个窗口，涵盖全部无人机航迹。每项误差只纳入有对应未来标注的窗口。"></p>
+<p data-l="We average eligible windows within a checkpoint, then weight backbones equally. Paired intervals resample whole tracks 20,000 times with the 18 backbones fixed. The 54 comparisons share observations. In a post hoc Bonferroni check, eight of nine external contrasts on the full set exclude zero. MoLF on drone displacement is the exception.|先在各检查点内对有效窗口求均值，再对 18 个底座等权平均。置信区间固定底座，对完整轨迹配对重采样 20,000 次。54 组比较共用观测。对完整测试的 9 项外部比较做事后 Bonferroni 校正后，8 项区间不含零，例外是相对 MoLF 的无人机位移。"></p></details>
+<details id="recognition"><summary data-l="Action recognition and consistency under channel changes|动作识别与传播信道变化下的一致性"></summary>
+<div id="actionsTable"></div>
+<p data-l="LoFT leads on both action F1 scores. Loop-JEPA most often keeps its action label when the virtual reflector changes the radar channel. Agreement covers 476 observation pairs from seven tracks. Two identical mistakes also count as agreement.|LoFT 的两项动作宏 F1 最高。虚拟反射面改变雷达传播信道后，Loop-JEPA 最常保持相同动作判断。一致率来自 7 条轨迹的 476 对观测，两次相同的误判也计入一致。"></p></details>
+<details id="original"><summary data-l="arXiv v2   ·   The original seven matched pairs|arXiv v2   ·   原文预先指定的七对结果"></summary>
+<p data-l="The recurrent forecast has lower mean error than the external method in 20 of 21 comparisons. Each row uses identical test windows and one backbone. Direct and recurrent forecasts share the same Loop-JEPA checkpoint.|原文七个底座的 21 项比较中，递推在 20 项上比外部方法的平均误差更低。每行使用相同底座和测试窗口。直接预测与递推使用同一份 Loop-JEPA 权重。"></p>
 <div class="topbar"><div id="tasks" class="btns"></div><span class="ss" id="unit"></span></div>
 <div id="scores"></div><p class="sm" id="gain"></p>
 <p class="note" data-l="Of the 1,463 test windows, 621 also appeared in v1, including all 570 posture windows and 51 pedestrian windows. After excluding the original recordings, recurrent prediction still reduces mean 6 s error relative to the same checkpoint’s direct head by 12.69 cm for pedestrians and 21.64 cm for drones. This subset analysis was retrospective.|1,463 个测试窗口中有 621 个也用于 v1，包括全部 570 个姿态窗口和 51 个行人窗口。剔除 v1 的整段录制后，递推相对同一检查点的直接预测仍将 6 秒平均误差降低 12.69 厘米（行人）和 21.64 厘米（无人机）。这项复核属于事后分析。"></p>
+</details>
+<details id="fractions"><summary data-l="Training data   ·   What changes at 10%, 25% and 100%?|小样本训练   ·   10%、25%、100% 的数据各有什么收益？"></summary>
+<div id="fractionTable"></div><p data-l="Median relative error reduction on validation data across 12 training curves from six backbones. Each curve fixes the backbone and update policy. The number of training updates can change.|6 个底座共 12 条曲线。每条固定底座与更新策略，计算验证误差相对降幅，再报告中位数。训练更新步数可随数据量改变。"></p></details>
+<div id="channel">
+<div class="kick" data-l="Propagation changes   /   Validation|传播环境变化   /   验证集"></div>
+<h3 data-l="Keep the motion, change the radar observations|轨迹不变，换一个传播环境"></h3>
+<p data-l="Loop-JEPA has the lowest mean 6 s pedestrian error in all 14 input conditions. We replay measured corridor profiles and empty-scene backgrounds. Other disturbances use simulated spectral changes.|14 种输入条件下，Loop-JEPA 的行人 6 秒平均终点误差均最低。走廊特征和空场背景来自实采回放，其余扰动由频谱变换模拟。"></p>
+<div class="rfLayout"><div>
+<label class="picklabel"><span data-l="Input|输入条件"></span><select id="change"></select></label>
+<p id="anchorHint" class="sm"></p>
+<p class="sm" data-l="24 tracks, 294 forecast windows. We average errors by track and then over 18 backbones. The action probe uses a separate set of 396 windows.|24 条轨迹、294 个预测窗口。误差先按轨迹等权，再对 18 个底座等权。动作识别另按 396 个分类窗口计算。"></p>
+</div><div id="rfBars" aria-live="polite"></div></div>
+<details><summary data-l="How the virtual reflector pairs two observations|虚拟反射面与成对观测怎样构造？"></summary>
+<p data-l="A reconfigurable intelligent surface (RIS) changes the paths along which echoes reach a receiver. During training, a virtual RIS generates two propagation configurations for the same motion. The motion label stays fixed while the echoes change. We use these pairs to train consistency. The replay experiments use no deployed reflector.|可重构智能表面（RIS）会改变回波到达接收器的路径。训练时让同一段运动对应两种虚拟传播配置。运动标签不变，回波随传播路径变化。模型在这组成对观测上学习保持动作判断一致。回放实验没有部署实体反射面。"></p>
+<p data-l="In a separate Qwen3-1.7B ablation, paired training reduced the extra displacement error by 12.28–14.48 cm across four background mixtures relative to training without pairs. Both inputs omit range–Doppler. The paired model’s action F1 remained below 0.06 in these mixtures.|单独对 Qwen3-1.7B 做消融。在四种背景混合条件下，相比去掉配对训练，成对训练把背景引入的额外位移误差减少了 12.28 至 14.48 厘米。两边都去掉距离–多普勒通道。此时配对模型的动作 F1 仍低于 0.06。"></p></details></div></section>
+<section class="block" id="method"><div class="kick" data-l="02  /  Training recipe|02  /  训练方法"></div>
+<h2 data-l="What goes back into the language model?|第二步，语言模型读到什么？"></h2>
+<p data-l="The model estimates a state from the last three seconds of radar. It predicts the next state and uses that prediction as its next input. A direct head can instead answer from the initial state in a single pass.|模型先从过去三秒的雷达回波估计当前状态，再预测三秒后的状态。第二步读入上一步的预测，不再接收新回波。直接头则从当前状态一次给出结果。"></p>
+<div class="route">
+<div><small data-l="Input  ·  −3 to 0 s|输入  ·  −3 至 0 秒"></small><b data-l="Radar echoes|雷达回波"></b></div>
+<div><small data-l="Encode  ·  0 s|编码  ·  0 秒"></small><b data-l="Current state|当前状态"></b></div>
+<div><small data-l="Predict  ·  +3 s|递推  ·  +3 秒"></small><b data-l="First prediction|第一个预测状态"></b></div>
+<div><small data-l="Predict  ·  +6 s|递推  ·  +6 秒"></small><b data-l="Second prediction|第二个预测状态"></b></div>
+</div>
+<div class="split"><div><h3 data-l="Physical supervision at each step|每步都用物理量监督"></h3><p data-l="The training loss compares decoded motion with future measurements. An exponential moving average (EMA) teacher supplies clean latent targets for the current state and the first prediction. At inference the model needs only the observation history.|训练时，将预测状态解码出的运动量与未来实测值比较。指数移动平均（EMA）教师为当前状态和第一步预测额外提供干净的潜态目标。推理时只需要历史观测。"></p></div>
+<div><h3 data-l="What does the latent loss add?|潜态监督带来多少额外收益？"></h3><p data-l="With physical supervision kept on, adding the latent loss reduced 6 s pedestrian error by 1.72 cm on 17 matched test backbones. Torso tilt error rose by 0.15°. The 6 s drone interval includes zero.|保留闭环物理监督，单独加入潜态损失。在 17 个原始配对底座上，行人 6 秒测试误差平均降低 1.72 厘米，躯干倾角误差升高 0.15°，无人机 6 秒差值区间包含零。"></p></div></div>
+<details><summary data-l="Training controls on validation data and the matched test ablation|验证集训练对照与配对测试消融"></summary>
+<h3 data-l="Validation   ·   3 backbones|验证集   ·   3 个底座"></h3>
+<div id="traintable"></div>
+<p data-l="Means over Qwen3-1.7B, Llama-3.2-1B and OLMo-2-1B. The direct-only control also changes the language prefix and trainable parameters. Rows within each of the other two training recipes share weights.|均值来自 Qwen3-1.7B、Llama-3.2-1B 和 OLMo-2-1B。纯直出训练还改变了语言前缀和可训练参数。其余两种训法各自的直出、递推共用权重。"></p>
+<h3 data-l="Test   ·   Latent loss off minus on|正式测试   ·   关闭潜态损失的误差减去开启时的误差"></h3>
+<div id="abl"></div><p data-l="Positive differences favor latent supervision. We exclude one retrained control from these 17 pairs. One pair used different early-stopping schedules. The ablation and the main table use different checkpoints for Gemma-2-2B.|正数表示潜态监督有益。这 17 对不含补训对照，其中一对的早停计划不同。Gemma-2-2B 消融与主表使用的权重轮次不同。"></p>
+</details></section>
+<section class="block" id="horizons"><div class="kick" data-l="03  /  Four-step training   ·   Test|03  /  四步训练   ·   正式测试"></div>
+<h2 data-l="After the last supervised step|训练到 12 秒，再往后会怎样？"></h2>
+<p data-l="A separate experiment trains 18 backbones through 12 seconds. Select a forecast time to compare three ways of predicting motion. Dashed lines continue past the training horizon.|另一组实验将 18 个底座的监督延长到 12 秒。选择预测时刻，比较三种预测方式。虚线对应超出训练时长的预测。"></p>
+<div class="twin longspan">
+<div class="board deepchart"><div class="flex"><div class="kick" data-l="Endpoint error   /   metres ↓|终点误差   /   米 ↓"></div><div id="longTabs" class="btns" role="group" aria-label="Target / 目标"></div></div>
+<svg class="plot" id="longPlot" viewBox="0 0 540 225" role="img" aria-label="Endpoint errors at 3 to 18 s / 3 至 18 秒终点误差"></svg>
+<div id="longLegend" class="legend"></div>
+<div class="readout"><label for="future" data-l="Horizon|预测时长"></label><input type="range" id="future" min="3" max="18" step="3" value="12"><strong id="futureLabel">12 s</strong></div></div>
+<div id="longText" aria-live="polite"><h3 id="howLong"></h3><p id="longPop" class="sm"></p><div id="longTable"></div><p class="sm" id="longDiff"></p>
+<p class="sm" data-l="Loop-JEPA feeds states back to the language model. The query model predicts horizons separately. MLP4 uses a multilayer perceptron for four transitions. Beyond 12 s, the query model makes one extra 3 s or 6 s query. Longer horizons have fewer eligible windows.|Loop-JEPA 将预测状态送回语言模型。独立查询模型分别预测各时刻。MLP4 用多层感知机递推四步。超过 12 秒后，独立查询模型再查询一次 3 秒或 6 秒。时域越长，有效窗口越少。"></p></div></div>
+<details><summary data-l="Validation   ·   Training for 2, 4, 6 or 8 steps on one 0.8B backbone|验证集   ·   0.8B 单一底座训练 2、4、6、8 步"></summary><div class="smallPlot">
+<div class="board"><div class="flex"><div><div class="kick" data-l="Validation  /  0.8B|验证集  /  0.8B"></div><h3 data-l="Forecast error over time|不同预测时长的终点误差"></h3></div><div class="btns" id="kind"></div></div>
+<p class="sub" id="scope"></p><svg class="plot" id="lines" viewBox="0 0 540 228" role="img" aria-labelledby="scope"></svg><div class="legend" id="legend" aria-live="polite"></div>
+<div class="readout"><label for="horizon" data-l="Horizon|预测时长"></label><input type="range" id="horizon" min="3" max="18" step="3" value="18"><strong id="time">18 s</strong></div>
+<p class="lower" data-l="Drag to compare training horizons. Each supervised step adds 3 s. Training budgets vary. Lower error is better.|拖动比较训练时监督的步数。每步对应 3 秒，训练预算有差异。误差越低越好。"></p></div>
+</div></details></section>
+<section class="block" id="qa"><div class="kick" data-l="04  /  Language   ·   Seven pairs from v2|04  /  语言表达   ·   v2 原文七对"></div>
+<div class="split"><div>
+<h2 data-l="Can the model describe its forecast?|模型能把预测说清楚吗？"></h2>
+<p data-l="For 1,099 radar questions from 760 windows, we measure word overlap with the reference and give six topics equal weight. The table uses the seven prespecified pairs in v2. We will report expanded radar QA (D5) after the full batch is verified.|1,099 道雷达模板题来自 760 个窗口。词元 F1 衡量回答与参考文本的重合度，六类问题等权。这里保留 v2 预先指定的七对结果。扩展问答测试（D5）将在整批核验后更新。"></p>
+<div class="dataline"><b>0.4152</b> → <b>0.4923</b></div>
+<p class="sm" data-l="External predictors → Loop-JEPA. On questions with numerical targets, mean accuracy across categories rose from 13.61% to 19.21%.|外部对照 → Loop-JEPA。只看参考答案含数值的问题，六类等权的数值准确率从 13.61% 增至 19.21%。"></p><p class="sm"><a class="green" href="replay.html#answers" data-qa="all" data-l="Read the selected answers side by side ↗|对照阅读各模型的精选原答 ↗"></a></p></div><div id="language"></div></div>
+<details><summary data-l="General language benchmarks   ·   18 backbones|通用语言能力   ·   18 个底座"></summary><div id="generaltable"></div>
+<p data-l="Accuracy (%) on 398 physics and electrical engineering questions from MMLU, 200 ARC-Challenge questions and 200 HellaSwag questions. Each benchmark has equal weight. These questions use no radar input.|准确率以百分比计。MMLU 选取物理和电气工程 398 题，ARC-Challenge 和 HellaSwag 各 200 题。三套题等权，答题时不输入雷达。"></p></details>
 </section>
-<section class="block"><div class="split"><div><div class="kick" data-l="02  /  Language|02  /  语言表达"></div>
-<h2 data-l="What do the answers say?|模型怎样用语言回答？"></h2>
-<p data-l="We compared answers to 1,099 template questions on the seven backbone pairs. Macro token F1 measures word overlap, giving each of the six topics equal weight.|七组底座回答同样的 1,099 个模板问题。词元 F1 衡量回答与参考文本的重合程度，六类问题等权平均。"></p>
-<div class="dataline"><b>0.415</b> → <b>0.492</b></div><p class="sm" data-l="External methods → Loop-JEPA. Reported values are aggregate text scores. A higher score alone cannot establish that a physical claim is correct.|外部方法 → Loop-JEPA。这里报告文本相似度的汇总分数。单凭该分数还无法判断回答中的物理量是否正确。"></p></div><div id="language"></div></div></section>
-<section class="block" id="transfer"><div class="kick" data-l="03  /  Supervised transfer|03  /  有监督迁移"></div>
-<h2 data-l="How does Loop-JEPA perform on new radar hardware?|换一台雷达，Loop-JEPA 表现如何？"></h2>
-<p data-l="All three studies use labeled data from the new sensor. The two lower panels compare radar initialization with Qwen3-1.7B.|三组实验都使用新设备的标注数据。下方两组单独对比 Qwen3-1.7B 是否加载雷达预训练权重。"></p>
+<section class="block" id="handoff"><div class="kick" data-l="05  /  State transfer   ·   Validation|05  /  状态接力   ·   验证集"></div>
+<div class="split"><div><h2 data-l="Can another model finish the forecast?|换个底座，能接着推吗？"></h2>
+<p data-l="The first backbone predicts the pedestrian’s state at 3 s. The second takes that state and forecasts to 6 s. We try all 306 ordered pairs of distinct backbones. Aligning their predicted states cuts the average handoff penalty from 24.48 cm to 1.86 cm for recurrent models using the original reference.|第一个底座推到第 3 秒，第二个底座接手，预测行人第 6 秒的位置。18 个底座两两换手，共 306 个有向组合。以起点为参照，递推模型改用预测态对齐后，换手的额外误差从 24.48 厘米降至 1.86 厘米。"></p></div>
+<div><div class="topbar"><div id="reftabs" class="btns" role="group" aria-label="Readout / 读出"></div><span class="ss" data-l="6 s FDE (m) ↓|6 秒 FDE（米）↓"></span></div>
+<div id="handoffTable"></div><p id="relayNote" class="sm"></p></div></div>
+<details id="coordinates"><summary data-l="ETH/UCY   ·   A coordinate history replaces the radar input|ETH/UCY   ·   用行人坐标历史替代雷达输入"></summary>
+<p data-l="We fit the mapping on the source recordings and freeze it for 2,872 windows from 246 pedestrians in five new scenes. Scenes receive equal weight, as do pedestrians within a scene. Each learned row averages 18 backbones.|映射只在源域录制上拟合。新场景无微调，测试包含 5 个场景、246 名行人的 2,872 个窗口。场景之间等权，场景内行人等权。学习方法各自对 18 个底座求均值。"></p>
+<div class="topbar"><div class="btns" id="cond" role="group" aria-label="Observation condition / 观测条件"></div><span class="ss">FDE (m) ↓</span></div>
+<div id="coordinateTable"></div><p class="sm" data-l="The missing-input condition hides the two observations before the last sample. Noise has a standard deviation of 0.10 m per axis. The motion baselines use only the observed coordinates.|缺测时移除最后采样点之前的两个观测。噪声为每个坐标轴标准差 0.10 米的高斯噪声。运动学基线只使用观测坐标。"></p></details></section>
+<section class="block" id="transfer"><div class="kick" data-l="06  /  New radar hardware   ·   Supervised transfer|06  /  更换雷达硬件   ·   有监督迁移"></div>
+<h2 data-l="How much labeled data does a new sensor need?|少量标注能让模型适应新雷达吗？"></h2>
+<p data-l="On Harvard, radar pretraining raises mean accuracy by 4.73 points with two training participants. On CRUW, it adds 1.13 joint AP points with 16 sequences. The largest training subsets favor starting without radar pretraining.|在 Harvard 只用两人训练时，雷达预训练让平均准确率提高 4.73 个百分点。在 CRUW 用 16 段序列训练时，联合 AP 提高 1.13 点。两项实验用到最大训练子集时，未加载雷达预训练的均值更高。"></p>
+<div class="split"><div><h3 data-l="Harvard   ·   Action accuracy (%) ↑|Harvard   ·   动作准确率（%）↑"></h3><div id="hvSizes"></div></div><div><h3>CRUW   ·   Joint AP ↑</h3><div id="crSizes"></div></div></div>
+<p class="sm" data-l="Validation means across 18 matched backbones. Wins count improvements with pretraining. Training subsets are nested and may use different update budgets. All experiments below use labels from the new sensor.|以上均为 18 个底座的配对验证均值。胜数指加载雷达预训练后改善的底座数。训练子集逐级扩展，更新步数可随规模变化。以下实验也使用新设备上的标注。"></p>
 <div id="rehabShow" role="region" aria-labelledby="rcTitle">
 <div><div id="rcIntro">HARVARD　/　Radar3DforRehab</div><h3 id="rcTitle"></h3>
 <div aria-live="polite" aria-atomic="true"><div id="rcAccuracy"></div><div id="rcRatio"></div></div><p id="rcDesc"></p></div>
 <div><div id="rcButtons" role="group"></div><div id="rcTable"></div><p id="rcNote"></p></div></div>
+<div class="cruw"><h3 data-l="CRUW 77 GHz   ·   Four held-out sequences|CRUW 77 GHz   ·   留出四段序列测试"></h3>
+<p class="sm" data-l="This internal test split measures AP on all frames for complete input and on hidden frames for missing input. For each language backbone we show the matched runs with and without radar pretraining. T-RODNet leads the 24-run comparison on joint AP.|内部测试划分中，完整输入评价全部帧，缺帧条件只评价被遮挡的帧。两种语言模型各自对比有无雷达预训练。24 组中 T-RODNet 的联合 AP 最高。"></p>
+<div id="cruwTable"></div></div>
+<details><summary data-l="Earlier Qwen3-1.7B transfer experiments|早期 Qwen3-1.7B 迁移实验"></summary>
 <div class="split"><div><h3>CRUW · 77 GHz</h3><div id="street"></div><p class="sm" data-l="AP × 100, higher is better. We hold out four sequences on an internal split. Missing-frame scores cover hidden frames only. T-RODNet leads in all three conditions.|指标为 AP × 100，越高越好。内部划分留出 4 条测试序列。缺帧时只评价被遮挡帧。T-RODNet 在三项中均最高。"></p></div>
-<div><div class="topbar"><h3 style="margin:0" data-l="Harvard · 1–8 participants|Harvard · 1–8 人适配"></h3><div id="people" class="btns"></div></div><div id="body"></div><p class="sm" data-l="Select the number of training participants. Four other participants provide 511 validation windows, including 192 with three-second futures. Arrows indicate the preferred direction.|按钮选择训练人数。其余 4 人提供 511 个验证窗口，其中 192 个有完整的 3 秒未来标注。箭头表示指标优劣方向。"></p></div></div></section>
-<section class="block" id="paper"><div class="kick" data-l="04  /  Paper and access|04  /  论文与资源"></div><h2 data-l="From PhysRF-WorldJEPA to Loop-JEPA|从 PhysRF-WorldJEPA 到 Loop-JEPA"></h2>
+<div><div class="topbar"><h3 style="margin:0" data-l="Harvard · 1–8 participants|Harvard · 1–8 人适配"></h3><div id="people" class="btns"></div></div><div id="body"></div><p class="sm" data-l="Select the number of training participants. Four other participants provide 511 validation windows, including 192 with three-second futures. Arrows indicate the preferred direction.|按钮选择训练人数。其余 4 人提供 511 个验证窗口，其中 192 个有完整的 3 秒未来标注。箭头表示指标优劣方向。"></p></div></div></details></section>
+<section class="block" id="paper"><div class="kick" data-l="07  /  Paper and access|07  /  论文与资源"></div><h2 data-l="From PhysRF-WorldJEPA to Loop-JEPA|从 PhysRF-WorldJEPA 到 Loop-JEPA"></h2>
 <div class="split"><div><div class="row"><h3><a href="https://arxiv.org/abs/2611.32113v1" target="_blank" rel="noopener">v1 · PhysRF-WorldJEPA ↗</a></h3><p data-l="24 November 2026. The original model recovered the current state and predicted one future window. Fitting a retrieval head on frozen representations lifted top-ten recall from 5.95% to 15.01% on 706 test windows.|2026 年 11 月 24 日。初版先恢复当前状态，再预测下一个窗口。在冻结表征上拟合检索头后，706 个测试窗口的前十召回率从 5.95% 提升到 15.01%。"></p></div>
-<div class="row"><h3>v2 · Loop-JEPA</h3><p data-l="We extend the same study with repeated state updates, longer forecast supervision and handoffs between backbones. The update is expected in late December 2026, subject to arXiv processing.|同一项研究新增多步状态递推、更长时域的预测监督和跨架构状态接力。预计 2026 年 12 月下旬更新，具体日期以 arXiv 公告为准。"></p>
+<div class="row"><h3><a href="https://arxiv.org/abs/2611.32113v2" target="_blank" rel="noopener">v2 · Loop-JEPA ↗</a></h3><p data-l="22 December 2026. The paper introduces recurrent training, longer prediction horizons and cross-backbone handoffs. The original test comparison pairs seven backbones with external predictors.|2026 年 12 月 22 日。论文引入闭环递推训练、更长时域监督和跨底座接力。原文在七个底座上与外部方法配对测试。"></p></div>
+<div class="row"><h3 data-l="v3 results preview|v3 结果预览"></h3><p data-l="24 December 2026. The expanded comparison covers three external training methods on each of 18 backbones. These results preview the revision in preparation.|2026 年 12 月 24 日。新增 18 个底座各自与三种外部训法的配对测试。本页提前展示修订稿中的实验结果。"></p>
 <a href="https://arxiv.org/abs/2611.32113" target="_blank" rel="noopener" data-l="Version history at arXiv:2611.32113 ↗|查看 arXiv:2611.32113 版本记录 ↗"></a></div></div>
 <div><div class="row"><h3 data-l="Request data by email|邮件申请数据"></h3><a href="mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request">scutlab407@163.com ↗</a><p data-l="Please include your affiliation, intended research use and the data you need. We will reply with availability and applicable conditions.|请注明单位、研究用途和所需数据范围。我们会邮件回复可提供的内容及使用条件。"></p></div>
-<div class="row"><h3 data-l="Code and model checkpoints|代码与模型检查点（ckpt）"></h3><p data-l="We plan to release training and evaluation code and model checkpoints after journal submission. We will post the links here.|计划在完成期刊投稿后公开训练代码、评测代码和模型检查点，届时在此更新下载链接。"></p></div></div></div></section>
+<div class="row"><h3 data-l="Code and checkpoints|代码与模型权重"></h3><p data-l="We plan to release the training and evaluation code with the official version in early January 2027. Model checkpoints will follow journal submission.|计划于 2027 年 1 月上旬随正式版发布训练与评测代码，模型权重在期刊投稿后公开。"></p></div></div></div></section>
 </main><div class="end"><span>Loop-JEPA　/　2026</span><a href="#top" data-l="Back to top ↑|回到顶部 ↑"></a></div>
 <script>
 const D={"p":[{"rows":[["Gemma-2-9B","GaLore",1.64638,1.569771,1.485185],["OLMo-3-7B","GaLore",1.49236,1.424553,1.232558],["Qwen3-4B","Full-FT",1.648017,1.569829,1.448176],["Qwen3-1.7B","GaLore",1.612336,1.511823,1.441588],["OLMo-2-1B","Full-FT",1.460614,1.519222,1.317686],["Llama-3.2-1B","Full-FT",1.693144,1.429675,1.280229],["Qwen3-0.6B","Full-FT",1.610183,1.550267,1.473364]],"n":507,"r":40,"interval":[21.203551,16.414709,26.125719]},{"rows":[["Gemma-2-9B","GaLore",5.28416,4.43391,2.803899],["OLMo-3-7B","GaLore",4.701137,6.012355,2.832258],["Qwen3-4B","Full-FT",3.891633,3.846363,2.224311],["Qwen3-1.7B","GaLore",4.952013,4.541684,2.97508],["OLMo-2-1B","Full-FT",4.550238,4.808413,3.0748],["Llama-3.2-1B","Full-FT",5.184165,4.834636,2.814918],["Qwen3-0.6B","Full-FT",3.942928,4.109817,3.562124]],"n":570,"r":30,"interval":[1.745555,1.107194,2.335193]},{"rows":[["Gemma-2-9B","GaLore",3.0964,3.103357,2.873867],["OLMo-3-7B","GaLore",3.910121,2.805407,2.652518],["Qwen3-4B","Full-FT",2.89385,2.831616,2.694412],["Qwen3-1.7B","GaLore",3.637195,2.821391,2.610298],["OLMo-2-1B","Full-FT",3.105673,3.047921,2.703776],["Llama-3.2-1B","Full-FT",2.8646,3.010655,2.630913],["Qwen3-0.6B","Full-FT",2.806936,2.876687,2.816611]],"n":156,"r":12,"interval":[47.605415,32.23759,63.647621]}],"s":[{"n":109,"k":22,"y":[[0.730412,1.05987,1.770881,2.437815,2.923181,3.272668],[0.745007,0.987067,1.251751,1.504752,1.927903,2.472886],[0.7509,0.961243,1.178048,1.365086,1.741836,2.265954],[0.765605,1.041826,1.255312,1.371849,1.611541,2.044662]]},{"n":60,"k":12,"y":[[3.788185,6.957094,8.506214,8.721756,8.576003,8.18664],[3.625907,6.79155,8.431789,8.803816,8.740334,8.599104],[3.862528,7.049094,8.559639,8.727979,8.547769,8.236649],[3.690243,6.998212,8.624161,9.039898,8.969521,8.957918]]}],"q":[[185,0.429386,0.514215],[178,0.380509,0.480408],[189,0.482962,0.554979],[179,0.38725,0.429986],[185,0.446424,0.5534],[183,0.364911,0.420854]],"c":[[4392,58.86,57.1,63.61],[2184,53.29,53.4,64.54],[1638,47.24,46.34,63.17]],"h":[[[0.0056,0.0056],[0.0056,0.0056],[169.27,169.58],[9.774,9.565]],[[0.1661,0.063],[0.1451,0.0488],[170.49,168.43],[9.734,9.143]],[[0.1529,0.0074],[0.1218,0.0074],[165.03,166.25],[10.158,9.804]],[[0.1693,0.0542],[0.1403,0.0305],[162.0,164.3],[9.105,9.558]]]};
@@ -105,6 +379,193 @@ function tabs(id,names,sel,set){
  if(root.childElementCount!==names.length) root.replaceChildren(...names.map((a,i)=>{let b=document.createElement('button');b.onclick=()=>{set(i);render()};return b}));
  [...root.children].forEach((b,i)=>{b.textContent=names[i];b.setAttribute('aria-pressed',i===sel)})
 }
+const X={"names":["Qwen3-0.6B","Qwen3-1.7B","Qwen3-4B","Qwen3-8B","Qwen3.5-0.8B","Qwen3.5-2B","Qwen3.5-4B","Qwen3.5-9B","Llama-3.2-1B","Llama-3.2-3B","Llama-3.1-8B","Gemma-2-2B","Gemma-2-9B","Gemma-4-E2B","Gemma-4-E4B","OLMo-2-1B","OLMo-3-7B","Mistral-7B"],"all":{"x":[[[1.473364056,1.550266842,1.623867386,1.670120714,1.721868864],[1.441588156,1.511823025,1.595817254,1.590269667,1.668282602],[1.448176113,1.569828786,1.622237665,1.741613879,1.627089208],[1.55608741,1.585980451,1.800838387,1.7343442,1.822977515],[1.452987379,1.576644072,1.547335423,1.631801653,1.625252479],[1.457329655,1.569573297,1.531203557,1.562560992,1.733793907],[1.343027881,1.474109893,1.625799068,1.6377955,1.77985818],[1.359903316,1.5690447,1.64254598,1.567400206,1.666875807],[1.280228742,1.429675032,1.554990282,1.490481447,1.541943216],[1.489194696,1.604544201,1.498668572,1.574887188,1.689727872],[1.425537376,1.528623829,1.533529696,1.54057643,1.672586339],[1.369471436,1.511352311,1.696519201,1.665635833,1.698137191],[1.485184599,1.569770674,1.647391617,1.637713543,1.861280186],[1.481307406,1.575640475,1.65733159,1.63120066,1.554223817],[1.404959065,1.558367003,1.660213158,1.676850167,1.709310947],[1.317686025,1.519221806,1.472702676,1.529207248,1.653142881],[1.232558038,1.424552576,1.467083379,1.512409296,1.612921384],[1.322129667,1.435013208,1.51856325,1.587119644,1.700166209]],[[3.56212408,4.109817237,3.863273526,9.755115724,7.246481463],[2.975080453,4.541683503,5.232175515,4.469156188,8.622116448],[2.224310559,3.846363225,5.712737885,8.033389615,4.353070193],[2.366943713,4.604737185,10.092382735,6.234885644,9.741600333],[2.608644686,4.27980651,5.456237929,5.192016908,8.220771314],[2.872787514,4.52043168,5.447401068,8.109094504,4.788817544],[3.029335063,6.145575316,5.268219335,4.412860461,5.442877287],[3.013785704,5.73202466,4.908733762,4.730036644,6.303973337],[2.814918156,4.834636288,5.5058113,6.805981269,4.872364308],[2.286489943,4.236690591,8.097740087,4.661391943,4.316118533],[1.96864937,4.690318828,5.962830792,5.059730925,4.824278444],[2.623762899,4.449772558,4.808434177,5.320122068,3.678451826],[2.803899367,4.43391014,4.983396265,4.278998583,9.276790975],[3.017285921,5.996386287,6.465972512,5.611256934,6.157395877],[2.97701587,5.9048784,4.855850004,6.495595428,5.978124224],[3.074799501,4.808412511,5.167740258,4.872982094,7.070118643],[2.832257819,6.01235469,4.651834179,5.8760246,7.836540109],[2.561199383,5.180849471,9.161683438,5.822729928,6.641582035]],[[2.816611328,2.876687082,2.89794729,3.303397013,2.975065169],[2.610298496,2.821390732,3.174243028,3.30162467,2.813208834],[2.694412492,2.831615539,2.713184391,2.850562816,2.860035855],[3.009797672,3.076948802,2.845452805,2.776150514,2.743091054],[2.760963653,3.026942462,2.956362487,3.299432169,2.954879926],[2.738042356,2.872412117,3.59740042,3.083128201,2.831623872],[3.018461968,3.174374282,3.041373178,3.111536253,3.022316753],[3.014195859,3.346693413,3.146945914,3.230350401,2.653594703],[2.630912803,3.010654683,2.907556618,3.420151706,3.268652653],[2.691331762,2.988325914,2.942984626,3.055728707,2.998746053],[2.869391955,3.21493404,3.013114839,3.252906972,3.131091966],[2.967722283,3.237654307,3.130779299,3.401109519,2.829228304],[2.873866611,3.103357205,2.693388245,2.835939338,2.675678762],[2.684241412,2.99678777,2.863136472,3.763210835,2.979236392],[2.881725183,3.156872158,2.951326493,2.779720376,3.416549393],[2.703775852,3.047920912,3.364419019,3.158931067,2.83407883],[2.652518248,2.805406906,2.948959505,3.446218493,3.019507439],[2.792269912,3.021415095,2.961495363,2.816590884,2.677769674]]],"n":[[507,40],[570,30],[156,12]],"ci":[[[0.123517287,0.086618795,0.162739917,18],[0.18643984,0.150062433,0.226328649,18],[0.202292625,0.164432109,0.240602516,18],[0.277706533,0.205731876,0.357358371,18]],[[2.150853282,1.65545972,2.599251215,18],[3.112731376,2.60714253,3.586695243,18],[3.118226637,2.417958722,3.900622833,18],[3.653232383,2.218211301,5.465309137,18]],[[0.233325199,0.141472656,0.331493476,18],[0.207751675,0.096592751,0.312004112,16],[0.359786116,0.198942996,0.534227422,15],[0.126323099,0.023311763,0.230974892,13]]],"w":[[18,16,15,13],[1,7,6]]},"nonpilot":{"x":[[[1.406406323,1.474289871,1.564191968,1.623556253,1.66731309],[1.368245552,1.44008561,1.521959258,1.532399163,1.625715282],[1.379915781,1.494336525,1.569959369,1.705377698,1.594212857],[1.504566512,1.51666104,1.795677236,1.679901716,1.816451762],[1.395282778,1.517623993,1.452815152,1.548765212,1.554765428],[1.395171937,1.505498015,1.476682408,1.487006189,1.670008515],[1.275216129,1.399350376,1.556209296,1.564789123,1.724131092],[1.286956849,1.497109558,1.573670316,1.501013047,1.61457025],[1.20328401,1.360147887,1.49145676,1.425786499,1.469431828],[1.420914389,1.548005957,1.443032508,1.516764927,1.630694189],[1.359717529,1.47066004,1.449850787,1.486045476,1.5917326],[1.287004912,1.433035303,1.606345117,1.598948611,1.651591369],[1.414717363,1.50680375,1.57653268,1.55741424,1.867165903],[1.413132427,1.520828938,1.595589141,1.556170329,1.473678311],[1.330933329,1.480923363,1.59141874,1.608953422,1.64747306],[1.246207066,1.434093731,1.407133138,1.442040274,1.592604055],[1.175426951,1.37265879,1.382899853,1.426968069,1.541531835],[1.261574402,1.374307092,1.440327943,1.515152224,1.641533374]],[[2.816611328,2.876687082,2.89794729,3.303397013,2.975065169],[2.610298496,2.821390732,3.174243028,3.30162467,2.813208834],[2.694412492,2.831615539,2.713184391,2.850562816,2.860035855],[3.009797672,3.076948802,2.845452805,2.776150514,2.743091054],[2.760963653,3.026942462,2.956362487,3.299432169,2.954879926],[2.738042356,2.872412117,3.59740042,3.083128201,2.831623872],[3.018461968,3.174374282,3.041373178,3.111536253,3.022316753],[3.014195859,3.346693413,3.146945914,3.230350401,2.653594703],[2.630912803,3.010654683,2.907556618,3.420151706,3.268652653],[2.691331762,2.988325914,2.942984626,3.055728707,2.998746053],[2.869391955,3.21493404,3.013114839,3.252906972,3.131091966],[2.967722283,3.237654307,3.130779299,3.401109519,2.829228304],[2.873866611,3.103357205,2.693388245,2.835939338,2.675678762],[2.684241412,2.99678777,2.863136472,3.763210835,2.979236392],[2.881725183,3.156872158,2.951326493,2.779720376,3.416549393],[2.703775852,3.047920912,3.364419019,3.158931067,2.83407883],[2.652518248,2.805406906,2.948959505,3.446218493,3.019507439],[2.792269912,3.021415095,2.961495363,2.816590884,2.677769674]]],"n":[[468,37],[156,12]],"ci":[[[0.123430311,0.085334292,0.165122451,18],[0.187282079,0.147777793,0.230681468,18],[0.202909902,0.162492594,0.244334901,18],[0.291662809,0.218386337,0.374254119,18]],[[0.233325199,0.141472656,0.331493476,18],[0.207751675,0.096592751,0.312004112,16],[0.359786116,0.198942996,0.534227422,15],[0.126323099,0.023311763,0.230974892,13]]],"w":[[18,16,15,13],[3,10,6]]},"aux":[[0.626710944,0.5769605,0.696094444],[0.682433,0.630122778,0.160027778],[0.704402611,0.639683611,0.197133333],[0.660812278,0.592746611,0.13725]],"train":[[1.278103914,4.528856842,6.445573118],[1.240206094,4.346039227,6.436623786],[1.147571856,1.837643613,6.397105922],[1.245169289,4.113254656,6.402667045],[1.166869282,2.070943548,6.382676838]],"ablation":[[0.017233966,0.002727485,0.034536884,11],[-0.151626054,-0.260436116,-0.063355752,5],[-0.012663993,-0.039952603,0.016493989,7]],"horizon":[[[672,40,[0.926846693,0.835975326,0.893130311,-0.130471563,-0.05604011,1]],[507,40,[1.464736115,1.434426918,1.406995609,-0.066035987,0.003095244,7]],[425,40,[1.985220003,1.965043749,1.924226654,-0.048112552,0.007975708,9]],[346,39,[2.410307162,2.351156294,2.345397487,-0.097483295,-0.021007561,6]],[268,39,[2.645767526,2.858259714,2.585314385,-0.056061138,0.493931227,16]],[190,38,[2.804183,2.904910516,2.74937916,-0.061249799,0.271810355,14]]],[[204,12,[1.894073096,1.749117749,1.933733166,-0.189539814,-0.103068528,7]],[156,12,[2.932882297,2.864812722,2.972068448,-0.131166011,-0.007991357,5]],[132,12,[3.519886744,3.584699799,3.566498986,0.015643549,0.114736486,10]],[108,12,[3.786559882,3.874202183,3.845745343,0.034740669,0.146029411,11]],[84,12,[3.733756677,3.517980752,3.805525858,-0.297377384,-0.127796709,2]],[60,12,[3.186488206,3.023262212,3.279142955,-0.247660895,-0.066347044,4]]]],"relay":[[[1.181045209,1.181045209,1.425838579,1.199652963],[1.181045209,1.885831304,2.422722614,1.953030103]],[[1.159723335,1.787884757,1.464249876,1.80069122],[1.159723335,1.310992124,2.756757342,1.331355003]]],"retention":[[49.609444444,47.25,55.194444444,50.683333333],[44.891111111,43.944444444,51.972222222,46.936111111],[48.533888889,45.694444444,52.694444444,48.974444444],[42.629444444,43.388888889,50.555555556,45.526111111],[40.214444444,40.388888889,47.722222222,42.775555556]],"eth":[[[0.78993394,1.41954224,1.54041525,1.57569199,1.92242314,0.62334943,0.61932321,0.6820357,0.63102944],[2.77226317,2.61712806,2.75226883,2.79292844,3.40638886,1.96309822,1.97144456,2.01141461,1.95216965]],[[0.79690141,1.42670933,1.54632914,1.57946314,1.92358295,0.63300131,0.64103139,0.67156474,0.63785099],[2.78176771,2.62436197,2.75731261,2.80058567,3.41194087,1.97796446,2.00119806,1.99650244,1.96275459]],[[0.95676755,1.49664207,1.61765445,1.64199625,1.97479473,0.91720414,1.14927456,0.76767346,0.85181905],[2.85460229,2.75026349,2.8810514,2.90344854,3.48133387,2.40158897,2.84519354,2.11810224,2.19486434]]],"hardware":[[[2,35.572950641,40.302239617,4.729288976,15],[4,51.478582301,54.620569689,3.141987389,13],[8,63.231137204,65.601217656,2.370080452,15],[16,82.257012394,81.093716025,-1.163296369,5]],[[6,38.290833651,39.376887879,1.086054228,11],[16,40.552640959,41.679198637,1.126557678,13],[32,53.46450293,52.104561692,-1.359941238,3]]],"street":[[60.138546331,53.838836414,45.947717854,55.015911732],[57.174122833,53.53618171,49.502436631,54.346716002],[58.856573892,53.289237737,47.235308248,54.559423442],[57.103507065,53.396774756,46.341032478,53.486205341],[63.607046384,64.539378576,63.173590535,63.73176547],[59.214675963,54.425171682,53.864860505,56.679846028],[58.41042331,54.920275484,54.007008158,56.437032565]],"rf":[[[1.204263871,0.767534764],[1.39631945,0.717725199],[1.396393123,0.73346427],[1.512001749,0.641307175]],[[1.220839266,0.749611163],[1.452518902,0.695392219],[1.465627723,0.707286763],[1.541534601,0.637034731]],[[1.35695149,0.613424317],[1.671021895,0.586880027],[1.70655702,0.57623341],[1.688710943,0.528130566]],[[1.20871784,0.742692253],[1.397514857,0.704885175],[1.400035801,0.722946717],[1.514523627,0.624024256]],[[1.231615504,0.711905476],[1.426652946,0.677814121],[1.43475411,0.691689516],[1.533526582,0.6009307]],[[1.28407359,0.67323408],[1.493316006,0.641067259],[1.513594093,0.630723176],[1.590495546,0.560790744]],[[1.219908818,0.746924281],[1.414239941,0.700806125],[1.414899327,0.721944641],[1.52162019,0.632077991]],[[1.47749021,0.58040104],[1.719040181,0.553770248],[1.721307206,0.545324186],[1.770443921,0.499279711]],[[1.212640633,0.746434748],[1.415538655,0.70707216],[1.410560679,0.712814253],[1.524019365,0.623447628]],[[2.054967502,0.129684368],[3.594910153,0.028621912],[3.473679437,0.043191613],[4.735308995,0.010792337]],[[2.172009499,0.067664821],[3.841453557,0.006003771],[3.648182436,0.011600016],[5.021519743,0.002441755]],[[2.211337659,0.044566798],[3.915980318,0.002405834],[3.696627233,0.005131161],[5.087599193,0.001112242]],[[2.165110733,0.061908944],[3.918718151,0],[3.619377956,0.00403467],[5.01548353,0.003334345]],[[2.214884998,0.047656401],[3.980662309,0],[3.650670078,0.003065067],[5.059324283,0.001200913]]],"fractions":[[19.504147248,70.6072819,3.739746209],[30.187159431,7.048379224,1.076967231]]};
+let metric=0, subset=0, selected=-1, pairIndex=1, cimetric=0, longTask=0, readout=0, condition=0;
+const directName=()=>l('Direct','直出'), recName=()=>l('Recurrent','递推');
+const metricLabels=()=>cn?['行人 6 秒','倾角 3 秒','无人机 6 秒']:['Walk · 6 s','Tilt · 3 s','Flight · 6 s'];
+const methods=()=>['Loop-JEPA · '+recName(),'Loop-JEPA · '+directName(),'LLM-JEPA','LoFT','MoLF'];
+const errheads=()=>cn?['行人 6 秒<br>米 ↓','倾角 3 秒<br>度 ↓','无人机 6 秒<br>米 ↓']:['Walk · 6 s<br>m ↓','Tilt · 3 s<br>° ↓','Flight · 6 s<br>m ↓'];
+const fall=(metric,x)=>metric===1?x.toFixed(2)+'°':(100*x).toFixed(2)+l(' cm',' 厘米');
+const metricUnit=(j)=>j===1?'°':l(' m',' 米');
+const fmt=(x,d=4)=>x.toFixed(d).replace('-','−');
+const rowAv=a=>a[0].map((_,i)=>mean(a.map(v=>v[i])));
+function gridTable(id,header,labels,rows,digits,signs,ourRows=[],suffix=[]){
+ const body=rows.map((row,i)=>{
+   const values=row.map((v,j)=>{
+    const col=rows.map(r=>r[j]), mark=signs[j] && v===(signs[j]>0?Math.max(...col):Math.min(...col));
+    return '<td'+(mark?' class="best"':'')+'>'+fmt(v,digits[j])+(suffix[j]||'')+'</td>'
+   }).join('');
+   return '<tr'+(ourRows.includes(i)?' class="ourrow"':'')+'><th scope="row">'+labels[i]+'</th>'+values+'</tr>'
+ }).join('');
+ $(id).innerHTML='<table class="numbers"><thead><tr>'+header.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+}
+function pairedPlot(){
+ const a=X.all.x[metric],avg=rowAv(a),u=metricUnit(metric);
+ const hi=[1.7,7,3.5][metric],lo=[1.2,1,2.5][metric];
+ const y=v=>153-(v-lo)*139/(hi-lo), x=j=>55+j*29;
+ const arr=Array.from({length:metric===1?4:6},(_,i)=>hi-(hi-lo)*i/(metric===1?3:5));
+ $('directAvg').textContent=fmt(avg[1],3)+u;
+ $('recAvg').textContent=fmt(avg[0],3)+u;
+ $('meanDrop').textContent='−'+((1-avg[0]/avg[1])*100).toFixed(1)+'%';
+ let s=arr.map(v=>'<line x1="39" y1="'+y(v)+'" x2="562" y2="'+y(v)+'" stroke="#234650"/><text x="30" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(metric===1?0:1)+'</text>').join('');
+ s+='<rect id="beam" x="'+(x(pairIndex)-12)+'" y="2" width="24" height="159" fill="#f3fffa" fill-opacity=".12" rx="5"/>';
+ s+=a.map(([r,d],i)=>{
+  let mid=x(i);
+  return '<path d="M'+mid+' '+y(d)+' V'+y(r)+'" stroke="#66c5b1" stroke-width="2.7" />'+
+   '<circle cx="'+mid+'" cy="'+y(d)+'" r="5.3" fill="#09232e" stroke="#ffbd80" stroke-width="2.6" />'+
+   '<circle cx="'+mid+'" cy="'+y(r)+'" r="5.6" fill="#62f2c0"/>'+
+   (i===0||i%3===2?'<text x="'+mid+'" y="178" text-anchor="middle">'+(i+1)+'</text>':'')
+ }).join('');
+ $('pairgraph').innerHTML=s;
+ $('pairgraph').setAttribute('aria-label',metricLabels()[metric]+l(' · Recurrent error is lower for 18 of 18 checkpoints.',' · 18 个底座递推误差均更低。'));
+ $('pairinfo').textContent=l('Each column pairs one backbone. Drag to inspect all 18. Lower is better.','每列对应一个底座。拖动滑块逐一查看，误差越低越好。');
+ showPair(pairIndex);
+}
+function showPair(j){
+ pairIndex=Math.min(17,Math.max(0,j));$('pick').value=pairIndex;
+ const name=X.names[pairIndex], [r,d]=X.all.x[metric][pairIndex];
+ $('beam').setAttribute('x',43+29*pairIndex);
+ $('pairlabel').textContent=String(pairIndex+1).padStart(2,'0')+'   '+name;
+ $('pairdetail').textContent=fmt(d,3)+' → '+fmt(r,3)+metricUnit(metric);
+ $('pick').setAttribute('aria-valuetext',name+' · '+$('pairdetail').textContent);
+}
+function inspectPair(e){const box=$('pairgraph').getBoundingClientRect();showPair(Math.round(((e.clientX-box.left)*562/box.width-55)/29))}
+$('pairgraph').addEventListener('pointermove',e=>{if(e.pointerType==='mouse') inspectPair(e)});
+$('pairgraph').addEventListener('click',inspectPair);
+$('pick').oninput=e=>showPair(+e.target.value);
+function scores18(){
+ const b=subset?X.nonpilot:X.all, idx=subset?[0,2]:[0,1,2];
+ const choices=[l('All 18 · mean','18 个底座均值'),...X.names];
+ if(!$('which').options.length) choices.forEach((name,j)=>$('which').add(new Option(name,j-1)));
+ $('which').options[0].text=choices[0];$('which').value=selected;
+ const v=b.x.map(a=>selected<0?rowAv(a):a[selected]);
+ gridTable('fulltable',[l('Predictor','预测方法'),...idx.map(i=>errheads()[i])],methods(),methods().map((_,i)=>v.map(m=>m[i])),[4,4,4],[-1,-1,-1],[0]);
+ const text=subset?l('Excluding v1 leaves 468 pedestrian and 156 drone windows at 6 s. All posture recordings appeared in v1.','去除 v1 的录制后，6 秒行人和无人机分别有 468 和 156 个有效窗口。全部姿态记录都出现在 v1 中。'):l('6 s endpoint error for pedestrians (507 windows) and drones (156). Mean absolute torso tilt error at 3 s (570).','行人和无人机比较 6 秒终点误差，分别有 507、156 个有效窗口。躯干比较 3 秒倾角平均绝对误差，570 个窗口。');
+ $('population').textContent=l('Underlines mark the lowest error in each column. ','下划线标出各列最低误差。')+text;
+ const totals=[0,0];
+ $('tiles').innerHTML=methods().slice(2).map((name,i)=>{
+  const tag=b.x[0].map((_,j)=>{
+   const r=b.x.every(z=>z[j][0]<z[j][i+2]),d=b.x.every(z=>z[j][1]<z[j][i+2]);
+   totals[0]+=+d;totals[1]+=+r;
+   return '<i class="'+(r?(d?'both':'roll'):(d?'onlyd':''))+'" title="'+X.names[j]+' · '+(d?'D ':'')+(r?'R':'')+(!r&&!d?'–':'')+'"></i>'
+  }).join('');
+  return '<div class="tile"><b>'+name+'</b><div aria-hidden="true">'+tag+'</div><strong>'+b.w[1][i]+' → '+b.w[0][i+1]+'</strong></div>'
+ }).join('')+'<div class="tile total"><b>'+l('Total','总计')+'</b><span>'+l('Direct → recurrent','直出 → 递推')+'</span><strong>'+totals[0]+' → '+totals[1]+'</strong></div>';
+ $('tileNote').textContent=l('All 18 backbones per row. Counts compare direct and recurrent wins on '+(subset?'both available tasks.':'all three tasks.')+' Dark green marks wins with both heads, mint with recurrence alone.','每行含 18 个底座，数字表示直出、递推各自在'+(subset?'两项可用任务':'三项任务')+'上同时领先的次数。深绿为两种方式均胜，浅绿为仅递推胜。');
+ if(!idx.includes(cimetric)) cimetric=0;
+ tabs('cmTabs',idx.map(i=>metricLabels()[i]),idx.indexOf(cimetric),j=>cimetric=idx[j]);
+ const c=b.ci[idx.indexOf(cimetric)],w=Math.max(...c.map(x=>x[2]))*1.03;
+ $('pairedCI').innerHTML=c.map(([e,a,z,win],i)=>{
+  const v=cimetric===1?1:100;
+  return '<div class="cirow"><b>'+[l('Direct','直出'),'LLM-JEPA','LoFT','MoLF'][i]+'</b><div class="ciTrack" aria-hidden="true"><span style="left:'+100*a/w+'%;width:'+100*(z-a)/w+'%"></span><i style="left:'+100*e/w+'%"></i></div><span>'+fmt(v*e,2)+' <small>['+fmt(v*a,2)+', '+fmt(v*z,2)+']</small></span></div>'
+ }).join('');
+ $('ciNote').textContent=l('Mean reduction across 18 backbones in '+(cimetric===1?'degrees':'cm')+' [paired 95% interval]. Baseline error minus recurrent error.','18 个底座上的平均误差降幅（'+(cimetric===1?'度':'厘米')+'）及配对 95% 区间。用对照误差减去递推误差。');
+}
+$('which').onchange=e=>{selected=+e.target.value;scores18()};
+
+function longPlot(){
+ const group=X.horizon[longTask], pick=+$('future').value/3-1;
+ const [count,tracks,vals]=group[pick],time=3*(pick+1);
+ const x=m=>38+m*94, y=v=>181-v*(longTask?40:53);
+ const labels=cn?['Loop-JEPA','独立查询','MLP4']:['Loop-JEPA','Queries','MLP4'];
+ const colours=['#62f2c0','#ffb678','#9cc4ff'];
+ let s='<rect x="'+x(3)+'" width="'+(x(5)-x(3))+'" y="19" height="162" fill="#ffffff0a"/>';
+ s+=(longTask?[0,1,2,3,4]:[0,1,2,3]).map(i=>'<path stroke="#34515b" d="M32 '+y(i)+'H518" /><text x="21" y="'+(y(i)+4)+'" text-anchor="end">'+i+'</text>').join('');
+ s+='<path stroke="#b3c6c7" stroke-dasharray="3 4" d="M'+x(pick)+' 12V182" />';
+ s+=group.map((_,i)=>'<text text-anchor="middle" x="'+x(i)+'" y="207">'+(i+1)*3+'s</text>').join('');
+ for(const j of [2,1,0]){
+  const pts=group.map((r,i)=>x(i)+','+y(r[2][j]));
+  s+='<g fill="none" stroke="'+colours[j]+'" stroke-width="2.7" stroke-linejoin="round"><polyline points="'+pts.slice(0,4).join(' ')+'"/><polyline points="'+pts.slice(3).join(' ')+'" stroke-dasharray="6 6"/>';
+  s+=group.map((r,i)=>'<circle cx="'+x(i)+'" cy="'+y(r[2][j])+'" r="'+(i===pick?5.7:3.6)+'" fill="'+(i===pick?colours[j]:'#08232e')+'"/>').join('')+'</g>';
+ }
+ $('longPlot').innerHTML=s;
+ $('longLegend').innerHTML=labels.map((a,j)=>'<div><span style="color:'+colours[j]+'">'+a+'</span><b>'+fmt(vals[j])+' m</b></div>').join('');
+ $('futureLabel').textContent=time+' s';
+ $('future').setAttribute('aria-valuetext',time+' s');
+ $('howLong').textContent=(longTask?l('Drone','无人机'):l('Pedestrian','行人'))+' · '+time+' '+l('s','秒')+'  /  '+(pick>3?l('Extrapolation','超出监督时域'):l('Trained horizon','训练时域内'));
+ $('longPop').textContent=count+l(' windows · ',' 个窗口 · ')+tracks+l(' tracks · 18 backbones',' 条轨迹 · 18 个底座');
+ const gap=100*(vals[1]-vals[0]);
+ $('longTable').innerHTML='<strong>'+fmt(Math.abs(gap),2)+l(' cm',' 厘米')+'</strong> '+(gap>0?l('less error than queries','比独立查询少错'):l('more error than queries','比独立查询多错'));
+ if(cn) $('longTable').innerHTML=(gap>0?'递推比独立查询少错 ':'递推比独立查询多错 ')+'<strong>'+fmt(Math.abs(gap),2)+' 厘米</strong>';
+ $('longDiff').textContent=l('Query error minus recurrent error, 95% interval ','独立查询误差减去递推误差，95% 区间为 ')+'['+fmt(100*vals[3],2)+', '+fmt(100*vals[4],2)+'] '+l('cm. Recurrence leads on '+vals[5]+'/18 backbones.','厘米。递推在 '+vals[5]+'/18 个底座上误差更低。');
+}
+$('future').oninput=longPlot;
+function examples(){
+ const method=l('Method','方法');
+ gridTable('actionsTable',[method,l('Coarse F1 ↑','粗类 F1 ↑'),l('Fine F1 ↑','细类 F1 ↑'),l('Agreement ↑','一致率 ↑')],['Loop-JEPA','LLM-JEPA','LoFT','MoLF'],X.aux.map(r=>[r[0],r[1],100*r[2]]),[4,4,2],[1,1,1],[0],['','','%']);
+ const ph=l('Physics','物理监督'), em=l('Physics + EMA','物理 + EMA');
+ gridTable('traintable',[l('Training / forecast','训练 / 推理'),...errheads()], [l('Direct training','纯直出训练'),ph+' · '+directName(),ph+' · '+recName(),em+' · '+directName(),em+' · '+recName()],X.train,[3,3,3],[-1,-1,-1],[4]);
+ $('abl').innerHTML='<table class="numbers"><thead><tr>'+[l('Endpoint','目标'),l('Reduction','降幅'),l('95% interval','95% 区间'),l('Wins','胜数')].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+X.ablation.map(([e,a,b,w],i)=>{
+  const v=i===1?1:100;return '<tr><th scope="row">'+metricLabels()[i]+'</th><td>'+fmt(v*e,2)+(i===1?'°':' cm')+'</td><td>['+fmt(v*a,2)+', '+fmt(v*b,2)+']</td><td>'+w+'/17</td></tr>'
+ }).join('')+'</tbody></table>';
+ gridTable('generaltable',[method,'MMLU','ARC-C','HellaSwag',l('Mean ↑','均值 ↑')],[l('Pretrained','原底座'),'Loop-JEPA','LLM-JEPA','LoFT','MoLF'],X.retention,[2,2,2,2],[1,1,1,1],[1]);
+ tabs('reftabs',[l('Global','起点参照'),l('Summed','位移相加')],readout,i=>readout=i);
+ gridTable('handoffTable',[l('At 3 s','第 3 秒'),recName(),l('Queries','独立查询')],cn?['原模型继续','原模型重新接入','换模型 · 当前态对齐','换模型 · 预测态对齐']:['Native','Self restart','Switch · align current','Switch · align predicted'],[0,1,2,3].map(j=>X.relay.map(z=>z[readout][j])),[4,4],[0,0],[3]);
+ $('relayNote').textContent=l('Handoff cost is measured against restarting the same model. ','换手代价以原模型重新接入为参照。')+(readout?l('The forecast adds displacements for the two segments.','将两段预测位移相加。'):l('The forecast uses the original starting point.','从最初的位置计算总位移。'));
+ tabs('cond',cn?['完整','缺两点','加噪']:['Clean','Missing two','Noisy'],condition,i=>condition=i);
+ gridTable('coordinateTable',[method,'3 s ↓','6 s ↓'],[...methods(),l('Constant velocity','匀速外推'),l('Kalman filter','卡尔曼滤波'),l('Least squares','最小二乘'),l('Damped velocity','阻尼匀速')],X.eth[condition][0].map((x,i)=>[x,X.eth[condition][1][i]]),[3,3],[-1,-1],[0]);
+ X.hardware.forEach((z,i)=>{
+  const first=i?l('Sequences','序列数'):l('People','训练人数');
+  gridTable(i?'crSizes':'hvSizes',[first,l('Without','无预训练'),l('With','有预训练'),l('Gain','增益'),l('Wins','胜数')],z.map(r=>r[0]),z.map(r=>r.slice(1)),[2,2,2,0],[0,0,0,0],[],['','','','/18']);
+  const body=$(i?'crSizes':'hvSizes').querySelector('tbody');
+  [...body.rows].forEach((r,j)=>{ r.cells[z[j][3]>0?2:1].className='best'; if(z[j][3]>0) r.cells[3].textContent='+'+r.cells[3].textContent; });
+ });
+ gridTable('cruwTable',[method,l('Clean','完整'),l('Middle 8','中缺 8 帧'),l('Last 6','尾缺 6 帧'),l('Joint ↑','联合 ↑')],['Llama-3.2-1B','Llama-3.2-1B','Qwen3-1.7B','Qwen3-1.7B','T-RODNet','RODNet-CDC','RODNet-HGwI'].map((r,j)=>j<4?r+'<small>'+(j%2?l('No radar pretraining','无雷达预训练'):l('Loop-JEPA pretraining','Loop-JEPA 预训练'))+'</small>':r),X.street,[2,2,2,2],[1,1,1,1],[0,2]);
+}
+
+let rfPick=2;
+function renderRF(){
+ const names=cn?['完整观测','走廊回放 · 轻度','走廊回放 · 强','衰减 6 dB','衰减 10 dB','衰减 14 dB','相关衰落','延迟回波','突发干扰','去掉距离–多普勒','开阔背景 +6 dB','开阔背景 +10 dB','杂波背景 +6 dB','杂波背景 +10 dB']:['Full observation','Mild corridor replay','Strong corridor replay','Attenuation · 6 dB','Attenuation · 10 dB','Attenuation · 14 dB','Correlated fading','Delayed echo','Burst interference','No range–Doppler','Open background +6 dB','Open background +10 dB','Clutter +6 dB','Clutter +10 dB'];
+ const ctrl=$('change');
+ if(!ctrl.options.length) names.forEach((name,i)=>ctrl.add(new Option(name,i)));
+ [...ctrl.options].forEach((o,i)=>o.text=names[i]);ctrl.value=rfPick;
+ const ref=rfPick<9?0:9;
+ $('anchorHint').textContent=rfPick===ref?l('This is the reference input.','此项为参照输入。'):
+  l('Vertical ticks show the corresponding baseline with '+(ref?'range–Doppler removed.':'complete input.'),ref?'竖线为同样去掉距离–多普勒通道的参考值。':'竖线为完整输入下各模型的参考值。');
+ const a=X.rf[rfPick], cap=rfPick>=9?5.3:2;
+ const ms=['Loop-JEPA','LLM-JEPA','LoFT','MoLF'];
+ $('rfBars').innerHTML='<table class="numbers rf"><thead><tr><th>'+l('Method','方法')+'</th><th>'+l('6 s error (m) ↓','6 秒误差（米）↓')+'</th><th>'+l('Action F1 ↑','动作 F1 ↑')+'</th></tr></thead><tbody>'+a.map(([e,f],i)=>{
+  const line='<div class="barr" aria-hidden="true"><span style="width:'+e/cap*100+'%"></span>'+(ref===rfPick?'':'<i style="left:'+X.rf[ref][i][0]/cap*100+'%"></i>')+'</div>';
+  return '<tr'+(i?'':' class="ourrow"')+'><th scope="row">'+ms[i]+'</th><td><div class="binline">'+line+'<b class="'+(e===Math.min(...a.map(y=>y[0]))?'marked':'')+'">'+fmt(e,3)+'</b></div></td><td'+(f===Math.max(...a.map(y=>y[1]))?' class="best"':'')+'>'+fmt(f,3)+'</td></tr>'
+ }).join('')+'</tbody></table>';
+ gridTable('fractionTable',[l('Data fraction','数据比例'),l('Walk · 6 s','行人 6 秒'),l('Tilt · 3 s','倾角 3 秒'),l('Flight · 6 s','无人机 6 秒')],['10% → 25%','25% → 100%'],X.fractions,[2,2,2],[0,0,0],[],['%','%','%']);
+}
+$('change').onchange=e=>{rfPick=+e.target.value;renderRF()};
+
+function filmLinks(){
+ const q=cn?'lang=zh&':'', link=cn?'?lang=zh':'';
+ document.querySelectorAll('[data-case]').forEach(a=>a.href='replay.html?'+q+'case='+a.dataset.case+'#screen');
+ document.querySelectorAll('[data-qa]').forEach(a=>a.href='replay.html'+link+'#answers');
+ const path='media/film-'+(cn?'zh':'en')+'.mp4';
+ const v=$('film');
+ if(v.getAttribute('src')!==path){
+  const at=v.currentTime, active=!v.paused;
+  v.src=path;
+  if(at>0)v.onloadedmetadata=()=>{v.currentTime=Math.min(at,v.duration);v.onloadedmetadata=null;if(active)v.play().catch(()=>{})};
+ }
+ $('downloadFilm').href=path;
+}
+
+function currentResults(){
+ filmLinks();
+ renderRF();
+ tabs('measure',metricLabels(),metric,j=>metric=j);
+ tabs('sample',[l('Full test','完整测试'),l('Exclude v1','剔除 v1 记录')],subset,j=>subset=j);
+ tabs('longTabs',[l('Walk','行人'),l('Flight','无人机')],longTask,j=>longTask=j);
+ pairedPlot(); scores18(); longPlot(); examples();
+}
+function setLanguage(next){
+ cn=next;
+ if(location.protocol==='https:'||location.protocol==='http:'){
+  const loc=new URL(location.href);if(cn)loc.searchParams.set('lang','zh');else loc.searchParams.delete('lang');history.replaceState(null,'',loc);
+ }
+ render();
+}
+function reveal(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target&&target.tagName==='DETAILS'){target.open=true;target.scrollIntoView({behavior:'instant'})}
+}
+
 function lines(){
  const a=D.s[k],i=Number($('horizon').value)/3-1,cap=k?10:3.5,pts=k?[0,2,4,6,8,10]:[0,1,2,3];
  const x=m=>44+m*93,y=v=>192-172*v/cap;
@@ -165,7 +626,7 @@ function renderRehab(inChinese){
 }
 
 function render(){
- renderRehab(cn);
+ renderRehab(cn); currentResults();
  document.documentElement.lang=cn?'zh-CN':'en';
  document.querySelectorAll('[data-l]').forEach(e=>e.textContent=e.dataset.l.split('|')[+cn]);
  $('en').setAttribute('aria-pressed',!cn);$('zh').setAttribute('aria-pressed',cn);
@@ -179,5 +640,5 @@ function render(){
  const hn=cn?['动作 F1 ↑','后半缺帧 F1 ↑','3 秒关节误差 (mm) ↓','3 秒倾角 (°) ↓']:['Action F1 ↑','Tail masked F1 ↑','3 s joint error (mm) ↓','3 s tilt error (°) ↓'];
  rtable('body',[l('Metric','指标'),l('Pretrained','预训练'),l('Base','无预训练')],D.h[n].map((vs,j)=>[hn[j],vs,j<2,[4,4,2,3][j]]),1);
 }
-$('en').onclick=()=>{cn=false;render()};$('zh').onclick=()=>{cn=true;render()};$('horizon').oninput=lines;render();
+$('en').onclick=()=>setLanguage(false);$('zh').onclick=()=>setLanguage(true);$('horizon').oninput=lines;render();window.addEventListener('hashchange',reveal);reveal();
 </script></body></html>
