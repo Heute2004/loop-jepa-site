@@ -6,7 +6,7 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 [**打开中文互动演示 ↗**](https://heute2004.github.io/loop-jepa-site/?lang=zh) · [English demo](https://heute2004.github.io/loop-jepa-site/) · [English README](README.md) · [离线回放页](replay.html?raw=1)
 
-**v3 已提交，待 arXiv 公告**　[阅读已公开的 v2](https://arxiv.org/abs/2611.32113v2) · [查看版本记录](https://arxiv.org/abs/2611.32113)
+**[阅读 arXiv v3 ↗](https://arxiv.org/abs/2611.32113v3)** · [论文 PDF](https://arxiv.org/pdf/2611.32113v3) · [BibTeX](https://arxiv.org/bibtex/2611.32113v3) · [版本记录](https://arxiv.org/abs/2611.32113)
 
 最后一帧雷达回波消失后，语言模型还能预测多远？Loop-JEPA 先从三秒回波中估计当前状态，再把预测状态送回同一个语言模型，每次向前推演三秒。训练时，每步都与实测物理量比较，指数移动平均教师还为当前状态和第一步预测提供潜态目标。
 
@@ -25,7 +25,8 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 | [粗类动作 · 宏 F1](https://heute2004.github.io/loop-jepa-site/?lang=zh#recognition) ↑ | 0.6267 | **0.7044** · LoFT | 正式测试 · 18 底座 |
 | [虚拟 RIS · 动作判断一致率](https://heute2004.github.io/loop-jepa-site/?lang=zh#recognition) ↑ | **69.61%** | 19.71% · LoFT | 正式测试 · 7 轨 · 476 对观测 |
 | [无人机 · 12 秒终点误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#drone12) ↓ | **3.7866 m** | 3.8742 m · 独立查询 | 正式测试 · 四步训练 · 108 窗 |
-| [雷达问答 · 词元宏 F1](https://heute2004.github.io/loop-jepa-site/?lang=zh#qa) ↑ | **0.4923** | 0.4152 · v2 外部对照 | v2 · 7 对 · 1,099 题 |
+| [雷达问答 · 数值匹配率](https://heute2004.github.io/loop-jepa-site/?lang=zh#qa) ↑ | **18.63%** | 16.36% · LoFT | 18 底座 · 982 题 · 六类等权 |
+| [雷达问答 · 词元宏 F1](https://heute2004.github.io/loop-jepa-site/?lang=zh#qa) ↑ | 0.4431 | **0.4482** · MoLF | 18 底座 · 1,099 题 |
 | [3 秒换手 · 6 秒额外误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#handoff) ↓ | **1.86 cm** | 24.48 cm · 当前态对齐 | 验证集 · 306 个有向组合 |
 | [ETH/UCY · 3 秒终点误差](https://heute2004.github.io/loop-jepa-site/?lang=zh#coordinates) ↓ | 0.790 m | **0.619 m** · 卡尔曼滤波 | 外域 · 完整坐标 · 5 个场景 |
 | [Harvard · 动作准确率](https://heute2004.github.io/loop-jepa-site/?lang=zh#rehabShow) ↑ | **87.87%** | 85.32% · PointNet++ | 验证集 · 16 人训练 · 留出 4 人 |
@@ -48,7 +49,7 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 | [无人机三维飞行](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh&case=climb#screen) | 横飞 5.37 米，Loop-JEPA 的 3 秒终点误差为 **0.52 米**，三种对照为 4.25–5.23 米。[两组飞行图](media/flight.png) |
 | [人体 14 关节骨架](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh&case=side#screen) | 逐帧比较 Loop-JEPA、GaLore、DoRA + rsLoRA 的骨架与关节误差。[三种姿态同步动图](media/joints.gif) |
 | [墙后行人追踪](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh&case=gap#screen) | 切换完整输入和缺帧条件，沿时间轴查看追踪结果。[轨迹曲线](media/motion.png) |
-| [31 道题 × 21 个模型](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh#answers) | 对照同题原答，查看[三秒后的倾角预测](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh&qa=tilt#guide)，也可以[问雷达看不到的细节](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh&qa=shoes#guide)。[原答摘录](media/answers.png) |
+| [31 道示例题 × 21 组模型配置](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh#answerCases) | 对照同题原答，查看[三秒后的倾角预测](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh&qa=tilt#guide)，也可以[问雷达看不到的细节](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh&qa=shoes#guide)。[原答摘录](media/answers.png) |
 
 <details>
 <summary>展开查看三组骨架的同步对照</summary>
@@ -88,13 +89,31 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 </details>
 
+## 雷达问答 · D5 正式测试
+
+四种训法在相同的 18 个底座上回答同一批问题。760 个窗口共 1,099 道题，其中 982 道的参考答案含有数字。按六类等权计算数值匹配率，Loop-JEPA 在 **15/18** 个底座上高于 LLM-JEPA，在 **14/18** 个底座上高于 LoFT，在 **15/18** 个底座上高于 MoLF。
+
+| 18 底座均值 | **Loop-JEPA** | LLM-JEPA | LoFT | MoLF |
+|:--|--:|--:|--:|--:|
+| 数值匹配率 · 六类等权 ↑ | **18.63%** | 16.33% | 16.36% | 14.89% |
+| 数值匹配率 · 982 题等权 ↑ | **11.97%** | 9.41% | 9.70% | 8.68% |
+| 词元宏 F1 · 1,099 题 ↑ | 0.4431 | 0.4422 | 0.4401 | **0.4482** |
+| 可答题误拒率 ↓ | **5.56%** | 6.08% | 9.53% | 9.12% |
+| 不可观测题正确拒答率 ↑ | 82.16% | 85.53% | **86.70%** | 81.43% |
+
+数值匹配要求回答中的数字逐项落在容差内。18 个底座共匹配 2,115 次，其中 2,052 次来自信道和安全决策题。词元 F1 衡量回答与参考文本的重合度。拒答率单独使用 323 道人工编写的问题，其中 285 道可答，38 道涉及雷达无法观测的信息。
+
+[论文表 VII](https://arxiv.org/html/2611.32113v3#S5.T7) 保留历史七对结果。本页的 18 底座 D5 为后续补充评测。回放页中的 31 道原答选自验证集，用于演示。
+
+[**逐一查看 18 个底座 →**](https://heute2004.github.io/loop-jepa-site/?lang=zh#qaFull) · [按题类比较](https://heute2004.github.io/loop-jepa-site/?lang=zh#qaTopics) · [看 31 道精选原答](https://heute2004.github.io/loop-jepa-site/replay.html?lang=zh#answerCases)
+
 ## 交互实验
 
 | 实验 | 主要发现 |
 |:--|:--|
 | [保持轨迹，改变传播环境](https://heute2004.github.io/loop-jepa-site/?lang=zh#channel) | 14 种输入条件下，Loop-JEPA 的行人 6 秒验证误差均值都最低。强走廊回放条件下为 **1.357 米**，三种外部方法为 1.671–1.707 米。 |
 | [第 3 秒换底座接力](https://heute2004.github.io/loop-jepa-site/?lang=zh#handoff) | 验证 306 种有向组合。以起点为参照，递推模型改用预测态对齐后，6 秒换手额外误差从 **24.48 厘米降至 1.86 厘米**。 |
-| [用语言回答雷达问题](https://heute2004.github.io/loop-jepa-site/?lang=zh#qa) | 1,099 道模板题的宏平均词元 F1 从 0.4152 增至 **0.4923**。此处沿用 v2 原文七对，扩展问答测试 D5 等整批核验后再更新。 |
+| [用语言回答雷达问题](https://heute2004.github.io/loop-jepa-site/?lang=zh#qa) | D5 测试中，Loop-JEPA 的六类等权数值匹配率最高（**18.63%**），可答题误拒率最低（**5.56%**）。MoLF 的词元宏 F1 最高（**0.4482**）。 |
 | [跨雷达硬件迁移](https://heute2004.github.io/loop-jepa-site/?lang=zh#transfer) | 在 Harvard 用两人训练，雷达预训练让验证准确率提高 **4.73 个百分点**。在 CRUW 用 16 段序列训练，联合 AP 提高 **1.13 点**。两边使用最大训练子集时，未加载雷达预训练的均值更高。 |
 
 ### CRUW · 77 GHz
@@ -128,13 +147,13 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 ## 论文版本与资源获取
 
-我们已在原编号 [arXiv:2611.32113](https://arxiv.org/abs/2611.32113) 下提交 v3 修订稿，目前公开可读的最新版本为 [v2](https://arxiv.org/abs/2611.32113v2)。正式版及训练、评测代码计划于 **2027 年 1 月上旬** 发布。
+[Loop-JEPA v3](https://arxiv.org/abs/2611.32113v3) 已在 arXiv 公开，沿用原编号 [2611.32113](https://arxiv.org/abs/2611.32113)。正式版及训练、评测代码计划于 **2027 年 1 月上旬** 发布。
 
 | 版本 | 研究进展 |
 |:--|:--|
 | [v1 · PhysRF-WorldJEPA](https://arxiv.org/abs/2611.32113v1) · 2026 年 11 月 24 日 | 从受损雷达回波中恢复当前状态，预测 3 秒后的状态，并在冻结表征上检索对应的语言描述。 |
 | [v2 · Loop-JEPA](https://arxiv.org/abs/2611.32113v2) · 2026 年 12 月 22 日 | 让同一个语言模型反复读取自己预测的状态，在没有新观测时每次向前推演 3 秒。新稿用同一检查点比较直接预测与递推，延长训练监督时域，并检验另一个模型能否接续推演。 |
-| **v3 · 已提交** | [扩展测试](https://heute2004.github.io/loop-jepa-site/?lang=zh#results)在 18 个底座上分别对比三种外部训练方法。采用递推后，三项预测误差同时更低的对照组从 14 组增至 **44 组**，共 54 组。 |
+| **[v3 · Loop-JEPA](https://arxiv.org/abs/2611.32113v3)** · 2026 年 12 月 24 日 | [扩展测试](https://heute2004.github.io/loop-jepa-site/?lang=zh#results)在 18 个底座上分别对比三种外部训练方法。采用递推后，三项预测误差同时更低的对照组从 14 组增至 **44 组**，共 54 组。 |
 
 **数据申请**　请发邮件至 [scutlab407@163.com](mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request)，注明单位、研究用途和所需数据范围。我们会回复可提供的内容及使用条件。
 

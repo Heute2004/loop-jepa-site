@@ -6,7 +6,7 @@ Yicheng Huang, Feng Ke, Linhan Chen, Ziyi Jiang, Xiu Yin Zhang
 
 [**Explore the live demo ↗**](https://heute2004.github.io/loop-jepa-site/) · [中文演示](https://heute2004.github.io/loop-jepa-site/?lang=zh) · [中文说明](README.zh-CN.md) · [Offline replays](replay.html?raw=1)
 
-**v3 submitted to arXiv · Awaiting announcement**  ·  [Read v2](https://arxiv.org/abs/2611.32113v2)  ·  [Version history](https://arxiv.org/abs/2611.32113)
+**[Read arXiv v3 ↗](https://arxiv.org/abs/2611.32113v3)** · [PDF](https://arxiv.org/pdf/2611.32113v3) · [BibTeX](https://arxiv.org/bibtex/2611.32113v3) · [Version history](https://arxiv.org/abs/2611.32113)
 
 What can a language model predict after the last radar echo? Loop-JEPA estimates the current scene from three seconds of radar. Every three seconds, the same backbone takes its previous prediction as input. Physical measurements supervise each training step. A moving-average teacher supplies latent targets for the current state and first forecast.
 
@@ -25,7 +25,8 @@ Recurrence reduced all three mean forecast errors on every one of the 18 backbon
 | [Coarse action · macro F1](https://heute2004.github.io/loop-jepa-site/#recognition) ↑ | 0.6267 | **0.7044** · LoFT | Test · 18 backbones |
 | [Virtual RIS · label agreement](https://heute2004.github.io/loop-jepa-site/#recognition) ↑ | **69.61%** | 19.71% · LoFT | Test · 7 tracks · 476 pairs |
 | [Drone · 12 s FDE](https://heute2004.github.io/loop-jepa-site/#drone12) ↓ | **3.7866 m** | 3.8742 m · Independent queries | Test · 4-step training · 108 windows |
-| [Radar QA · macro token F1](https://heute2004.github.io/loop-jepa-site/#qa) ↑ | **0.4923** | 0.4152 · v2 baselines | v2 · 7 pairs · 1,099 prompts |
+| [Radar QA · numeric match](https://heute2004.github.io/loop-jepa-site/#qa) ↑ | **18.63%** | 16.36% · LoFT | 18 backbones · 982 items · six topics weighted equally |
+| [Radar QA · macro token F1](https://heute2004.github.io/loop-jepa-site/#qa) ↑ | 0.4431 | **0.4482** · MoLF | 18 backbones · 1,099 items |
 | [Handoff at 3 s · extra error at 6 s](https://heute2004.github.io/loop-jepa-site/#handoff) ↓ | **1.86 cm** | 24.48 cm · Align current states | Validation · 306 ordered pairs |
 | [ETH/UCY · 3 s FDE](https://heute2004.github.io/loop-jepa-site/#coordinates) ↓ | 0.790 m | **0.619 m** · Kalman filter | Clean coordinates · 5 scenes |
 | [Harvard · action accuracy](https://heute2004.github.io/loop-jepa-site/#rehabShow) ↑ | **87.87%** | 85.32% · PointNet++ | Validation · 16 train, 4 held out |
@@ -48,7 +49,7 @@ The model sees radar alone. Anonymized video lets you compare predictions with t
 | [Drone in 3D](https://heute2004.github.io/loop-jepa-site/replay.html?case=climb#screen) | A 5.37 m flight with a 3 s endpoint error of **0.52 m** for Loop-JEPA and 4.25–5.23 m for three alternatives. [Two examples](media/flight.png) |
 | [14-joint pose](https://heute2004.github.io/loop-jepa-site/replay.html?case=side#screen) | Compare Loop-JEPA, GaLore and DoRA + rsLoRA on each frame. [Three synchronized poses](media/joints.gif) |
 | [Through-wall tracking](https://heute2004.github.io/loop-jepa-site/replay.html?case=gap#screen) | Switch between full and missing observations and inspect the time series. [Motion plots](media/motion.png) |
-| [31 questions × 21 models](https://heute2004.github.io/loop-jepa-site/replay.html#answers) | Compare replies to the same prompt, then check [a tilt forecast](https://heute2004.github.io/loop-jepa-site/replay.html?qa=tilt#guide) or [an unobservable detail](https://heute2004.github.io/loop-jepa-site/replay.html?qa=shoes#guide). [Answer excerpts](media/answers.png) |
+| [31 examples × 21 model configurations](https://heute2004.github.io/loop-jepa-site/replay.html#answerCases) | Compare replies to the same prompt, then check [a tilt forecast](https://heute2004.github.io/loop-jepa-site/replay.html?qa=tilt#guide) or [an unobservable detail](https://heute2004.github.io/loop-jepa-site/replay.html?qa=shoes#guide). [Answer excerpts](media/answers.png) |
 
 <details>
 <summary>See three synchronized skeleton comparisons</summary>
@@ -88,13 +89,31 @@ The three-task counts against LLM-JEPA, LoFT and MoLF are 1, 7 and 6 for direct 
 
 </details>
 
+## Radar question answering · D5
+
+All four methods use the same 18 backbones and answer the same 1,099 questions across 760 windows. Of these, 982 have numerical targets. With six topics weighted equally, Loop-JEPA scores higher on numerical matching than LLM-JEPA on **15/18** backbones, LoFT on **14/18** and MoLF on **15/18**.
+
+| 18-backbone mean | **Loop-JEPA** | LLM-JEPA | LoFT | MoLF |
+|:--|--:|--:|--:|--:|
+| Numeric match · six topics ↑ | **18.63%** | 16.33% | 16.36% | 14.89% |
+| Numeric match · 982 items ↑ | **11.97%** | 9.41% | 9.70% | 8.68% |
+| Macro token F1 · 1,099 items ↑ | 0.4431 | 0.4422 | 0.4401 | **0.4482** |
+| False refusals ↓ | **5.56%** | 6.08% | 9.53% | 9.12% |
+| Correct refusals ↑ | 82.16% | 85.53% | **86.70%** | 81.43% |
+
+Each requested number must match within tolerance. Of the 2,115 numerical matches by Loop-JEPA across the 18 backbones, 2,052 come from channel and safety questions. Token F1 measures overlap with the reference text. Refusal rates use a separate 323-question set with 285 answerable questions and 38 that require information outside radar observation.
+
+The [paper, Table VII](https://arxiv.org/html/2611.32113v3#S5.T7) reports seven historical pairs. The 18-backbone D5 evaluation on this page extends that comparison. The 31 examples in the replay are selected validation cases.
+
+[**Compare 18 backbones →**](https://heute2004.github.io/loop-jepa-site/#qaFull) · [Scores by topic](https://heute2004.github.io/loop-jepa-site/#qaTopics) · [Read 31 examples](https://heute2004.github.io/loop-jepa-site/replay.html#answerCases)
+
 ## Explore the experiments
 
 | Experiment | Main observation |
 |:--|:--|
 | [Change the propagation environment](https://heute2004.github.io/loop-jepa-site/#channel) | Across 14 validation inputs, Loop-JEPA had the lowest mean 6 s pedestrian error. Under strong corridor replay it scored **1.357 m** against 1.671–1.707 m for the external methods. |
 | [Switch backbones at 3 s](https://heute2004.github.io/loop-jepa-site/#handoff) | On 306 ordered validation pairs, aligning predicted states reduced the extra 6 s error of a recurrent handoff from **24.48 cm to 1.86 cm**, using the original reference. |
-| [Answer radar questions](https://heute2004.github.io/loop-jepa-site/#qa) | On 1,099 template questions, macro token F1 rose from 0.4152 to **0.4923**. This is the original seven-pair v2 comparison. Expanded D5 results await full verification. |
+| [Answer radar questions](https://heute2004.github.io/loop-jepa-site/#qa) | On the D5 test, Loop-JEPA leads in numeric match at **18.63%** and has the lowest false refusal rate at **5.56%**. MoLF has the highest token F1 at **0.4482**. |
 | [Adapt to another sensor](https://heute2004.github.io/loop-jepa-site/#transfer) | On validation data, radar pretraining added **4.73 percentage points** with two Harvard participants and **1.13 joint AP points** with 16 CRUW sequences. The largest subsets favored training without that initialization. |
 
 ### CRUW · 77 GHz
@@ -128,13 +147,13 @@ Of the 1,463 test windows, 621 also appeared in v1, including all 570 posture wi
 
 ## Paper and availability
 
-We submitted v3 as a revision of [arXiv:2611.32113](https://arxiv.org/abs/2611.32113). [Version 2](https://arxiv.org/abs/2611.32113v2) remains the latest public manuscript. We plan to publish the official version and the training and evaluation code in **early January 2027**.
+[Loop-JEPA v3](https://arxiv.org/abs/2611.32113v3) is available on arXiv under the original identifier [2611.32113](https://arxiv.org/abs/2611.32113). We plan to publish the official version and the training and evaluation code in **early January 2027**.
 
 | Version | What changed |
 |:--|:--|
 | [v1 · PhysRF-WorldJEPA](https://arxiv.org/abs/2611.32113v1) · 24 Nov 2026 | The model recovered the present from degraded radar, predicted the next 3 seconds and retrieved descriptions from a frozen representation. |
 | [v2 · Loop-JEPA](https://arxiv.org/abs/2611.32113v2) · 22 Dec 2026 | The same language backbone now advances its own predicted state every 3 seconds without new observations. We compare direct and recurrent forecasts from one checkpoint, extend supervision to longer horizons and test whether another backbone can continue the forecast. |
-| **v3 · Submitted** | The [expanded evaluation](https://heute2004.github.io/loop-jepa-site/#results) compares Loop-JEPA with three other training methods on 18 backbones. Loop-JEPA leads on all three tasks in **44 of 54** comparisons with recurrence and 14 with direct prediction. |
+| **[v3 · Loop-JEPA](https://arxiv.org/abs/2611.32113v3)** · 24 Dec 2026 | The [expanded evaluation](https://heute2004.github.io/loop-jepa-site/#results) compares Loop-JEPA with three other training methods on 18 backbones. Loop-JEPA leads on all three tasks in **44 of 54** comparisons with recurrence and 14 with direct prediction. |
 
 **Data requests.** Email [scutlab407@163.com](mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request) with your affiliation, research use and requested data. We will confirm which materials can be shared and under what terms.
 

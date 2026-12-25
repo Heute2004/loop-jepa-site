@@ -8,9 +8,9 @@
 <meta property="og:image:alt" content="Two selected drone flights with Loop-JEPA and three other models predicting their endpoints.">
 <meta name="twitter:card" content="summary">
 <title>Loop-JEPA: Training Large Language Models as Predictive Radar World Models</title>
-<meta name="description" content="Loop-JEPA v3 has been submitted to arXiv. Explore 18-backbone forecasts, radar replays and language answers, or read the public v2 paper.">
+<meta name="description" content="Read Loop-JEPA v3 and explore radar forecasts and language answers across 18 backbones. Compare 1,099 radar questions and replay 13 selected scenes.">
 <meta property="og:title" content="Loop-JEPA: Training Large Language Models as Predictive Radar World Models">
-<meta property="og:description" content="v3 submitted to arXiv. Compare 18 backbones across three prediction tasks and replay 13 radar examples.">
+<meta property="og:description" content="Loop-JEPA v3 is available on arXiv. Compare 18 backbones on forecasts and radar QA, then explore 13 synchronized replays.">
 <meta property="og:type" content="website">
 <style>
 :root{--ink:#112c35;--mut:#4c636a;--green:#006956;--line:#cfdbd8;--lite:#f4f7f4;--deep:#08232e;--mint:#62f2c0;--mono:Consolas,Menlo,monospace}
@@ -423,9 +423,90 @@ nav>a,nav .btns,nav .catlinks a{white-space:nowrap}nav .btns{flex-wrap:nowrap}
  .matrixScore td.matrixUs,.matrixScore td.matrixRef{font-size:12px;padding-inline:2px}
  .metricMatrix thead th,.metricMatrix thead th:first-child{font-size:11px}
 }
+
+.qaCompare{--qbg:#092831;--qpanel:#123943;--qink:#e7f5f5;--qmut:#b6cfd2;--qmint:#64f0c2;--qline:#35565e;--qfade:#516b72;--qgrid:#d0ddd9;--qours:#def3eb;--qth:#e9efec;--qmain:#0d3137;--qlink:#006854;--qnote:#47606a;min-width:0;line-height:1.45;color:var(--qmain)}
+#answers .qaCompare{--qbg:#0c2834;--qgrid:#294552;--qours:#123c3d;--qth:#112d39;--qmain:#f1f8fa;--qlink:#67ecc5;--qnote:#bbced5;--qpanel:#183742;margin:0 0 42px}
+.qTitle,.qSwitch,.qModes,.qBelt,.pCompareTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qaCompare .qTitle h2{font-size:clamp(26px,2.93vw,39px);margin:7px 0 8px;line-height:1.19;letter-spacing:-.025em}
+.qJump{font-size:15px;font-weight:620;color:var(--qlink);text-underline-offset:4px;text-decoration:underline}
+.qJump:hover{text-decoration-thickness:2px}
+.qaCompare p.qLead{max-width:920px;color:var(--qnote);line-height:1.6;margin:4px 0 20px}
+.qPlate{border:1px solid var(--qline);border-radius:16px;background:var(--qbg);color:var(--qink);padding:22px 28px 18px;font-size:15px;overflow:hidden}
+.qModes{gap:3px;justify-content:flex-start;border:1px solid var(--qline);padding:3px;border-radius:9px}
+.qPlate .qModes button{background:transparent;color:var(--qink);min-height:36px;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;border:0;padding:8px 13px;border-radius:6px;cursor:pointer}
+.qPlate .qModes button[aria-pressed=true]{background:var(--qmint);color:#062a30}
+.qPlate .qModes button:focus-visible,.qaCompare summary:focus-visible{outline:3px solid #e58d4f;outline-offset:3px}
+.qPlate .qModes button:hover{box-shadow:inset 0 0 0 1px #bde5d6}
+.qMetricLabel{color:var(--qmut);font-size:14px}
+.qDiagrams{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;margin:20px 0 12px}
+.qDiagrams>div{min-width:0}
+.qCaption{font-size:15px;font-weight:620;margin-bottom:6px;letter-spacing:0}
+.qBar{display:grid;align-items:center;grid-template-columns:96px 1fr 70px;min-height:36px;gap:12px}
+.qBar>span:first-child{color:#d3e6e8;white-space:nowrap;font-size:14px;font-weight:550}
+.qBar b,.qBar b small{font:600 16px/1.4 var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--qink)}
+.qBar b small{font-size:14px;color:var(--qmut);font-weight:400}
+.qBar.qOur b,.qBar.qOur>span{color:var(--qmint)}
+.qTrack,.qTrack i{display:block;background:#284951;border-radius:3px;height:12px}
+.qTrack i{background:#a6c9d9}
+.qOur .qTrack i,.qLit{background:var(--qmint)}
+.qTicks{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+.qTicks i{height:16px;border-radius:2px}
+.qDim{background:var(--qfade)}
+.qPairKey{font-size:13px;line-height:1.45;color:var(--qmut);margin-top:9px}
+.qPlate .qSummary{padding:14px 0 0;margin:0;border-top:1px solid var(--qline);font-weight:500;color:var(--qink);font-size:15px;line-height:1.6}
+.qScope,.qaCompare .qFoot,.qaCompare .qExplanation{color:var(--qnote);font-size:14px;line-height:1.6;margin:13px 0 0}
+.qaCompare .qExplanation{max-width:1020px;margin:10px 0 14px}
+.qaCompare .qFoot{margin:15px 0 0}
+.qaCompare details,.testing details.oldPairs{border:0;border-top:1px solid var(--qgrid);margin:0;padding:0;background:transparent;color:var(--qmain)}
+.qaCompare details:first-of-type{margin-top:20px}
+.qaCompare details:last-of-type{border-bottom:1px solid var(--qgrid)}
+.qaCompare details>summary,.testing .oldPairs>summary{font-size:16px;font-weight:630;cursor:pointer;line-height:1.45;color:var(--qlink);padding:14px 0}
+.qaCompare details[open]{padding-bottom:16px}
+.qBelt{font-size:14px;color:var(--qnote);margin:2px 0 10px}
+.qaCompare .qSheet,.pExternal .qSheet{border-collapse:collapse;width:100%;font:15px/1.4 var(--mono);font-variant-numeric:tabular-nums;table-layout:fixed;margin:0}
+.qSheet :is(th,td){color:var(--qmain);border:0;border-bottom:1px solid var(--qgrid);vertical-align:middle;padding:10px 13px;text-align:right;white-space:normal}
+.qSheet th{background:none;font:600 14px/1.4 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+.qSheet th:first-child{text-align:left;width:32%;overflow-wrap:anywhere}
+.qSheet thead th{background:var(--qth);color:var(--qmain)}
+.qSheet th small{display:block;font-size:12px;color:var(--qnote);font-weight:400}
+.qaCompare .qSheet :is(th,td):nth-child(2),.pExternal .qSheet tr.pOur>*{background:var(--qours);color:var(--qlink);font-weight:670}
+.qaCompare .qSheet td.qBest,.pExternal td.qBest,.qPlate .qBar b.qBest{font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.6px}
+.qaCompare .qSheet tbody tr:hover,.pExternal .qSheet tbody tr:hover{background:var(--qth)}
+@media(max-width:1000px){
+ .qDiagrams{gap:4%}.qBar{grid-template-columns:82px 1fr 62px;gap:7px}
+ .qPlate{padding:20px}.qTicks{gap:2px}.qBar>span:first-child{font-size:13px}
+}
+@media(max-width:830px){
+ .qDiagrams{grid-template-columns:1fr;gap:16px;margin-top:18px}
+ .qCaption{font-size:14px;margin-bottom:5px}.qBar{min-height:31px}
+ .qPlate{border-radius:12px;padding:18px}.qMetricLabel{font-size:13px}
+ .qTitle{gap:4px}.qaCompare p.qLead{margin:12px 0;font-size:15px}
+ .qSheet :is(th,td){padding:10px 6px}.qSheet th,.qSheet th:first-child{font-size:13px}
+ .qaCompare .qSheet,.pExternal .qSheet{font-size:14px}
+}
+@media(max-width:590px){
+ .qSwitch{gap:9px}.qPlate{padding:14px}.qBar b{font-size:14px}
+ .qCaption{font-size:14px}.qTrack,.qTrack i{height:9px}.qTicks i{height:13px}
+ .qPlate .qSummary{font-size:14px;padding-top:11px}.qBar{min-height:29px}
+ .qModes{width:100%;justify-content:stretch;gap:2px}
+ .qPlate .qModes button{font-size:13px;padding:6px 3px;flex:auto}
+ .qaCompare .qSheet,.pExternal .qSheet{font-size:12px}
+ .qSheet :is(th,td){padding:9px 2px}.qaCompare .qSheet th,.pExternal .qSheet th{font-size:12px}
+ .qaCompare .qSheet th:first-child{width:26%}.qSheet th small{font-size:11px}
+ .qBelt{gap:5px;font-size:13px}.qBelt strong{display:block}.qTitle .qJump{font-size:14px}
+ .qaCompare details>summary{font-size:15px}
+}
+@media(max-width:375px){
+ .qPlate{padding:12px 10px}.qPlate .qModes button{font-size:12px}
+ .qaCompare .qSheet,.pExternal .qSheet{font-size:11px}
+ .qSheet :is(th,td){padding:8px 1px}.qaCompare .qSheet th,.pExternal .qSheet th{font-size:11px}
+ .qBar{grid-template-columns:74px 1fr 54px}.qBar>span:first-child{font-size:12px}
+}
+.qaCompare .qHistory{font-size:14px;line-height:1.6;color:var(--qnote);margin-top:4px}.qaCompare .qHistory a{color:var(--qlink);text-decoration:underline;text-underline-offset:3px}
+
 </style></head>
 <body>
-<noscript>Enable JavaScript to explore the results. 请启用 JavaScript 查看互动结果。 <a href="https://arxiv.org/abs/2611.32113v2">Loop-JEPA v2</a></noscript>
+<noscript>Enable JavaScript to explore the results. 请启用 JavaScript 查看互动结果。 <a href="https://arxiv.org/abs/2611.32113v3">Loop-JEPA v3</a></noscript>
 <nav id="top"><a href="#top"><svg width="40" height="27" viewBox="0 0 42 28" aria-hidden="true"><path d="M20 14C7-7-3 16 5 21S17 18 22 12 33 1 38 9 35 29 20 14" fill="none" stroke="#006956" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="7" r="3.8" fill="#ee8751"/></svg>Loop-JEPA</a><div class="catlinks"><a href="#metrics" data-l="Metrics|指标总览"></a><a href="#demo" data-l="Demo|演示"></a><a href="#results" data-l="Results|主结果"></a><a href="#method" data-l="Training|训练"></a><a href="#horizons" data-l="Rollouts|长时预测"></a><a href="#qa" data-l="QA|问答"></a><a href="#handoff" data-l="Handoff|接力"></a><a href="#transfer" data-l="Transfer|跨硬件"></a><a href="#paper" data-l="Paper &amp; data|论文与数据"></a><div class="btns"><button id="en" lang="en" aria-pressed="true">EN</button><button id="zh" lang="zh-CN" aria-pressed="false">中文</button></div></div></nav>
 <main><div class="hero" id="overview"><div class="intro">
 <div class="kick" data-l="Millimeter-wave radar  /  Research demo|毫米波雷达  /  研究成果展示"></div><h1>Loop-JEPA</h1>
@@ -435,8 +516,8 @@ nav>a,nav .btns,nav .catlinks a{white-space:nowrap}nav .btns{flex-wrap:nowrap}
 <a class="sweep" href="#results">
 <div class="swNum">44<small>/54</small></div>
 <div class="swBody"><b data-l="Lower error on all three tasks|三项预测误差同时更低">Lower error on all three tasks</b><span data-l="18 backbones × 3 external methods|18 个底座 × 3 种外部训法">18 backbones × 3 external methods</span></div><span class="swMarks" aria-hidden="true" title="LLM-JEPA 16/18 · LoFT 15/18 · MoLF 13/18"><span><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span><span><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i class="lit"></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span><span><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span></span></a>
-<div class="actions"><a href="replay.html" data-case="climb" data-l="Open demo ↗|进入完整演示 ↗"></a><a href="#metrics" data-l="Compare metrics ↓|指标对照 ↓"></a><a href="https://arxiv.org/abs/2611.32113v2" target="_blank" rel="noopener" data-l="arXiv v2 ↗|阅读 arXiv v2 ↗"></a></div>
-<p class="release"><strong data-l="v3 submitted|v3 已提交"></strong><span data-l=" · Awaiting arXiv announcement|，待 arXiv 公告"></span>　<a href="#paper" data-l="History ↓|论文与资源 ↓"></a></p>
+<div class="actions"><a href="replay.html" data-case="climb" data-l="Open demo ↗|进入完整演示 ↗"></a><a href="#metrics" data-l="Compare metrics ↓|指标对照 ↓"></a><a href="https://arxiv.org/abs/2611.32113v3" target="_blank" rel="noopener" data-l="arXiv v3 ↗|阅读 arXiv v3 ↗"></a></div>
+<p class="release"><strong data-l="v3 on arXiv|v3 已发布"></strong>　<a href="https://arxiv.org/pdf/2611.32113v3" target="_blank" rel="noopener" data-l="PDF · 44 pages ↗|论文 PDF · 44 页 ↗"></a>　<a href="#paper" data-l="Citation ↓|引用与资源 ↓"></a></p>
 </div>
 <div class="heroStats">
 <div class="board paired" id="paired" tabindex="-1">
@@ -465,7 +546,7 @@ nav>a,nav .btns,nav .catlinks a{white-space:nowrap}nav .btns{flex-wrap:nowrap}
 <div class="scoreGrid">
 <a href="#recognition"><span data-l="Action F1 ↑|动作宏 F1 ↑">Action F1 ↑</span><b>0.6267</b><small data-l="Coarse · test|粗类 · 正式测试">Coarse · test</small></a>
 <a href="#recognition"><span data-l="RIS agreement ↑|虚拟 RIS 一致率 ↑">RIS agreement ↑</span><b>69.61%</b><small data-l="476 pairs · test|476 对 · 正式测试">476 pairs · test</small></a>
-<a href="#qa"><span data-l="Radar QA ↑|雷达问答 ↑">Radar QA ↑</span><b>0.4923</b><small data-l="Token F1 · v2|词元 F1 · v2">Token F1 · v2</small></a>
+<a href="#qa" data-qa-metric="0"><span data-l="QA · numbers ↑|问答数值匹配 ↑">QA · numbers ↑</span><b>18.63%</b><small data-l="6 topics · 18 backbones|六类 · 18 底座">6 topics · 18 models</small></a>
 <a href="#drone12" data-snap="long1"><span data-l="Drone FDE ↓|无人机终点误差 ↓">Drone FDE ↓</span><b>3.787 m</b><small data-l="12 s · 4-step test|12 秒 · 四步测试">12 s · 4-step test</small></a>
 <a href="#handoff" data-snap="relay"><span data-l="Handoff penalty ↓|换手额外误差 ↓">Handoff penalty ↓</span><b>1.86 cm</b><small data-l="306 pairs · val.|306 组 · 验证集">306 pairs · val.</small></a>
 <a href="#coordinates" data-snap="eth"><span data-l="ETH/UCY ↓|ETH/UCY ↓">ETH/UCY ↓</span><b>0.790 m</b><small data-l="3 s FDE · positions|坐标 · 3 秒终点误差">3 s FDE · positions</small></a>
@@ -501,10 +582,10 @@ nav>a,nav .btns,nav .catlinks a{white-space:nowrap}nav .btns{flex-wrap:nowrap}
 <tr class="matrixNote"><td colspan="5" data-l="The 12 s forecasts use separate four-step training. For handoffs, we align predicted states and measure the extra error relative to restarting the original model.|12 秒结果来自单独的四步训练。换手时用预测态对齐，额外误差以原模型重新接入为参照。">The 12 s forecasts use separate four-step training. For handoffs, we align predicted states and measure the extra error relative to restarting the original model.</td></tr></tbody>
 <tbody>
 <tr class="matrixBand"><th colspan="5" scope="rowgroup"><b data-l="Language|语言表达">Language</b></th></tr>
-<tr class="matrixScore"><th scope="row"><a href="#qa"><span data-l="Radar QA · macro token F1 ↑|雷达问答 · 词元宏 F1 ↑">Radar QA · macro token F1 ↑</span></a></th><td class="matrixScope" data-l="v2 · 7 pairs · 1,099 prompts|v2 · 7 对 · 1,099 题">v2 · 7 pairs · 1,099 prompts</td><td class="matrixUs winner">0.4923</td><td class="matrixRef">0.4152</td><td class="matrixOther" data-l="v2 baselines|v2 外部对照">v2 baselines</td></tr>
-<tr class="matrixScore"><th scope="row"><a href="#qa"><span data-l="Radar QA · numerical accuracy ↑|雷达问答 · 数值准确率 ↑">Radar QA · numerical accuracy ↑</span></a></th><td class="matrixScope" data-l="v2 · questions with numerical targets|v2 · 参考答案含数值的题目">v2 · questions with numerical targets</td><td class="matrixUs winner">19.21%</td><td class="matrixRef">13.61%</td><td class="matrixOther" data-l="v2 baselines|v2 外部对照">v2 baselines</td></tr>
+<tr class="matrixScore"><th scope="row"><a href="#qa" data-qa-metric="0"><span data-l="Radar QA · numeric match ↑|雷达问答 · 数值匹配率 ↑">Radar QA · numeric match ↑</span></a></th><td class="matrixScope" data-l="18 backbones · 982 items · 6 topics equally weighted|18 底座 · 982 题 · 六类等权">18 backbones · 982 items · 6 topics equally weighted</td><td class="matrixUs winner">18.63%</td><td class="matrixRef">16.36%</td><td class="matrixOther">LoFT</td></tr>
+<tr class="matrixScore"><th scope="row"><a href="#qa" data-qa-metric="2"><span data-l="Radar QA · macro token F1 ↑|雷达问答 · 词元宏 F1 ↑">Radar QA · macro token F1 ↑</span></a></th><td class="matrixScope" data-l="18 backbones · 1,099 items · 6 topics equally weighted|18 底座 · 1,099 题 · 六类等权">18 backbones · 1,099 items · 6 topics equally weighted</td><td class="matrixUs">0.4431</td><td class="matrixRef winner">0.4482</td><td class="matrixOther">MoLF</td></tr>
 <tr class="matrixScore"><th scope="row"><a href="#generalQA"><span data-l="General QA · mean accuracy ↑|通用问答 · 平均准确率 ↑">General QA · mean accuracy ↑</span></a></th><td class="matrixScope" data-l="18 backbones · 3 benchmarks|18 底座 · 三套题等权">18 backbones · 3 benchmarks</td><td class="matrixUs">46.94%</td><td class="matrixRef winner">50.68%</td><td class="matrixOther" data-l="Base models|原底座">Base models</td></tr>
-<tr class="matrixNote"><td colspan="5" data-l="Radar QA uses the seven pairs in v2. General QA averages three benchmarks without radar input.|雷达问答使用 v2 的七对结果。通用问答不输入雷达，取三套题的平均准确率。">Radar QA uses the seven pairs in v2. General QA averages three benchmarks without radar input.</td></tr></tbody>
+<tr class="matrixNote"><td colspan="5" data-l="D5 compares Loop-JEPA with the highest-scoring external method on each radar QA metric. General QA averages three benchmarks without radar input.|D5 雷达问答的参考值取该项得分最高的外部方法。通用问答不输入雷达，取三套题均值。">D5 uses the strongest external mean for each radar QA metric.</td></tr>
 <tbody>
 <tr class="matrixBand"><th colspan="5" scope="rowgroup"><b data-l="New inputs and radar hardware|跨模态与跨硬件">New inputs and radar hardware</b></th></tr>
 <tr class="matrixScore"><th scope="row"><a href="#coordinates" data-snap="eth"><span data-l="ETH/UCY · 3 s FDE ↓|ETH/UCY · 3 秒终点误差 ↓">ETH/UCY · 3 s FDE ↓</span></a></th><td class="matrixScope" data-l="Clean coordinates · 5 scenes|外域 · 完整坐标 · 5 个场景">Clean coordinates · 5 scenes</td><td class="matrixUs">0.790 m</td><td class="matrixRef winner">0.619 m</td><td class="matrixOther" data-l="Kalman filter|卡尔曼滤波">Kalman filter</td></tr>
@@ -604,12 +685,35 @@ nav>a,nav .btns,nav .catlinks a{white-space:nowrap}nav .btns{flex-wrap:nowrap}
 <div class="readout"><label for="horizon" data-l="Horizon|预测时长"></label><input type="range" id="horizon" min="3" max="18" step="3" value="18"><strong id="time">18 s</strong></div>
 <p class="lower" data-l="Drag to compare training horizons. Each supervised step adds 3 s. Training budgets vary. Lower error is better.|拖动比较训练时监督的步数。每步对应 3 秒，训练预算有差异。误差越低越好。"></p></div>
 </div></details></section>
-<section class="block" id="qa"><div class="kick" data-l="04  /  Language   ·   Seven pairs from v2|04  /  语言表达   ·   v2 原文七对"></div>
-<div class="split"><div>
-<h2 data-l="Can the model describe its forecast?|模型能把预测说清楚吗？"></h2>
-<p data-l="For 1,099 radar questions from 760 windows, we measure word overlap with the reference and give six topics equal weight. The table uses the seven prespecified pairs in v2. We will report expanded radar QA (D5) after the full batch is verified.|1,099 道雷达模板题来自 760 个窗口。词元 F1 衡量回答与参考文本的重合度，六类问题等权。这里保留 v2 预先指定的七对结果。扩展问答测试（D5）将在整批核验后更新。"></p>
-<div class="dataline"><b>0.4152</b> → <b>0.4923</b></div>
-<p class="sm" data-l="External predictors → Loop-JEPA. On questions with numerical targets, mean accuracy across categories rose from 13.61% to 19.21%.|外部对照 → Loop-JEPA。只看参考答案含数值的问题，六类等权的数值准确率从 13.61% 增至 19.21%。"></p><p class="sm"><a class="green" href="replay.html#answers" data-qa="all" data-l="Read the selected answers side by side ↗|对照阅读各模型的精选原答 ↗"></a></p></div><div id="language"></div></div>
+<section class="block" id="qa"><div class="kick"><span data-bi="04  /  Radar QA  ·  D5  /  18 backbones|04  /  雷达问答  ·  D5  /  18 个底座">04  /  Radar QA  ·  D5  /  18 backbones</span></div>
+<div class="qaCompare" id="d5">
+ <div class="qTitle"><h2><span data-bi="How often do the numbers match?|雷达问答中的数字有多准？">How often do the numbers match?</span></h2>
+ <a class="qJump" href="replay.html#answerCases" data-qa="examples"  ><span data-bi="Read 31 selected examples ↗|看 31 道精选原答 ↗">Read 31 selected examples ↗</span></a></div>
+ <p class="qLead"><span data-bi="We test four training methods on 18 backbones using the same 1,099 radar questions. Of these, 982 questions have numerical targets.|我们在 18 个底座上比较四种训练方法，每组模型都回答相同的 1,099 道雷达问题。其中 982 道题的参考答案含有数字。">We test four training methods on 18 backbones using the same 1,099 radar questions. Of these, 982 questions have numerical targets.</span></p>
+ <div class="qPlate">
+  <div class="qSwitch"><div class="qModes" role="group" aria-label="Metric / 评分方式">
+  <button type="button" data-qmode="0" aria-pressed="true"><span data-bi="By topic|数值 · 按题类">By topic</span></button>
+  <button type="button" data-qmode="1" aria-pressed="false"><span data-bi="By question|数值 · 按题目">By question</span></button>
+  <button type="button" data-qmode="2" aria-pressed="false">Token F1</button></div><span class="qMetricLabel" id="d5Scale"></span></div>
+  <div class="qDiagrams" aria-live="polite">
+   <div><div class="qCaption"><span data-bi="Mean across 18 backbones ↑|18 个底座均值 ↑">Mean across 18 backbones ↑</span></div><div id="qBars"></div></div>
+   <div><div class="qCaption"><span data-bi="Backbones where Loop-JEPA scores higher|Loop-JEPA 得分更高的底座数">Backbones where Loop-JEPA scores higher</span></div><div id="qPairs"></div><div class="qPairKey"><span data-bi="Green marks a win. Each cell follows the backbone order below.|绿色表示 Loop-JEPA 领先。每格一个底座，顺序同下表。">Green marks a win. Each cell follows the backbone order below.</span></div></div>
+  </div>
+  <p class="qSummary" id="qSummary"></p>
+ </div>
+ <div class="qScope" id="qScope"></div>
+ <details id="qaFull"><summary><span data-bi="Compare all 18 backbones|逐一查看 18 个底座">Compare all 18 backbones</span></summary>
+ <div class="qBelt"><span data-bi="Selected metric|当前指标">Selected metric</span><strong id="qTblScope"></strong></div><div id="qRowTable"></div></details>
+ <details id="qaTopics"><summary><span data-bi="Which questions account for the difference?|优势集中在哪些问题？">Which questions account for the difference?</span></summary>
+ <p class="qExplanation"><span data-bi="Channel and safety questions account for 2,052 of the 2,115 numerical matches by Loop-JEPA across 18 backbones. For localization, none of the four methods matched every requested number in an answer.|在 18 个底座上，Loop-JEPA 共匹配 2,115 次，其中 2,052 次来自信道与安全决策题。空间定位题要求多个数值同时匹配，四种方法均未整题匹配。">Channel and safety questions account for 2,052 of the 2,115 numerical matches by Loop-JEPA across 18 backbones. For localization, none of the four methods matched every requested number in an answer.</span></p>
+ <div class="qBelt"><span data-bi="By topic · questions per backbone|按题类 · 每底座题数">By topic · questions per backbone</span><strong id="qTopicScope"></strong></div><div id="qTopicTable"></div></details>
+ <details id="qaMeasures"><summary><span data-bi="All scores and refusal rates|全部得分与拒答表现">All scores and refusal rates</span></summary>
+ <div id="qAllTable"></div>
+ <p class="qExplanation"><span data-bi="Refusal rates use a separate set of 323 human-written prompts. A false refusal declines one of 285 answerable questions. A correct refusal declines one of 38 questions beyond radar observation.|拒答率单独使用 323 道人工编写的问题。误拒率统计 285 道可回答题中被拒答的比例，正确拒答率统计 38 道雷达无法观测的问题中被拒答的比例。">Refusal rates use a separate set of 323 human-written prompts. A false refusal declines one of 285 answerable questions. A correct refusal declines one of 38 questions beyond radar observation.</span></p>
+ </details>
+ <p class="qFoot"><span data-bi="Additional demo evaluation · 760 windows across 83 recordings. Each backbone has equal weight. Underlines mark the best scores. Training and readout are compared together.|演示页补充评测，覆盖 83 条记录中的 760 个窗口。底座等权，比较各自的训练与读出方案，下划线标出最优得分。">Additional demo evaluation · 760 windows across 83 recordings. Each backbone has equal weight. Underlines mark the best scores. Training and readout are compared together.</span></p>
+<p class="qHistory"><span data-bi="The paper reports seven historical pairs in |论文原有七对问答结果见 ">The paper reports seven historical pairs in </span><a href="https://arxiv.org/html/2611.32113v3#S5.T7" target="_blank" rel="noopener"><span data-bi="v3, Table VII|v3 表 VII">v3, Table VII</span> ↗</a><span data-bi=". The 18-backbone D5 results above extend that evaluation.|，上方的 18 底座 D5 是后续扩展评测。">. The 18-backbone D5 results above extend that evaluation.</span></p>
+</div>
 <details id="generalQA"><summary data-l="General language benchmarks   ·   18 backbones|通用语言能力   ·   18 个底座"></summary><div id="generaltable"></div>
 <p data-l="Accuracy (%) on 398 physics and electrical engineering questions from MMLU, 200 ARC-Challenge questions and 200 HellaSwag questions. Each benchmark has equal weight. These questions use no radar input.|准确率以百分比计。MMLU 选取物理和电气工程 398 题，ARC-Challenge 和 HellaSwag 各 200 题。三套题等权，答题时不输入雷达。"></p></details>
 </section>
@@ -640,13 +744,14 @@ nav>a,nav .btns,nav .catlinks a{white-space:nowrap}nav .btns{flex-wrap:nowrap}
 <section class="block" id="paper"><div class="kick" data-l="07  /  Paper and access|07  /  论文与资源"></div><h2 data-l="From PhysRF-WorldJEPA to Loop-JEPA|从 PhysRF-WorldJEPA 到 Loop-JEPA"></h2>
 <div class="split"><div><div class="row"><h3><a href="https://arxiv.org/abs/2611.32113v1" target="_blank" rel="noopener">v1 · PhysRF-WorldJEPA ↗</a></h3><p data-l="24 November 2026. The original model recovered the current state and predicted one future window. Fitting a retrieval head on frozen representations lifted top-ten recall from 5.95% to 15.01% on 706 test windows.|2026 年 11 月 24 日。初版先恢复当前状态，再预测下一个窗口。在冻结表征上拟合检索头后，706 个测试窗口的前十召回率从 5.95% 提升到 15.01%。"></p></div>
 <div class="row"><h3><a href="https://arxiv.org/abs/2611.32113v2" target="_blank" rel="noopener">v2 · Loop-JEPA ↗</a></h3><p data-l="22 December 2026. The paper introduces recurrent training, longer prediction horizons and cross-backbone handoffs. The original test comparison pairs seven backbones with external predictors.|2026 年 12 月 22 日。论文引入闭环递推训练、更长时域监督和跨底座接力。原文在七个底座上与外部方法配对测试。"></p></div>
-<div class="row"><h3 data-l="v3 · Submitted to arXiv|v3 · 已提交，待 arXiv 公告"></h3><p lang="en" style="text-wrap:balance"><strong>Loop-JEPA: Training Large Language Models as Predictive Radar World Models</strong></p><p data-l="We submitted the revision under the same arXiv identifier. While it awaits announcement, v2 remains the latest public paper. The expanded tests compare three external training methods on each of 18 backbones.|我们沿用原 arXiv 编号提交了修订稿。目前公开可读的最新版本为 v2。扩展测试在 18 个底座上各对比三种外部训练方法。"></p>
+<div class="row"><h3><a href="https://arxiv.org/abs/2611.32113v3" target="_blank" rel="noopener" data-l="v3 · Read the latest paper ↗|v3 · 阅读最新版 ↗"></a></h3><p lang="en" style="text-wrap:balance"><strong>Loop-JEPA: Training Large Language Models as Predictive Radar World Models</strong></p><p data-l="Revised 24 December 2026. The paper compares three external methods across 18 backbones and analyzes long-horizon readout, propagation changes and 306 cross-backbone handoffs.|2026 年 12 月 24 日修订。论文在 18 个底座上对照三种外部方法，分析长时预测的读出方式、传播条件变化和 306 个跨底座接力组合。"></p>
+<p><a href="https://arxiv.org/pdf/2611.32113v3" target="_blank" rel="noopener">PDF ↗</a>　<a href="https://arxiv.org/bibtex/2611.32113v3" target="_blank" rel="noopener">BibTeX ↗</a>　<a href="https://doi.org/10.48550/arXiv.2611.32113" target="_blank" rel="noopener">DOI ↗</a></p>
 <a href="https://arxiv.org/abs/2611.32113" target="_blank" rel="noopener" data-l="Version history at arXiv:2611.32113 ↗|查看 arXiv:2611.32113 版本记录 ↗"></a></div></div>
 <div><div class="row"><h3 data-l="Request data by email|邮件申请数据"></h3><a href="mailto:scutlab407@163.com?subject=Loop-JEPA%20data%20request">scutlab407@163.com ↗</a><p data-l="Please include your affiliation, intended research use and the data you need. We will reply with availability and applicable conditions.|请注明单位、研究用途和所需数据范围。我们会邮件回复可提供的内容及使用条件。"></p></div>
 <div class="row"><h3 data-l="Code and checkpoints|代码与模型权重"></h3><p data-l="We plan to release the training and evaluation code with the official version in early January 2027. Model checkpoints will follow journal submission.|计划于 2027 年 1 月上旬随正式版发布训练与评测代码，模型权重在期刊投稿后公开。"></p></div></div></div></section>
 </main><div class="end"><span>Loop-JEPA　/　2026</span><a href="#top" data-l="Back to top ↑|回到顶部 ↑"></a></div>
 <script>
-const D={"p":[{"rows":[["Gemma-2-9B","GaLore",1.64638,1.569771,1.485185],["OLMo-3-7B","GaLore",1.49236,1.424553,1.232558],["Qwen3-4B","Full-FT",1.648017,1.569829,1.448176],["Qwen3-1.7B","GaLore",1.612336,1.511823,1.441588],["OLMo-2-1B","Full-FT",1.460614,1.519222,1.317686],["Llama-3.2-1B","Full-FT",1.693144,1.429675,1.280229],["Qwen3-0.6B","Full-FT",1.610183,1.550267,1.473364]],"n":507,"r":40,"interval":[21.203551,16.414709,26.125719]},{"rows":[["Gemma-2-9B","GaLore",5.28416,4.43391,2.803899],["OLMo-3-7B","GaLore",4.701137,6.012355,2.832258],["Qwen3-4B","Full-FT",3.891633,3.846363,2.224311],["Qwen3-1.7B","GaLore",4.952013,4.541684,2.97508],["OLMo-2-1B","Full-FT",4.550238,4.808413,3.0748],["Llama-3.2-1B","Full-FT",5.184165,4.834636,2.814918],["Qwen3-0.6B","Full-FT",3.942928,4.109817,3.562124]],"n":570,"r":30,"interval":[1.745555,1.107194,2.335193]},{"rows":[["Gemma-2-9B","GaLore",3.0964,3.103357,2.873867],["OLMo-3-7B","GaLore",3.910121,2.805407,2.652518],["Qwen3-4B","Full-FT",2.89385,2.831616,2.694412],["Qwen3-1.7B","GaLore",3.637195,2.821391,2.610298],["OLMo-2-1B","Full-FT",3.105673,3.047921,2.703776],["Llama-3.2-1B","Full-FT",2.8646,3.010655,2.630913],["Qwen3-0.6B","Full-FT",2.806936,2.876687,2.816611]],"n":156,"r":12,"interval":[47.605415,32.23759,63.647621]}],"s":[{"n":109,"k":22,"y":[[0.730412,1.05987,1.770881,2.437815,2.923181,3.272668],[0.745007,0.987067,1.251751,1.504752,1.927903,2.472886],[0.7509,0.961243,1.178048,1.365086,1.741836,2.265954],[0.765605,1.041826,1.255312,1.371849,1.611541,2.044662]]},{"n":60,"k":12,"y":[[3.788185,6.957094,8.506214,8.721756,8.576003,8.18664],[3.625907,6.79155,8.431789,8.803816,8.740334,8.599104],[3.862528,7.049094,8.559639,8.727979,8.547769,8.236649],[3.690243,6.998212,8.624161,9.039898,8.969521,8.957918]]}],"q":[[185,0.429386,0.514215],[178,0.380509,0.480408],[189,0.482962,0.554979],[179,0.38725,0.429986],[185,0.446424,0.5534],[183,0.364911,0.420854]],"c":[[4392,58.86,57.1,63.61],[2184,53.29,53.4,64.54],[1638,47.24,46.34,63.17]],"h":[[[0.0056,0.0056],[0.0056,0.0056],[169.27,169.58],[9.774,9.565]],[[0.1661,0.063],[0.1451,0.0488],[170.49,168.43],[9.734,9.143]],[[0.1529,0.0074],[0.1218,0.0074],[165.03,166.25],[10.158,9.804]],[[0.1693,0.0542],[0.1403,0.0305],[162.0,164.3],[9.105,9.558]]]};
+const D={"p":[{"rows":[["Gemma-2-9B","GaLore",1.64638,1.569771,1.485185],["OLMo-3-7B","GaLore",1.49236,1.424553,1.232558],["Qwen3-4B","Full-FT",1.648017,1.569829,1.448176],["Qwen3-1.7B","GaLore",1.612336,1.511823,1.441588],["OLMo-2-1B","Full-FT",1.460614,1.519222,1.317686],["Llama-3.2-1B","Full-FT",1.693144,1.429675,1.280229],["Qwen3-0.6B","Full-FT",1.610183,1.550267,1.473364]],"n":507,"r":40,"interval":[21.203551,16.414709,26.125719]},{"rows":[["Gemma-2-9B","GaLore",5.28416,4.43391,2.803899],["OLMo-3-7B","GaLore",4.701137,6.012355,2.832258],["Qwen3-4B","Full-FT",3.891633,3.846363,2.224311],["Qwen3-1.7B","GaLore",4.952013,4.541684,2.97508],["OLMo-2-1B","Full-FT",4.550238,4.808413,3.0748],["Llama-3.2-1B","Full-FT",5.184165,4.834636,2.814918],["Qwen3-0.6B","Full-FT",3.942928,4.109817,3.562124]],"n":570,"r":30,"interval":[1.745555,1.107194,2.335193]},{"rows":[["Gemma-2-9B","GaLore",3.0964,3.103357,2.873867],["OLMo-3-7B","GaLore",3.910121,2.805407,2.652518],["Qwen3-4B","Full-FT",2.89385,2.831616,2.694412],["Qwen3-1.7B","GaLore",3.637195,2.821391,2.610298],["OLMo-2-1B","Full-FT",3.105673,3.047921,2.703776],["Llama-3.2-1B","Full-FT",2.8646,3.010655,2.630913],["Qwen3-0.6B","Full-FT",2.806936,2.876687,2.816611]],"n":156,"r":12,"interval":[47.605415,32.23759,63.647621]}],"s":[{"n":109,"k":22,"y":[[0.730412,1.05987,1.770881,2.437815,2.923181,3.272668],[0.745007,0.987067,1.251751,1.504752,1.927903,2.472886],[0.7509,0.961243,1.178048,1.365086,1.741836,2.265954],[0.765605,1.041826,1.255312,1.371849,1.611541,2.044662]]},{"n":60,"k":12,"y":[[3.788185,6.957094,8.506214,8.721756,8.576003,8.18664],[3.625907,6.79155,8.431789,8.803816,8.740334,8.599104],[3.862528,7.049094,8.559639,8.727979,8.547769,8.236649],[3.690243,6.998212,8.624161,9.039898,8.969521,8.957918]]}],"c":[[4392,58.86,57.1,63.61],[2184,53.29,53.4,64.54],[1638,47.24,46.34,63.17]],"h":[[[0.0056,0.0056],[0.0056,0.0056],[169.27,169.58],[9.774,9.565]],[[0.1661,0.063],[0.1451,0.0488],[170.49,168.43],[9.734,9.143]],[[0.1529,0.0074],[0.1218,0.0074],[165.03,166.25],[10.158,9.804]],[[0.1693,0.0542],[0.1403,0.0305],[162.0,164.3],[9.105,9.558]]]};
 let cn=new URLSearchParams(location.search).get('lang')==='zh',k=0,t=0,n=3;
 const $=s=>document.getElementById(s),l=(en,zh)=>cn?zh:en;
 const cols=['#c1d2de','#76b5fc','#ffb678','#62f2c0'];
@@ -812,7 +917,7 @@ $('change').onchange=e=>{rfPick=+e.target.value;renderRF()};
 function filmLinks(){
  const q=cn?'lang=zh&':'', link=cn?'?lang=zh':'';
  document.querySelectorAll('[data-case]').forEach(a=>a.href='replay.html?'+q+'case='+a.dataset.case+'#screen');
- document.querySelectorAll('[data-qa]').forEach(a=>a.href='replay.html'+link+'#answers');
+ document.querySelectorAll('[data-qa]').forEach(a=>a.href='replay.html'+link+(a.dataset.qa==='examples'?'#answerCases':'#answers'));
  const path='media/film-'+(cn?'zh':'en')+'.mp4';
  const v=$('film');
  if(v.getAttribute('src')!==path){
@@ -840,6 +945,7 @@ function setLanguage(next){
 }
 
 function setOverviewLink(link) {
+  if(link.hasAttribute("data-qa-metric")) renderD5(cn,+link.dataset.qaMetric);
  const snap = link.dataset.snap, plot = link.dataset.plot;
  if (plot !== undefined) {
   metric=Number(plot);
@@ -933,6 +1039,53 @@ function renderRehab(inChinese){
  el('rcNote').textContent=l('Underlining marks the best value in each column. Each row uses one checkpoint throughout. Masks remove 15 of 30 frames. Relative joint error covers all frames.','下划线标出每列最优值。每个模型在四种条件下都用同一检查点。缺帧时遮去 30 帧中的 15 帧，相对关节误差按全部帧计算。');
 }
 
+const QA18={"avg":[[0.186291213,0.163253824,0.163601407,0.148878056],[0.119653776,0.094138983,0.096967653,0.086784351],[0.443097806,0.442214722,0.440112435,0.448206944],[0.05555,0.060811111,0.095316667,0.091238889],[0.821638889,0.855266667,0.866966667,0.814333333]],"sets":[[[0.167361833,0.093958,0.151712,0.130765333],[0.221266833,0.196107167,0.150559333,0.105923833],[0.2224485,0.203944333,0.138447667,0.203139667],[0.203814,0.154300333,0.126281333,0.184745667],[0.217138,0.137781833,0.174340333,0.106986167],[0.233794833,0.212873667,0.187288667,0.182779167],[0.227377333,0.1611015,0.199324833,0.203895333],[0.2455725,0.223860333,0.220302,0.240116833],[0.192108,0.124839667,0.145610833,0.192334],[0.2364525,0.178064167,0.197309833,0.210618167],[0.237363,0.217980167,0.242845333,0.226603667],[0.159923667,0.152368667,0.153668833,0.158859833],[0.2226545,0.192844,0.182062833,0.085984167],[0.0,0.133493,0.063590833,0.0994925],[0.011737167,0.0,0.084507,0.0023475],[0.145479,0.103167,0.1123715,0.130435333],[0.173102333,0.211187,0.214450167,0.204847333],[0.235647833,0.240698,0.200152,0.0099305]],[[0.100814645,0.048879962,0.105906186,0.085539812],[0.140529678,0.11201636,0.099796265,0.064154849],[0.146639531,0.124236243,0.092668044,0.115071335],[0.127291193,0.087576443,0.072301435,0.108961135],[0.137474602,0.088594732,0.090631434,0.05702644],[0.149694478,0.129327829,0.106924555,0.093686452],[0.142566096,0.077393134,0.114053003,0.119144632],[0.1629327,0.138492863,0.134419718,0.156822815],[0.105906433,0.064154783,0.071283186,0.10285128],[0.152749558,0.107943067,0.118126328,0.128309623],[0.153767788,0.133401151,0.159877868,0.141547822],[0.112016326,0.072301527,0.072301387,0.076374581],[0.143584542,0.101833117,0.114052988,0.044806593],[0.0,0.064154758,0.040733288,0.051934879],[0.005091683,0.0,0.036659859,0.001018366],[0.103869589,0.056008242,0.063136476,0.083503019],[0.117107872,0.132382918,0.13441956,0.120162969],[0.151731251,0.155804565,0.11812618,0.011201717]],[[0.4789015,0.423114833,0.43405,0.4507535],[0.4948965,0.465974667,0.483973333,0.432347833],[0.502397167,0.460639833,0.449484,0.468174167],[0.479663,0.470113333,0.429134333,0.4749555],[0.503767333,0.4743675,0.458991,0.4639715],[0.477175333,0.490229167,0.4680935,0.458884167],[0.5089545,0.468312833,0.485997167,0.471472667],[0.485504167,0.486244333,0.474421833,0.493169667],[0.505169,0.432827833,0.4433785,0.491441167],[0.524656333,0.477086,0.479136667,0.482813333],[0.492749667,0.499815333,0.505019333,0.498727167],[0.4766785,0.4554995,0.467314,0.465584667],[0.505970667,0.481141333,0.4817545,0.4242385],[0.010139333,0.402945333,0.373063833,0.387077333],[0.041650833,0.026467,0.045205,0.238623333],[0.487819333,0.454475667,0.462179667,0.486774],[0.470996,0.499290167,0.490796833,0.505621833],[0.528671333,0.491320333,0.490030333,0.373094667]]],"topic":[[[0.315916,0.172372333,0.193994,0.158558556],[0.011236,0.012172333,0.014981333,0.012484444],[0.006571,0.012544667,0.011947333,0.015232889],[0.001551944,0.004655833,0.004034944,0.005897111],[0.782472333,0.777777778,0.756650833,0.701095333],[0.0,0.0,0.0,0.0]],[[0.479485778,0.427249778,0.4217725,0.420578111],[0.425173,0.441719833,0.431326056,0.450789667],[0.487166889,0.492448833,0.491059333,0.495936389],[0.385191333,0.395451833,0.395904889,0.408343333],[0.502552,0.510010444,0.502927167,0.502487111],[0.379017833,0.386407611,0.397684667,0.411107056]]],"wins":[[15,14,15],[15,13,16],[13,14,13]]}, backbonesD5=["Qwen3-0.6B","Qwen3-1.7B","Qwen3-4B","Qwen3-8B","Qwen3.5-0.8B","Qwen3.5-2B","Qwen3.5-4B","Qwen3.5-9B","Llama-3.2-1B","Llama-3.2-3B","Llama-3.1-8B","Gemma-2-2B","Gemma-2-9B","Gemma-4-E2B","Gemma-4-E4B","OLMo-2-1B","OLMo-3-7B","Mistral-7B"];
+
+const renderD5=(()=>{
+ const values=QA18, names=['Loop-JEPA','LLM-JEPA','LoFT','MoLF'];
+ const root=document.getElementById('d5'), get=id=>document.getElementById(id);
+ let useCN=false, mode=0;
+ const tr=(a,b)=>useCN?b:a;
+ const metrics=()=>useCN?['数值匹配率 · 六类等权','数值匹配率 · 982 题等权','词元 F1 · 六类等权','可答题误拒率','不可观测题正确拒答率']:['Numeric match · 6 topics','Numeric match · 982 questions','Token F1 · 6 topics','False refusal','Correct refusal'];
+ const num=(v,i)=>i===2?(v+1e-12).toFixed(4):((v+1e-12)*100).toFixed(2)+'%';
+ function board(caption,col,labels,rows,fields){
+  const body=rows.map((row,i)=>{
+   const score=fields[i], high=score!==3, best=high?Math.max(...row):Math.min(...row);
+   const vals=row.map((value,j)=>'<td'+(value===best&&Math.min(...row)!==Math.max(...row)?' class="qBest"':'')+'>'+num(value,score)+'</td>').join('');
+   return '<tr><th scope="row">'+labels[i]+'</th>'+vals+'</tr>'
+  }).join('');
+  return '<table class="qSheet" aria-label="'+caption+'"><thead><tr><th scope="col">'+col+'</th>'+names.map(m=>'<th scope="col">'+m.replace('-','-<wbr>')+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+ }
+ function paint(){
+  const field=metrics()[mode], a=values.avg[mode], max=mode===2?0.5:mode===1?0.15:0.2;
+  const caption=[tr('Numeric match · 6 topics, equal weight','数值匹配率 · 六类等权'),tr('Numeric match · 982 questions, equal weight','数值匹配率 · 982 题等权'),tr('Macro token F1 · 6 topics, equal weight','词元宏 F1 · 六类等权')][mode];
+  root.querySelectorAll('button[data-qmode]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.qmode===mode)));
+  get('d5Scale').textContent=caption;
+  get('qBars').innerHTML=a.map((v,i)=>'<div class="qBar'+(i?'':' qOur')+'"><span>'+names[i]+'</span><span class="qTrack" aria-hidden="true"><i style="width:'+(v*100/max).toFixed(4)+'%"></i></span><b'+(v===Math.max(...a)?' class="qBest"':'')+'>'+num(v,mode)+'</b></div>').join('');
+  const rows=values.sets[mode];
+  get('qPairs').innerHTML=values.wins[mode].map((w,j)=>'<div class="qBar"><span>'+names[j+1]+'</span><div class="qTicks" aria-hidden="true">'+rows.map((v,k)=>'<i class="'+(v[0]>v[j+1]?'qLit':'qDim')+'" title="'+backbonesD5[k]+' · '+num(v[0],mode)+' / '+num(v[j+1],mode)+'"></i>').join('')+'</div><b>'+w+'<small>/18</small></b></div>').join('');
+  get('qSummary').textContent=[
+   tr('Loop-JEPA leads at 18.63%. LoFT is the closest baseline at 16.36%, a gap of 2.27 percentage points.','Loop-JEPA 以 18.63% 领先，比最接近的 LoFT（16.36%）高 2.27 个百分点。'),
+   tr('Giving each numerical question equal weight, Loop-JEPA matches 11.97% of answers. LoFT matches 9.70%.','按 982 道数值题等权计算，Loop-JEPA 匹配率为 11.97%，LoFT 为 9.70%。'),
+   tr('MoLF has the highest mean token F1 (0.4482). Loop-JEPA scores 0.4431 and leads MoLF on 13 of 18 backbones.','MoLF 的词元 F1 均值最高（0.4482）。Loop-JEPA 的均值为 0.4431，逐底座比较时在 13 个底座上领先 MoLF。')][mode];
+  get('qScope').textContent=[
+   tr('We score the 982 numerical questions within each topic, then average the six rates. All requested numbers must match within tolerance. This metric does not check units or wording.','先在各类中计算数值题的匹配率，再对六类取平均。回答中的数值须在容差内逐项匹配。该指标不检查单位和措辞。'),
+   tr('We count each of the 982 numerical questions once per backbone. A topic with more questions carries more weight. All numbers must match within tolerance.','982 道参考答案含数字的题目每题权重相同，题数较多的类别占比更大。回答中的数值须在容差内逐项匹配。'),
+   tr('Token F1 measures overlap with the reference text on all 1,099 questions. We average the six topic scores equally. Similar wording can still contain incorrect numbers.','词元 F1 衡量全部 1,099 道题的回答与参考文本的重合度，六类等权。措辞相近的回答也可能含有错误数值。')][mode];
+  get('qTblScope').textContent=field+' ↑';
+  get('qRowTable').innerHTML=board(field,tr('Backbone','底座'),backbonesD5,rows,rows.map(()=>mode));
+  const choice=mode===2?1:0, counts=choice?[185,178,189,179,185,183]:[185,178,186,179,71,183];
+  const cats=useCN?['信道与 RIS','未来意图','运动与多普勒','人体姿态','安全决策','空间定位']:['Channel & RIS','Intent','Motion & Doppler','Posture','Safety','Location'];
+  get('qTopicScope').textContent=choice?tr('Token F1 ↑','词元 F1 ↑'):tr('Numeric match ↑','数值匹配率 ↑');
+  get('qTopicTable').innerHTML=board(get('qTopicScope').textContent,tr('Topic','题类'),cats.map((s,i)=>s+'<small>'+counts[i]+tr(' questions',' 题')+'</small>'),values.topic[choice],cats.map(()=>mode));
+  get('qAllTable').innerHTML=board(tr('D5 scores','D5 正式得分'),tr('Measure','指标'),metrics().map((s,i)=>s+(i===3?' ↓':' ↑')),values.avg,[0,1,2,3,4]);
+ }
+ root.querySelectorAll('[data-qmode]').forEach(b=>b.addEventListener('click',()=>{mode=+b.dataset.qmode;paint()}));
+ return (chinese,setTo)=>{useCN=chinese;if(setTo!==undefined)mode=setTo;
+  document.querySelectorAll('[data-bi]').forEach(el=>el.textContent=el.dataset.bi.split('|')[+useCN]);paint()
+ };
+})();
+
 function render(){
  renderRehab(cn); currentResults();
  document.documentElement.lang=cn?'zh-CN':'en';
@@ -940,8 +1093,7 @@ function render(){
  $('en').setAttribute('aria-pressed',!cn);$('zh').setAttribute('aria-pressed',cn);
  tabs('kind',[l('Walk','行人'),l('Flight','无人机')],k,j=>k=j);lines();
  tabs('tasks',[l('Walk · 6s','行人 6s'),l('Tilt · 3s','倾角 3s'),l('Flight · 6s','无人机 6s')],t,j=>t=j);results();
- const qnames=cn?['传播信道','未来意图','运动学','身体姿态','安全决策','空间定位']:['Propagation','Intent','Kinematics','Posture','Safety','Location'];
- rtable('language',[l('Topic','主题'),l('External','外部'),'Loop-JEPA'],D.q.map(([count,e,r],i)=>[qnames[i]+' · '+count,[e,r],true,3]),2);
+ renderD5(cn);
  const sn=cn?['完整','中间缺 8 帧','末尾缺 6 帧']:['Complete','Middle 8 lost','Last 6 lost'];
  rtable('street',[l('Input','输入'),l('Pretrained','预训练'),l('Base','无预训练'),'T-RODNet'],D.c.map(([count,...a],i)=>[sn[i]+'<small>'+count+l(' frames',' 帧')+'</small>',a,true,2]),1);
  tabs('people',[1,2,4,8].map(x=>x+(cn?' 人':'')),n,j=>n=j);
